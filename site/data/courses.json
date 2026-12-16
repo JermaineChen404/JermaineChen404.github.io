@@ -1,0 +1,582 @@
+{
+  "updated": "2026-12-17",
+  "semesters": [
+    {
+      "id": "2026-fall",
+      "label": {
+        "en": "Fall 2026",
+        "zh": "2026 年秋季"
+      },
+      "academicYear": "2026–27",
+      "term": {
+        "en": "Term 1",
+        "zh": "第一学期"
+      },
+      "summary": {
+        "en": "Three Fall 2026 mathematics courses, each with a self-contained study workspace covering the course in numbered units. The workspaces combine notes, worked examples, searchable question banks and course PDFs; they are independent study aids, not official course pages.",
+        "zh": "2026 年秋季的三门数学课程，各配一套按单元组织的自学工作台：数学基础、多元微积分与线性代数。工作台汇总笔记、例题、可检索题库与课程 PDF；这些工作台均为独立整理的学习材料，并非课程官方页面。"
+      },
+      "courses": [
+        {
+          "id": "math2001",
+          "code": "MATH 2001",
+          "title": {
+            "en": "Foundations of Mathematics",
+            "zh": "数学基础"
+          },
+          "rubric": {
+            "en": "Foundations",
+            "zh": "数学基础"
+          },
+          "summary": {
+            "en": "A proof-based introduction to sets, number systems and algebraic structures, from propositional logic to quotient fields. The workspace includes 15 unit notes, a 124-question bank and embedded course PDFs.",
+            "zh": "以证明为主线介绍集合、数系与代数结构，从命题逻辑讲到商域。工作台含 15 份单元笔记、124 道题的题库与随页嵌入的课程 PDF。"
+          },
+          "overview": {
+            "en": "MATH 2001 develops the language of mathematical proof and uses it to construct the number systems. The 12 core units move from propositional logic, quantifiers and sets through functions, equivalence relations and the Peano axioms to the construction of the integers, rationals and reals; later units cover complex numbers, rings, polynomials, divisibility and quotient fields. Three extension units add completeness, LaTeX and Lean, and cardinality and continuity. The workspace provides 15 full unit notes, a 124-item question bank and 29 embedded course PDFs, with a five-problem practice paper in the announced final format.",
+            "zh": "MATH 2001 以数学证明的语言为主线，并用它构造数系。12 个核心单元从命题逻辑、量词与集合出发，经函数、等价关系与 Peano 公理，讲到整数、有理数与实数的构造；后段讨论复数、环、多项式、整除与商域。三个拓展单元补充完备性、LaTeX 与 Lean、基数与连续性。工作台提供 15 份完整单元笔记、含 124 道题的题库与 29 份随页嵌入的课程 PDF，另有一套按期末公告题型编写的 5 题综合练习。"
+          },
+          "units": 15,
+          "questions": 124,
+          "workspace": "/courses/2026-fall/math2001/workspace/MATH2001_Exam_Study.html",
+          "workspaceLanguage": {
+            "en": "Chinese (Simplified)",
+            "zh": "简体中文"
+          },
+          "topics": [
+            {
+              "en": "Propositional logic: statements, connectives, implication and equivalence",
+              "zh": "命题逻辑：命题、联结词、蕴含与等价"
+            },
+            {
+              "en": "Quantifiers, proof methods and mathematical induction",
+              "zh": "量词、证明方法与数学归纳法"
+            },
+            {
+              "en": "Set algebra, power sets, Cartesian products and counting",
+              "zh": "集合运算、幂集、笛卡尔积与计数"
+            },
+            {
+              "en": "Functions: images, preimages, fibres, injectivity and surjectivity",
+              "zh": "函数：像、原像、纤维、单射与满射"
+            },
+            {
+              "en": "Equivalence relations, quotient sets and the Peano axioms",
+              "zh": "等价关系、商集与 Peano 公理"
+            },
+            {
+              "en": "Constructing the integers, rationals and reals: formal differences and Cauchy sequences",
+              "zh": "整数、有理数与实数的构造：形式差与 Cauchy 序列"
+            },
+            {
+              "en": "Real order, density, supremum and completeness",
+              "zh": "实数的序、稠密性、上确界与完备性"
+            },
+            {
+              "en": "Complex numbers, rings, polynomials and zero divisors",
+              "zh": "复数、环、多项式与零因子"
+            },
+            {
+              "en": "Division algorithm, Euclidean algorithm, gcd and Bézout's identity",
+              "zh": "带余除法、辗转相除法、最大公因数与 Bézout 等式"
+            },
+            {
+              "en": "Quotient fields, evaluation at i, completion, LaTeX/Lean and cardinality",
+              "zh": "商域、在 i 处求值、完备化、LaTeX/Lean 与基数"
+            }
+          ],
+          "facts": [
+            {
+              "label": {
+                "en": "Study units",
+                "zh": "学习单元"
+              },
+              "value": {
+                "en": "15",
+                "zh": "15"
+              }
+            },
+            {
+              "label": {
+                "en": "Core units",
+                "zh": "核心单元"
+              },
+              "value": {
+                "en": "12",
+                "zh": "12"
+              }
+            },
+            {
+              "label": {
+                "en": "Extension units",
+                "zh": "拓展单元"
+              },
+              "value": {
+                "en": "3",
+                "zh": "3"
+              }
+            },
+            {
+              "label": {
+                "en": "Question bank",
+                "zh": "题库题量"
+              },
+              "value": {
+                "en": "124",
+                "zh": "124"
+              }
+            },
+            {
+              "label": {
+                "en": "Embedded PDFs",
+                "zh": "嵌入 PDF"
+              },
+              "value": {
+                "en": "29",
+                "zh": "29"
+              }
+            },
+            {
+              "label": {
+                "en": "Tutorial PDFs",
+                "zh": "Tutorial PDF"
+              },
+              "value": {
+                "en": "12",
+                "zh": "12"
+              }
+            },
+            {
+              "label": {
+                "en": "Homework sets",
+                "zh": "作业套数"
+              },
+              "value": {
+                "en": "4",
+                "zh": "4"
+              }
+            },
+            {
+              "label": {
+                "en": "Review slide decks",
+                "zh": "复习幻灯片"
+              },
+              "value": {
+                "en": "2",
+                "zh": "2"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "en": "15 full unit notes: 12 core units and 3 extension readings on completeness, LaTeX and Lean, and cardinality and continuity.",
+              "zh": "15 份完整单元笔记：12 个核心单元，另附完备性、LaTeX 与 Lean、基数与连续性 3 个拓展单元。"
+            },
+            {
+              "en": "29 course PDFs embedded in the page: notes by Quoc Ho and Min Yan, the course outline, homework 1–4 with solutions, 12 tutorial PDFs, midterm and final review slides, and 4 supplementary handouts.",
+              "zh": "随页嵌入 29 份课程 PDF：Quoc Ho 与 Min Yan 讲义、课程大纲、作业 1–4 及解答、12 份 tutorial PDF、期中与期末复习幻灯片，以及 4 份补充讲义。"
+            },
+            {
+              "en": "A 124-item bank of course questions: 40 from the Quoc Ho notes, 32 from homework, 50 from tutorials and 2 lecture examples.",
+              "zh": "题库收录 124 道课程题目：Quoc Ho 讲义 40 道、作业 32 道、tutorial 50 道、课堂例题 2 道。"
+            },
+            {
+              "en": "A five-problem practice paper in the announced final format: 10 true/false items, 5 multiple-choice items and 4 written problems, with answers and marking points.",
+              "zh": "按期末公告题型编写的 5 题综合练习：10 道判断题、5 道选择题与 4 道手写题，附答案与评分点。"
+            },
+            {
+              "en": "Worked examples, concept checks and handwritten exercises for every core unit, with page-level links to the source PDFs.",
+              "zh": "每个核心单元配有例题拆解、概念自检与动笔练习，并可定位到原讲义页码。"
+            },
+            {
+              "en": "A three-day revision route and browser-based progress tracking, including redo schedules based on self-assessment.",
+              "zh": "三天复习路线与浏览器本地进度记录，并按自评结果安排重做时间。"
+            }
+          ],
+          "note": {
+            "en": "Independently prepared study notes built around the embedded course PDFs. The unit write-ups are study aids, not official lecture notes; where they differ from the course materials, the embedded PDFs are the primary source.",
+            "zh": "独立整理的学习笔记，围绕随页嵌入的课程 PDF 展开。单元笔记是自编复习材料，并非官方讲义；若与课程材料有出入，以嵌入的原件为准。"
+          }
+        },
+        {
+          "id": "math2023",
+          "code": "MATH 2023",
+          "title": {
+            "en": "Multivariable Calculus",
+            "zh": "多元微积分"
+          },
+          "rubric": {
+            "en": "Calculus",
+            "zh": "微积分"
+          },
+          "summary": {
+            "en": "Multivariable calculus from three-dimensional geometry and partial derivatives to multiple integrals and vector analysis, with 18 units, 172 practice questions and a 150-minute timed mock.",
+            "zh": "多元微积分复习，从空间几何、偏导与可微讲到多重积分与向量分析；含 18 个单元、172 道练习题与 150 分钟模考。"
+          },
+          "overview": {
+            "en": "MATH 2023 is a course in multivariable calculus covering three-dimensional geometry, partial derivatives, multiple integrals and vector analysis. Its 18 units begin with a study-route diagnostic and a single-variable refresher, then follow four main chapters and end with a proof workshop and full-course synthesis. The workspace adds worked examples, self-checks and a 172-question bank, and includes a 150-minute mock in the announced six-question format.",
+            "zh": "MATH 2023 是多元微积分课程，内容包括空间几何、偏导与可微、多重积分和向量分析。18 个单元从学习路线诊断与单变量预备开始，经过四章主线，最后到证明工作台与全科串讲。工作台配有例题、自测与含 172 道题的题库，并提供 150 分钟、6 道题的整卷模考。"
+          },
+          "units": 18,
+          "questions": 172,
+          "workspace": "/courses/2026-fall/math2023/workspace/ExamPrep/MATH2023-Exam-Prep.html",
+          "workspaceLanguage": {
+            "en": "Chinese (Simplified)",
+            "zh": "简体中文"
+          },
+          "topics": [
+            {
+              "en": "Single-variable preparation: derivatives, integrals, polar coordinates and set notation",
+              "zh": "单变量预备：导数、积分、极坐标与集合表示"
+            },
+            {
+              "en": "Three-dimensional coordinates, quadric surfaces and vectors (dot and cross products)",
+              "zh": "三维坐标、二次曲面与向量（点积与叉积）"
+            },
+            {
+              "en": "Lines, planes, skew lines and distance formulas",
+              "zh": "直线、平面、异面直线与距离公式"
+            },
+            {
+              "en": "Vector-valued functions, velocity, acceleration and arc length",
+              "zh": "向量值函数、速度、加速度与弧长"
+            },
+            {
+              "en": "Multivariable limits, continuity, partial derivatives, differentiability and the chain rule",
+              "zh": "多元极限、连续性、偏导数、可微性与链式法则"
+            },
+            {
+              "en": "Directional derivatives, gradients, tangent planes, extrema and Lagrange multipliers",
+              "zh": "方向导数、梯度、切平面、极值与 Lagrange 乘数法"
+            },
+            {
+              "en": "Double and triple integrals, change of variables and Jacobians",
+              "zh": "二重与三重积分、换元与 Jacobian"
+            },
+            {
+              "en": "Vector fields, line integrals, conservative fields and Green's theorem",
+              "zh": "向量场、线积分、保守场与 Green 定理"
+            },
+            {
+              "en": "Parametric surfaces, surface integrals, flux and the divergence theorem",
+              "zh": "参数曲面、曲面积分、通量与散度定理"
+            },
+            {
+              "en": "Proof workshop: definition-based proofs, counterexamples and exam synthesis",
+              "zh": "证明工作台：按定义证明、反例与全科串讲"
+            }
+          ],
+          "facts": [
+            {
+              "label": {
+                "en": "Study units",
+                "zh": "学习单元"
+              },
+              "value": {
+                "en": "18",
+                "zh": "18"
+              }
+            },
+            {
+              "label": {
+                "en": "Question bank",
+                "zh": "题库题量"
+              },
+              "value": {
+                "en": "172",
+                "zh": "172"
+              }
+            },
+            {
+              "label": {
+                "en": "Mock length",
+                "zh": "模考时长"
+              },
+              "value": {
+                "en": "150 min",
+                "zh": "150 分钟"
+              }
+            },
+            {
+              "label": {
+                "en": "Full-length papers",
+                "zh": "整卷套数"
+              },
+              "value": {
+                "en": "3",
+                "zh": "3"
+              }
+            },
+            {
+              "label": {
+                "en": "Lecture-note PDFs",
+                "zh": "讲义 PDF"
+              },
+              "value": {
+                "en": "24",
+                "zh": "24"
+              }
+            },
+            {
+              "label": {
+                "en": "Tutorial PDFs",
+                "zh": "Tutorial PDF"
+              },
+              "value": {
+                "en": "12",
+                "zh": "12"
+              }
+            },
+            {
+              "label": {
+                "en": "Main chapters",
+                "zh": "主线章节"
+              },
+              "value": {
+                "en": "4",
+                "zh": "4"
+              }
+            },
+            {
+              "label": {
+                "en": "Proof templates",
+                "zh": "证明模板"
+              },
+              "value": {
+                "en": "8",
+                "zh": "8"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "en": "24 lecture-note PDFs (L1–L6 and L8–L25), with page-level links from the units that use them.",
+              "zh": "24 份讲义 PDF（L1–L6、L8–L25），各单元按页码链接到相应页面。"
+            },
+            {
+              "en": "12 tutorial PDFs (Tutorial 1–12, including 5A), with solutions for Tutorials 6–8 and 10–12.",
+              "zh": "12 份 tutorial PDF（Tutorial 1–12，含 5A），其中 Tutorial 6–8 与 10–12 附解答。"
+            },
+            {
+              "en": "Past papers and mocks: the 2025 final sample (6 questions, 95 points), the 2025 midterm, an earlier past midterm, and two 2026 mock papers (6 questions, 100 points each).",
+              "zh": "真题与模拟卷：2025 final 样本（6 题，95 分）、2025 年期中、一份往年期中，以及两套 2026 年模拟卷（各 6 题、100 分）。"
+            },
+            {
+              "en": "A 172-question bank filterable by unit, source and difficulty, drawing on the core notes, tutorials, Q1 and proof drills, the 2025 final and both 2026 mock papers.",
+              "zh": "题库收录 172 道题，可按单元、来源与难度筛选；题源包括基础讲义题、tutorial、Q1 与证明专项、2025 final 和两套 2026 模拟卷。"
+            },
+            {
+              "en": "Timed drills: a 20-question Q1 drill (45 minutes), an 8-question proof drill (70 minutes) and a 15-question random set.",
+              "zh": "限时专项：20 题 Q1 专项（45 分钟）、8 题证明专项（70 分钟）与 15 题随机练习。"
+            },
+            {
+              "en": "A proof workshop with eight templates, a formula sheet, a question-type decision table, 30 common traps and a glossary.",
+              "zh": "证明工作台含 8 个证明模板；另有公式速查、题型决策表、30 条常见陷阱与术语表。"
+            },
+            {
+              "en": "Five interactive visualizations: directional derivatives and gradients, Riemann sums, vector fields, the polar area element and a paraboloid of revolution.",
+              "zh": "五个交互演示：方向导数与梯度、Riemann 和、向量场、极坐标面积元与旋转抛物面。"
+            },
+            {
+              "en": "A single-variable refresher, a 10-minute diagnostic and a midterm review covering notes 1–12.",
+              "zh": "单变量预备、10 分钟诊断，以及覆盖 notes 1–12 的期中复习。"
+            }
+          ],
+          "note": {
+            "en": "Independently prepared, AI-drafted study material. Explanations and worked solutions were generated with AI and, where marked, checked with sympy; they are not official solutions. Question text marked official comes from the 2025 final sample, past midterms or lecture notes; the 2025 final is a post-exam sample and the two 2026 mock papers are the site's own. Where sources conflict, the lecture notes take precedence.",
+            "zh": "独立整理的学习材料，讲解与题解由 AI 起草，部分经 sympy 核对，并非官方解答。标注为官方的题干来自 2025 final 样本、往年期中或讲义原例；2025 final 为考后样本，两套 2026 模拟卷由本站编写。若与讲义原页不一致，以讲义为准。"
+          }
+        },
+        {
+          "id": "math2121",
+          "code": "MATH 2121",
+          "title": {
+            "en": "Linear Algebra",
+            "zh": "线性代数"
+          },
+          "rubric": {
+            "en": "Linear algebra",
+            "zh": "线性代数"
+          },
+          "summary": {
+            "en": "Linear algebra from row reduction and vector equations to eigenvalues, orthogonality and the SVD. The workspace has 14 study units, a 358-question bank and timed mock papers.",
+            "zh": "线性代数复习，从行化简与向量方程讲到特征值、正交性与奇异值分解；含 14 个学习单元、358 道题与限时模考。"
+          },
+          "overview": {
+            "en": "MATH 2121 develops linear algebra through systems of equations, vector spaces, linear transformations and determinants, then applies these tools to eigenvalues, complex eigenvalues, orthogonality, least squares and the SVD. The workspace is organized around the 24 lecture-note PDFs and 12 tutorials: 13 topic units and a midterm-review module, with worked methods and self-checks throughout. Its 358-question bank draws on 146 practice problems, four past finals (2021–2024), five midterm sets (2019, 2021, 2022, 2024, 2026), two review sets and 70 tutorial questions, each linked to its source page. Timed mock papers are included.",
+            "zh": "MATH 2121 从线性方程组、向量空间、线性变换与行列式出发，再进入特征值、复特征值、正交性、最小二乘与奇异值分解。工作台按 24 份讲义与 12 份 tutorial 的顺序编排，分为 13 个主题单元与 1 个期中复查模块，各单元配有方法总结与自测。题库收录 358 道题，包括 146 道 practice problems、2021–2024 年四套期末真题、五套期中题（2019、2021、2022、2024、2026）、两套 review 与 70 道 tutorial 题，每题都可回到出处页。另有限时模考。"
+          },
+          "units": 14,
+          "questions": 358,
+          "workspace": "/courses/2026-fall/math2121/workspace/ExamPrep/MATH2121-Exam-Prep.html",
+          "workspaceLanguage": {
+            "en": "Chinese (Simplified)",
+            "zh": "简体中文"
+          },
+          "topics": [
+            {
+              "en": "Linear systems, row reduction and reduced row echelon form (RREF)",
+              "zh": "线性方程组、行化简与简化行阶梯形（RREF）"
+            },
+            {
+              "en": "Vector equations, span and the matrix equation Ax = b",
+              "zh": "向量方程、张成空间（span）与矩阵方程 Ax = b"
+            },
+            {
+              "en": "Linear independence, linear transformations, matrix algebra and inverses",
+              "zh": "线性无关、线性变换、矩阵代数与逆矩阵"
+            },
+            {
+              "en": "Subspaces, basis, dimension, rank and the rank–nullity theorem",
+              "zh": "子空间、基、维数、秩与秩–零化度定理"
+            },
+            {
+              "en": "Determinants: axioms, cofactor expansion and geometric meaning",
+              "zh": "行列式：公理、余子式展开与几何意义"
+            },
+            {
+              "en": "Abstract vector spaces, bases and coordinates",
+              "zh": "抽象向量空间、基与坐标"
+            },
+            {
+              "en": "Eigenvalues, eigenvectors, diagonalization and complex eigenvalues",
+              "zh": "特征值、特征向量、可对角化与复特征值"
+            },
+            {
+              "en": "Inner products, orthogonality, orthogonal complements and projections",
+              "zh": "内积、正交性、正交补与投影"
+            },
+            {
+              "en": "Orthogonal bases, Gram–Schmidt orthogonalization and QR factorization",
+              "zh": "正交基、Gram–Schmidt 正交化与 QR 分解"
+            },
+            {
+              "en": "Least squares, symmetric matrices, the spectral theorem and the SVD",
+              "zh": "最小二乘、对称矩阵、谱定理与奇异值分解（SVD）"
+            }
+          ],
+          "facts": [
+            {
+              "label": {
+                "en": "Study units",
+                "zh": "学习单元"
+              },
+              "value": {
+                "en": "14",
+                "zh": "14"
+              }
+            },
+            {
+              "label": {
+                "en": "Question bank",
+                "zh": "题库题量"
+              },
+              "value": {
+                "en": "358",
+                "zh": "358"
+              }
+            },
+            {
+              "label": {
+                "en": "Practice problems",
+                "zh": "Practice Problems"
+              },
+              "value": {
+                "en": "146",
+                "zh": "146"
+              }
+            },
+            {
+              "label": {
+                "en": "Past finals",
+                "zh": "期末真题"
+              },
+              "value": {
+                "en": "4",
+                "zh": "4"
+              }
+            },
+            {
+              "label": {
+                "en": "Midterm sets",
+                "zh": "期中套题"
+              },
+              "value": {
+                "en": "5",
+                "zh": "5"
+              }
+            },
+            {
+              "label": {
+                "en": "Lecture-note PDFs",
+                "zh": "讲义 PDF"
+              },
+              "value": {
+                "en": "24",
+                "zh": "24"
+              }
+            },
+            {
+              "label": {
+                "en": "Tutorial PDFs",
+                "zh": "Tutorial PDF"
+              },
+              "value": {
+                "en": "12",
+                "zh": "12"
+              }
+            },
+            {
+              "label": {
+                "en": "Review sets",
+                "zh": "复习套题"
+              },
+              "value": {
+                "en": "2",
+                "zh": "2"
+              }
+            }
+          ],
+          "resources": [
+            {
+              "en": "24 lecture-note PDFs (L01–L24), with page-level references from each unit.",
+              "zh": "24 份讲义 PDF（L01–L24），每个单元都可按页码回溯到讲义。"
+            },
+            {
+              "en": "12 tutorial-notes PDFs (Tutorial 1–12, filled in).",
+              "zh": "12 份填写完整的 tutorial 讲义 PDF（Tutorial 1–12）。"
+            },
+            {
+              "en": "146 practice problems in Practice Problems #1–#11: official solutions for #1–#5, and AI-written solutions for #6–#11.",
+              "zh": "Practice Problems #1–#11 共 146 道题：#1–#5 有官方解答，#6–#11 的解答由 AI 补写。"
+            },
+            {
+              "en": "Four past finals (2021–2024) with solution PDFs, plus the Final Review and More Review sets.",
+              "zh": "2021–2024 年四套期末真题及解答 PDF，另有 Final Review 与 More Review 两套题。"
+            },
+            {
+              "en": "Five midterm sets (2019, 2021, 2022, 2024, 2026) with solution PDFs, a Midterm Review and its solutions.",
+              "zh": "2019、2021、2022、2024、2026 年五套期中题及解答 PDF，另有 Midterm Review 及其解答。"
+            },
+            {
+              "en": "A 358-question bank filterable by unit, source and difficulty: 146 practice problems, 47 final questions, 59 midterm questions, 70 tutorial questions and 36 review questions.",
+              "zh": "题库收录 358 道题，可按单元、来源与难度筛选：practice problems 146 道、期末真题 47 道、期中题 59 道、tutorial 题 70 道、review 题 36 道。"
+            },
+            {
+              "en": "Timed mock papers for the 2021–2024 finals, random 12- and 25-question sets, a 12-question midterm drill (60 minutes) and error redo (45 minutes).",
+              "zh": "限时模考：2021–2024 年期末整卷、12 题与 25 题随机组卷、12 题期中专项（60 分钟）与错题重做（45 分钟）。"
+            },
+            {
+              "en": "Per-unit method cards, definitions, worked examples and 56 self-check questions; sprint sheets with the invertible-matrix-theorem chain, 34 traps, a glossary, a coverage table and a 48-hour plan.",
+              "zh": "各单元方法卡、定义、例题与 56 道自测题；冲刺页含可逆性等价链、34 条陷阱、术语表、题库覆盖热力表与考前 48 小时计划。"
+            }
+          ],
+          "note": {
+            "en": "Independently prepared, AI-assisted study material. Official solutions come from the course's solution PDFs. Solutions for Practice Problems #6–#11, More Review and the tutorials were written with AI and checked numerically or against TA handwritten notes as indicated; they are not official solutions. The lecture notes and official solutions take precedence if anything conflicts.",
+            "zh": "独立整理的学习材料，部分题解由 AI 补写：官方解答来自课程提供的解答 PDF；Practice Problems #6–#11、More Review 的解答由 AI 撰写，tutorial 解答经与助教手写对照，并做过 sympy 数值复核。这些 AI 题解并非官方解答；若与讲义或官方解答不一致，以讲义原页与官方解答为准。"
+          }
+        }
+      ]
+    }
+  ]
+}

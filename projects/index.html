@@ -76,21 +76,23 @@
         <h2 id="live-title">Read the payroll yourself.</h2>
         <p class="live-intro">The dashboard is embedded from Tableau Public. Use the tabs to move between the four views, change the metric in the highlight table, and hover marks for details.</p>
       </div>
-      <div class="live-grid">
-        <div class="live-frame-wrap">
-          <div class="live-frame">
-            <iframe class="tableau-frame" data-tableau src="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes&amp;:tabs=yes" title="Cincinnati Workforce Analytics Dashboard — interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
-          </div>
-          <div class="chart-meta live-meta"><span>Interactive · Tableau Public</span><span class="num">Cincinnati Open Data</span></div>
+      <div class="live-stage-frame">
+        <div class="live-stage" id="tableau-stage">
+          <iframe class="tableau-frame" data-tableau src="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes&amp;:tabs=yes" title="Cincinnati Workforce Analytics Dashboard — interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
         </div>
-        <aside class="live-guide" aria-labelledby="live-guide-title">
+      </div>
+      <div class="chart-meta live-meta"><span>Interactive · Tableau Public</span><span class="num">Cincinnati Open Data</span></div>
+      <aside class="live-guide" aria-labelledby="live-guide-title">
+        <div class="live-guide-head">
           <p class="live-guide-label">How to interact</p>
           <h3 id="live-guide-title">Four views, one dataset.</h3>
-          <ol class="live-steps"><li><span class="n">01</span><span>Use the tabs at the top to switch from the full dashboard to the treemap, bar chart, highlight table or scatter plot.</span></li><li><span class="n">02</span><span>In the highlight table, open Select Metric to switch between average salary, median salary and employee count.</span></li><li><span class="n">03</span><span>Hover marks for tooltips; the Tableau bar at the bottom provides undo, revert, download and share controls.</span></li><li><span class="n">04</span><span>For a larger canvas, open the full dashboard on Tableau Public.</span></li></ol>
+        </div>
+        <ol class="live-steps"><li><span class="n">01</span><span>Use the tabs at the top to switch from the full dashboard to the treemap, bar chart, highlight table or scatter plot.</span></li><li><span class="n">02</span><span>In the highlight table, open Select Metric to switch between average salary, median salary and employee count.</span></li><li><span class="n">03</span><span>Hover marks for tooltips; the Tableau bar at the bottom provides undo, revert, download and share controls.</span></li><li><span class="n">04</span><span>For a larger canvas, open the full dashboard on Tableau Public.</span></li></ol>
+        <div class="live-guide-actions">
           <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open full screen on Tableau Public <span class="go" aria-hidden="true">↗</span></a>
           <p class="live-fallback">The embedded dashboard may take a few seconds to load; if it does not appear, <a href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">open it on Tableau Public in a new tab <span aria-hidden="true">↗</span></a>.</p>
-        </aside>
-      </div>
+        </div>
+      </aside>
     </section>
 
     <div class="article-body">

@@ -66,12 +66,65 @@
             <a class="textlink" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">全屏打开 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <dl class="article-meta"><div><dt>项目</dt><dd>Tableau 薪资可视化分析</dd></div><div><dt>工具</dt><dd>Tableau · 计算字段 · 参数 · 聚类</dd></div><div><dt>数据</dt><dd>辛辛那提市开放数据</dd></div><div><dt>形式</dt><dd>交互式仪表板与案例分析</dd></div></dl>
+        <div class="article-head-side">
+          <section class="takeaways-panel" id="takeaways" aria-labelledby="takeaways-title">
+            <p class="kicker">项目收获</p>
+            <h2 id="takeaways-title">从问题到界面。</h2>
+            <h3>展示的能力</h3>
+            <ul><li>把业务问题转化为仪表板可回答的分析视图。</li><li>在 Tableau 中构建交互组件：参数、表计算与聚类。</li><li>在可读性与分析深度之间做视觉取舍。</li><li>面向招聘、薪酬与人力规划场景，清晰传达发现。</li></ul>
+            <p class="footnote-small">数据说明：仪表板输入数据来自辛辛那提市开放数据。所有筛选、计算与汇总均为对该数据集的转换。原始数据与图表截图仅用于学习与作品展示。</p>
+          </section>
+          <dl class="article-meta"><div><dt>项目</dt><dd>Tableau 薪资可视化分析</dd></div><div><dt>工具</dt><dd>Tableau · 计算字段 · 参数 · 聚类</dd></div><div><dt>数据</dt><dd>辛辛那提市开放数据</dd></div><div><dt>形式</dt><dd>交互式仪表板与案例分析</dd></div></dl>
+        </div>
       </div>
     </header>
 
+    <div class="article-body">
+      <div class="article-layout">
+        <article class="article-main">
+          <section class="article-section" id="question">
+            <p class="kicker">01 · 研究问题</p>
+            <h2>钱流向了哪里，岗位又由谁构成？</h2>
+            <p class="lede-large">如何把薪资、岗位结构与多元化指标放在同一套视图里，让决策者快速识别薪资集中度、人口构成与基于司龄的岗位分层？</p>
+          </section>
+
+          <section class="article-section" id="data">
+            <p class="kicker">02 · 数据</p>
+            <h2>把一份公共薪资表，读成一支劳动力队伍。</h2>
+            <p>仪表板使用辛辛那提市开放数据中的员工薪资与劳动力记录，涵盖工作地点、部门、岗位名称、年龄段、性别、种族、年薪与入职日期等字段。</p><p>数据准备包括统一分类标签、为司龄与参数化指标切换建立计算字段，以及筛选出具有足够样本的代表性部门。Tableau 中的筛选、计算与汇总，都是对同一份官方数据的转换。</p>
+            <p>数据来源: <a href="https://data.cincinnati-oh.gov/Efficient-Service-Delivery/City-of-Cincinnati-Employees-w-Salaries/wmj4-ygbf/about_data" target="_blank" rel="noreferrer">City of Cincinnati Employees w Salaries（辛辛那提市开放数据） <span aria-hidden="true">↗</span></a></p>
+          </section>
+
+          <section class="article-section" id="findings">
+            <p class="kicker">03 · 主要发现</p>
+            <h2>四个值得带进仪表板的模式。</h2>
+            <div class="insight-grid"><div class="insight"><span class="n">01</span><p>薪资集中度在不同地点与岗位之间并不均衡。</p></div><div class="insight"><span class="n">02</span><p>按年龄段与性别观察，薪资占比可能明显偏离人数占比，这对公平性审查尤其重要。</p></div><div class="insight"><span class="n">03</span><p>用“平均薪资”还是“员工人数”衡量，多元化图景会不同；因此参数切换至关重要。</p></div><div class="insight"><span class="n">04</span><p>司龄与薪资聚类勾勒出从入门岗位到管理层的劳动力分层。</p></div></div>
+          </section>
+
+          <section class="article-section" id="walkthrough">
+            <p class="kicker">04 · 仪表板逐页解读</p>
+            <h2>四个视图，逐个回答同一个问题。</h2>
+            <div class="view-block" id="view-1"><h3>01 · 矩形树图：主要地区的最高薪岗位 Top 3</h3><p>矩形树图先回答“钱集中在哪里”。按员工人数选出五大工作地点，在每个地点内再按平均年薪选出前三个岗位；矩形面积表示平均薪资，颜色区分工作地点。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-treemap.png" alt="Tableau 矩形树图，展示辛辛那提主要地点中平均薪资最高的岗位，面积表示平均薪资，颜色表示地点。" width="1770" height="1048" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 01 · 矩形树图：主要地区薪资最高岗位</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>按员工人数选出五大工作地点；在每个地点内，再按平均年薪选出前三个岗位。</li><li>矩形面积表示平均薪资，颜色区分工作地点。</li><li>分析价值：快速定位薪酬集中在哪里，以及各主要地点中哪些岗位推高了薪资总额。</li></ul></div><div class="view-block" id="view-2"><h3>02 · 柱状图：按年龄与性别划分的薪资占比与构成</h3><p>柱状图把年度薪资总额按年龄段拆开，并在每个年龄组内并排比较性别。参考线标出各年龄组的平均薪资；柱形标签使用“占总额百分比”表计算。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-bars.png" alt="Tableau 柱状图，按年龄段与性别展示年度薪资总额及各自占比，带平均线。" width="1562" height="838" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 02 · 柱状图：按年龄与性别划分的薪资构成</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>按年龄段汇总年度薪资总额（百万美元）。</li><li>每个年龄段内，用并排柱形比较不同性别；参考线标出各年龄组的平均薪资。</li><li>柱形标签使用“占总额百分比”表计算，显示各分组在全市薪资中的份额。</li><li>分析价值：呈现不同人口群体之间的薪资构成，提示哪些年龄—性别组合占比异常偏高。</li></ul></div><div class="view-block" id="view-3"><h3>03 · 高亮表：高薪部门的人员构成</h3><p>高亮表把部门作为行、种族作为列，用颜色深浅呈现参数化指标。读者可以在平均薪资、薪资中位数与员工人数之间切换，并只查看员工不少于 5 人、且平均薪资最高的五个部门。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-heatmap.png" alt="Tableau 高亮表，按部门和种族展示平均薪资，颜色越深代表数值越高。" width="1780" height="470" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 03 · 高亮表：高薪部门的人员构成</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>行是部门，列是种族，单元格颜色深浅由参数化指标控制。</li><li>可切换指标：平均薪资、薪资中位数、员工人数。</li><li>筛选条件：部门员工人数不少于 5 人，且属于平均薪资最高的五个部门。</li><li>分析价值：让读者即时切换分析视角，评估高薪部门内部的人员构成。</li></ul></div><div class="view-block" id="view-4"><h3>04 · 散点图：司龄与薪资分层（聚类）</h3><p>散点图的每个点代表一个岗位。横轴是由入职日期计算的平均司龄，纵轴是平均年薪；四个聚类分别对应不同的职业阶段与薪资带。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Tableau 散点图，展示四个司龄与薪资聚类。" width="1810" height="1110" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 04 · 散点图：司龄与薪资聚类</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>每个点代表一个岗位。横轴为平均司龄（由入职日期计算），纵轴为平均年薪。</li><li>四个聚类：1 资深 / 主管；2 入门岗位；3 技能型 / 职业中期；4 高管 / 领导层。</li><li>分析价值：按薪酬与司龄特征划分岗位群组，为针对性的人力规划提供依据。</li></ul></div>
+          </section>
+
+        </article>
+
+        <aside class="article-aside" aria-label="本页目录">
+          <div class="aside-live">
+            <h2>在大画布上查看</h2>
+            <p>在 Tableau Public 上打开完整仪表板，获得更大的操作空间。</p>
+            <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">在 Tableau Public 打开 <span class="go" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="aside-card">
+            <h2>本页目录</h2>
+            <ol class="aside-nav"><li><a href="#question"><span class="n">01</span><span>研究问题</span></a></li><li><a href="#data"><span class="n">02</span><span>数据</span></a></li><li><a href="#findings"><span class="n">03</span><span>主要发现</span></a></li><li><a href="#walkthrough"><span class="n">04</span><span>逐页解读</span></a></li><li><a href="#live-dashboard"><span class="n">05</span><span>在线仪表板</span></a></li></ol>
+          </div>
+        </aside>
+      </div>
+    </div>
+
     <section class="live-dashboard" id="live-dashboard" aria-labelledby="live-title">
-      <p class="kicker">01 · 在线仪表板</p>
+      <p class="kicker">05 · 在线仪表板</p>
       <div class="live-head-grid">
         <h2 id="live-title">自己动手读这份薪资数据。</h2>
         <p class="live-intro">仪表板以 Tableau Public 嵌入本页。用顶部标签切换四个视图，在高亮表中更改指标，并将鼠标悬停在图形上查看细节。</p>
@@ -94,57 +147,6 @@
         </div>
       </aside>
     </section>
-
-    <div class="article-body">
-      <div class="article-layout">
-        <article class="article-main">
-          <section class="article-section" id="question">
-            <p class="kicker">02 · 研究问题</p>
-            <h2>钱流向了哪里，岗位又由谁构成？</h2>
-            <p class="lede-large">如何把薪资、岗位结构与多元化指标放在同一套视图里，让决策者快速识别薪资集中度、人口构成与基于司龄的岗位分层？</p>
-          </section>
-
-          <section class="article-section" id="data">
-            <p class="kicker">03 · 数据</p>
-            <h2>把一份公共薪资表，读成一支劳动力队伍。</h2>
-            <p>仪表板使用辛辛那提市开放数据中的员工薪资与劳动力记录，涵盖工作地点、部门、岗位名称、年龄段、性别、种族、年薪与入职日期等字段。</p><p>数据准备包括统一分类标签、为司龄与参数化指标切换建立计算字段，以及筛选出具有足够样本的代表性部门。Tableau 中的筛选、计算与汇总，都是对同一份官方数据的转换。</p>
-            <p>数据来源: <a href="https://data.cincinnati-oh.gov/Efficient-Service-Delivery/City-of-Cincinnati-Employees-w-Salaries/wmj4-ygbf/about_data" target="_blank" rel="noreferrer">City of Cincinnati Employees w Salaries（辛辛那提市开放数据） <span aria-hidden="true">↗</span></a></p>
-          </section>
-
-          <section class="article-section" id="findings">
-            <p class="kicker">04 · 主要发现</p>
-            <h2>四个值得带进仪表板的模式。</h2>
-            <div class="insight-grid"><div class="insight"><span class="n">01</span><p>薪资集中度在不同地点与岗位之间并不均衡。</p></div><div class="insight"><span class="n">02</span><p>按年龄段与性别观察，薪资占比可能明显偏离人数占比，这对公平性审查尤其重要。</p></div><div class="insight"><span class="n">03</span><p>用“平均薪资”还是“员工人数”衡量，多元化图景会不同；因此参数切换至关重要。</p></div><div class="insight"><span class="n">04</span><p>司龄与薪资聚类勾勒出从入门岗位到管理层的劳动力分层。</p></div></div>
-          </section>
-
-          <section class="article-section" id="walkthrough">
-            <p class="kicker">05 · 仪表板逐页解读</p>
-            <h2>四个视图，逐个回答同一个问题。</h2>
-            <div class="view-block" id="view-1"><h3>01 · 矩形树图：主要地区的最高薪岗位 Top 3</h3><p>矩形树图先回答“钱集中在哪里”。按员工人数选出五大工作地点，在每个地点内再按平均年薪选出前三个岗位；矩形面积表示平均薪资，颜色区分工作地点。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-treemap.png" alt="Tableau 矩形树图，展示辛辛那提主要地点中平均薪资最高的岗位，面积表示平均薪资，颜色表示地点。" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 01 · 矩形树图：主要地区薪资最高岗位</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>按员工人数选出五大工作地点；在每个地点内，再按平均年薪选出前三个岗位。</li><li>矩形面积表示平均薪资，颜色区分工作地点。</li><li>分析价值：快速定位薪酬集中在哪里，以及各主要地点中哪些岗位推高了薪资总额。</li></ul></div><div class="view-block" id="view-2"><h3>02 · 柱状图：按年龄与性别划分的薪资占比与构成</h3><p>柱状图把年度薪资总额按年龄段拆开，并在每个年龄组内并排比较性别。参考线标出各年龄组的平均薪资；柱形标签使用“占总额百分比”表计算。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-bars.png" alt="Tableau 柱状图，按年龄段与性别展示年度薪资总额及各自占比，带平均线。" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 02 · 柱状图：按年龄与性别划分的薪资构成</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>按年龄段汇总年度薪资总额（百万美元）。</li><li>每个年龄段内，用并排柱形比较不同性别；参考线标出各年龄组的平均薪资。</li><li>柱形标签使用“占总额百分比”表计算，显示各分组在全市薪资中的份额。</li><li>分析价值：呈现不同人口群体之间的薪资构成，提示哪些年龄—性别组合占比异常偏高。</li></ul></div><div class="view-block" id="view-3"><h3>03 · 高亮表：高薪部门的人员构成</h3><p>高亮表把部门作为行、种族作为列，用颜色深浅呈现参数化指标。读者可以在平均薪资、薪资中位数与员工人数之间切换，并只查看员工不少于 5 人、且平均薪资最高的五个部门。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-heatmap.png" alt="Tableau 高亮表，按部门和种族展示平均薪资，颜色越深代表数值越高。" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 03 · 高亮表：高薪部门的人员构成</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>行是部门，列是种族，单元格颜色深浅由参数化指标控制。</li><li>可切换指标：平均薪资、薪资中位数、员工人数。</li><li>筛选条件：部门员工人数不少于 5 人，且属于平均薪资最高的五个部门。</li><li>分析价值：让读者即时切换分析视角，评估高薪部门内部的人员构成。</li></ul></div><div class="view-block" id="view-4"><h3>04 · 散点图：司龄与薪资分层（聚类）</h3><p>散点图的每个点代表一个岗位。横轴是由入职日期计算的平均司龄，纵轴是平均年薪；四个聚类分别对应不同的职业阶段与薪资带。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Tableau 散点图，展示四个司龄与薪资聚类。" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 04 · 散点图：司龄与薪资聚类</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>每个点代表一个岗位。横轴为平均司龄（由入职日期计算），纵轴为平均年薪。</li><li>四个聚类：1 资深 / 主管；2 入门岗位；3 技能型 / 职业中期；4 高管 / 领导层。</li><li>分析价值：按薪酬与司龄特征划分岗位群组，为针对性的人力规划提供依据。</li></ul></div>
-          </section>
-
-          <section class="article-section" id="takeaways">
-            <p class="kicker">06 · 项目收获</p>
-            <h2>从问题到界面。</h2>
-            <h3>展示的能力</h3>
-            <ul><li>把业务问题转化为仪表板可回答的分析视图。</li><li>在 Tableau 中构建交互组件：参数、表计算与聚类。</li><li>在可读性与分析深度之间做视觉取舍。</li><li>面向招聘、薪酬与人力规划场景，清晰传达发现。</li></ul>
-            <p class="footnote-small">数据说明：仪表板输入数据来自辛辛那提市开放数据。所有筛选、计算与汇总均为对该数据集的转换。原始数据与图表截图仅用于学习与作品展示。</p>
-          </section>
-        </article>
-
-        <aside class="article-aside" aria-label="本页目录">
-          <div class="aside-live">
-            <h2>在大画布上查看</h2>
-            <p>在 Tableau Public 上打开完整仪表板，获得更大的操作空间。</p>
-            <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">在 Tableau Public 打开 <span class="go" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="aside-card">
-            <h2>本页目录</h2>
-            <ol class="aside-nav"><li><a href="#live-dashboard"><span class="n">01</span><span>在线仪表板</span></a></li><li><a href="#question"><span class="n">02</span><span>研究问题</span></a></li><li><a href="#data"><span class="n">03</span><span>数据</span></a></li><li><a href="#findings"><span class="n">04</span><span>主要发现</span></a></li><li><a href="#walkthrough"><span class="n">05</span><span>逐页解读</span></a></li><li><a href="#takeaways"><span class="n">06</span><span>项目收获</span></a></li></ol>
-          </div>
-        </aside>
-      </div>
-    </div>
   </div>
 </main>
 

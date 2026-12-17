@@ -672,7 +672,8 @@ html[lang="zh-CN"] .fact-list dt { letter-spacing: .04em; }
 
 /* Article / project case study ------------------------------------------- */
 .article-head { padding: 33px 0 30px; border-bottom: 1px solid var(--ink); }
-.article-head .page-head-grid { grid-template-columns: minmax(0, 1.22fr) minmax(270px, .78fr); gap: 58px; }
+.article-head .page-head-grid { grid-template-columns: minmax(0, 1.22fr) minmax(270px, .78fr); gap: 58px; align-items: start; }
+.article-head-side { min-width: 0; }
 .article-head h1 {
   font-family: var(--serif);
   font-weight: 500;
@@ -690,8 +691,25 @@ html[lang="zh-CN"] .fact-list dt { letter-spacing: .04em; }
 .article-meta dd { margin: 0; color: var(--ink-2); }
 .article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 19px; margin-top: 22px; }
 
+.takeaways-panel .kicker { margin-bottom: 12px; }
+.takeaways-panel h2 {
+  font-family: var(--serif);
+  font-size: 35px;
+  line-height: 1.05;
+  letter-spacing: -.024em;
+  font-weight: 500;
+  margin: 0 0 14px;
+  max-width: 420px;
+}
+.takeaways-panel h3 { font-family: var(--serif); font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: -.012em; margin: 0 0 7px; }
+.takeaways-panel ul { margin: 0; padding-left: 19px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.takeaways-panel li { margin-bottom: 5px; padding-left: 2px; }
+.takeaways-panel li::marker { color: var(--claret); }
+.takeaways-panel .footnote-small { margin-top: 12px; margin-bottom: 0; }
+.article-head-side .article-meta { margin-top: 20px; }
+
 /* Live Tableau dashboard ------------------------------------------------ */
-.live-dashboard { padding: 28px 0 32px; border-bottom: 1px solid var(--rule-strong); }
+.live-dashboard { padding: 32px 0 34px; border-top: 1px solid var(--ink); }
 .live-head-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 42px; align-items: end; margin-bottom: 20px; }
 .live-dashboard h2 {
   font-family: var(--serif);
@@ -912,6 +930,8 @@ html[lang="zh-CN"] .figure figcaption { letter-spacing: .03em; }
   .page-head .standfirst { font-size: 15px; }
   .article-head .standfirst { font-size: 20px; }
   .article-meta { grid-template-columns: 1fr; }
+  .takeaways-panel h2 { font-size: 30px; }
+  .takeaways-panel h3 { font-size: 20px; }
   .live-dashboard { padding: 25px 0 27px; }
   .live-dashboard h2 { font-size: 33px; }
   .live-intro { font-size: 13.5px; }

@@ -703,18 +703,19 @@ html[lang="zh-CN"] .fact-list dt { letter-spacing: .04em; }
   max-width: 480px;
 }
 .live-intro { margin: 0 0 2px; font-size: 14px; line-height: 1.65; color: var(--ink-2); max-width: 55ch; }
-.live-grid { display: grid; grid-template-columns: minmax(0, 666px) minmax(0, 1fr); gap: 48px; align-items: start; }
-.live-frame-wrap { min-width: 0; max-width: 666px; }
-.live-frame { padding: 7px; border: 1px solid var(--rule-strong); background: var(--white); }
-.tableau-frame { display: block; width: 100%; height: 900px; border: 0; background: var(--white); }
+.live-stage-frame { padding: 7px; border: 1px solid var(--rule-strong); background: var(--white); }
+.live-stage { position: relative; width: 100%; height: 900px; overflow: hidden; background: var(--white); }
+.tableau-frame { display: block; width: 100%; height: 900px; border: 0; background: var(--white); transform-origin: top left; }
 .live-meta { margin-top: 8px; }
-.live-guide { min-width: 0; padding-top: 2px; }
+.live-guide { display: grid; grid-template-columns: minmax(0, 215px) minmax(0, 1fr) minmax(220px, 260px); gap: 36px; align-items: start; margin-top: 17px; padding-top: 17px; border-top: 1px solid var(--rule); }
+.live-guide-head { min-width: 0; }
 .live-guide-label { margin: 0 0 8px; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--claret); }
-.live-guide h3 { font-family: var(--serif); font-size: 31px; line-height: 1.08; font-weight: 500; letter-spacing: -.022em; margin: 0 0 12px; }
-.live-steps { list-style: none; margin: 0 0 19px; padding: 0; border-top: 1px solid var(--rule); }
-.live-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 12.5px; line-height: 1.62; color: var(--ink-2); }
+.live-guide h3 { font-family: var(--serif); font-size: 29px; line-height: 1.08; font-weight: 500; letter-spacing: -.022em; margin: 0; }
+.live-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 25px; border-top: 1px solid var(--rule); }
+.live-steps li { display: flex; gap: 11px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 11.5px; line-height: 1.55; color: var(--ink-2); }
 .live-steps .n { flex: none; min-width: 18px; padding-top: 1px; font-family: var(--serif); font-size: 12px; color: var(--claret); }
-.live-fallback { margin: 13px 0 0; max-width: 42ch; font-size: 10.5px; line-height: 1.65; color: var(--muted); }
+.live-guide-actions { min-width: 0; }
+.live-fallback { margin: 11px 0 0; max-width: 36ch; font-size: 10.5px; line-height: 1.65; color: var(--muted); }
 .live-fallback a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .live-fallback a:hover { color: #08474d; }
 html[lang="zh-CN"] .live-guide-label { letter-spacing: .07em; }
@@ -848,8 +849,8 @@ html[lang="zh-CN"] .figure figcaption { letter-spacing: .03em; }
   .article-aside .aside-card { margin-bottom: 0; }
   .article-aside .aside-live { grid-column: 1 / -1; }
   .live-head-grid { grid-template-columns: 1fr; gap: 11px; }
-  .live-grid { grid-template-columns: 1fr; gap: 24px; }
-  .live-guide { max-width: 666px; }
+  .live-guide { grid-template-columns: 1fr; gap: 18px; }
+  .live-guide-actions { max-width: 666px; }
   .semester-head { gap: 35px; }
   .footer-grid { grid-template-columns: 1.4fr .8fr .8fr; gap: 32px; }
   .footer-col:last-child { grid-column: 1 / -1; max-width: 54ch; padding-top: 8px; border-top: 1px solid var(--rule); }
@@ -914,9 +915,11 @@ html[lang="zh-CN"] .figure figcaption { letter-spacing: .03em; }
   .live-dashboard { padding: 25px 0 27px; }
   .live-dashboard h2 { font-size: 33px; }
   .live-intro { font-size: 13.5px; }
-  .live-frame { padding: 4px; }
+  .live-stage-frame { padding: 4px; }
   .live-guide h3 { font-size: 26px; }
-  .live-guide .btn { width: 100%; justify-content: center; }
+  .live-guide { display: block; }
+  .live-steps { grid-template-columns: 1fr; margin-bottom: 15px; }
+  .live-guide-actions .btn { width: 100%; justify-content: center; }
   .page-meta { margin-top: 20px; font-size: 9px; }
   .course-page-head .course-summary { font-size: 21px; }
   .fact-list dd { font-size: 23px; }
@@ -947,6 +950,7 @@ html[lang="zh-CN"] .figure figcaption { letter-spacing: .03em; }
 }
 
 @media (max-width: 500px) {
+  .live-stage { height: 1180px; }
   .tableau-frame { height: 1180px; }
 }
 

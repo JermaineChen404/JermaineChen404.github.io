@@ -78,22 +78,42 @@
     });
   }
 
-  /* The Tableau workbook has a fixed desktop canvas and a taller phone layout.
-     Match the iframe height to the rendered width so neither layout is clipped. */
+  /* The Tableau workbook has a fixed 650px desktop canvas and a taller phone
+     layout. Scale the desktop canvas up to fill the stage; use Tableau's own
+     responsive layout at narrow widths. */
   function fitTableauFrames() {
-    var frames = document.querySelectorAll('iframe[data-tableau]');
-    if (!frames.length) return;
-    function resize(frame) {
-      var width = frame.getBoundingClientRect().width || frame.offsetWidth;
-      if (!width) return;
-      frame.style.height = (width <= 500 ? 1180 : 900) + 'px';
-    }
-    frames.forEach(function (frame) {
-      resize(frame);
+    var stages = document.querySelectorAll('.live-stage');
+    if (!stages.length) return;
+    stages.forEach(function (stage) {
+      var frame = stage.querySelector('iframe[data-tableau]');
+      if (!frame) return;
+      function resize() {
+        var width = stage.clientWidth;
+        if (!width) return;
+        if (width > 650) {
+          var scale = width / 650;
+          frame.style.width = '650px';
+          frame.style.height = '900px';
+          frame.style.transform = 'scale(' + scale + ')';
+          frame.style.transformOrigin = 'top left';
+          stage.style.height = (900 * scale) + 'px';
+        } else if (width >= 510) {
+          frame.style.width = '100%';
+          frame.style.height = '900px';
+          frame.style.transform = 'none';
+          stage.style.height = '900px';
+        } else {
+          frame.style.width = '100%';
+          frame.style.height = '1180px';
+          frame.style.transform = 'none';
+          stage.style.height = '1180px';
+        }
+      }
+      resize();
       if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(function () { resize(frame); }).observe(frame);
+        new ResizeObserver(resize).observe(stage);
       } else {
-        window.addEventListener('resize', function () { resize(frame); });
+        window.addEventListener('resize', resize);
       }
     });
   }

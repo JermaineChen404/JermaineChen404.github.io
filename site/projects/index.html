@@ -61,63 +61,84 @@
         <div>
           <h1>Cincinnati’s payroll, read in four views.</h1>
           <p class="standfirst">A Tableau case study of pay concentration, role structure, and representation in the City of Cincinnati’s public workforce.</p>
+          <div class="article-actions">
+            <a class="btn" href="#live-dashboard">Try the live dashboard <span class="go" aria-hidden="true">↓</span></a>
+            <a class="textlink" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open full screen <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <dl class="article-meta"><div><dt>Project</dt><dd>Tableau Payroll Visual Analytics</dd></div><div><dt>Tools</dt><dd>Tableau · calculated fields · parameters · clustering</dd></div><div><dt>Data</dt><dd>City of Cincinnati Open Data</dd></div><div><dt>Format</dt><dd>Interactive dashboard &amp; written case study</dd></div></dl>
       </div>
-      <figure class="figure hero-figure">
-        <div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Scatter plot of average annual salary against average years of service, with job titles grouped into four clusters." width="1810" height="1110"></div>
-        <figcaption><span class="fig-label">Fig. 01 · Tenure and salary segmentation</span><span>Cincinnati Open Data · Tableau Public</span></figcaption>
-      </figure>
     </header>
+
+    <section class="live-dashboard" id="live-dashboard" aria-labelledby="live-title">
+      <p class="kicker">01 · Live dashboard</p>
+      <div class="live-head-grid">
+        <h2 id="live-title">Read the payroll yourself.</h2>
+        <p class="live-intro">The dashboard is embedded from Tableau Public. Use the tabs to move between the four views, change the metric in the highlight table, and hover marks for details.</p>
+      </div>
+      <div class="live-grid">
+        <div class="live-frame-wrap">
+          <div class="live-frame">
+            <iframe class="tableau-frame" data-tableau src="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes&amp;:tabs=yes" title="Cincinnati Workforce Analytics Dashboard — interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="chart-meta live-meta"><span>Interactive · Tableau Public</span><span class="num">Cincinnati Open Data</span></div>
+        </div>
+        <aside class="live-guide" aria-labelledby="live-guide-title">
+          <p class="live-guide-label">How to interact</p>
+          <h3 id="live-guide-title">Four views, one dataset.</h3>
+          <ol class="live-steps"><li><span class="n">01</span><span>Use the tabs at the top to switch from the full dashboard to the treemap, bar chart, highlight table or scatter plot.</span></li><li><span class="n">02</span><span>In the highlight table, open Select Metric to switch between average salary, median salary and employee count.</span></li><li><span class="n">03</span><span>Hover marks for tooltips; the Tableau bar at the bottom provides undo, revert, download and share controls.</span></li><li><span class="n">04</span><span>For a larger canvas, open the full dashboard on Tableau Public.</span></li></ol>
+          <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open full screen on Tableau Public <span class="go" aria-hidden="true">↗</span></a>
+          <p class="live-fallback">The embedded dashboard may take a few seconds to load; if it does not appear, <a href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">open it on Tableau Public in a new tab <span aria-hidden="true">↗</span></a>.</p>
+        </aside>
+      </div>
+    </section>
 
     <div class="article-body">
       <div class="article-layout">
         <article class="article-main">
           <section class="article-section" id="question">
-            <p class="kicker">01 · The question</p>
+            <p class="kicker">02 · The question</p>
             <h2>Where does the money go, and who does the work?</h2>
             <p class="lede-large">How can payroll, role structure, and diversity metrics be visualised so leaders can quickly identify pay concentration, demographic composition, and tenure-based role segmentation?</p>
           </section>
 
           <section class="article-section" id="data">
-            <p class="kicker">02 · The data</p>
+            <p class="kicker">03 · The data</p>
             <h2>A public payroll, read as a workforce.</h2>
             <p>The dashboard uses the City of Cincinnati’s open payroll data: employee pay and workforce records covering location, department, job title, age range, gender, race, annual salary, and hire date.</p><p>Preparation included standardising category labels, building calculated fields for tenure and parameter-driven metric selection, and filtering to departments with enough representation for analysis. Every filter, calculation, and aggregation in Tableau is a transformation of that one official dataset.</p>
             <p>Data source: <a href="https://data.cincinnati-oh.gov/Efficient-Service-Delivery/City-of-Cincinnati-Employees-w-Salaries/wmj4-ygbf/about_data" target="_blank" rel="noreferrer">City of Cincinnati Employees w Salaries <span aria-hidden="true">↗</span></a></p>
           </section>
 
           <section class="article-section" id="findings">
-            <p class="kicker">03 · What stands out</p>
+            <p class="kicker">04 · What stands out</p>
             <h2>Four patterns to carry into the dashboard.</h2>
             <div class="insight-grid"><div class="insight"><span class="n">01</span><p>Compensation concentration is not evenly distributed across locations and roles.</p></div><div class="insight"><span class="n">02</span><p>Payroll share by age and gender can diverge from headcount distribution, which is useful for equity review.</p></div><div class="insight"><span class="n">03</span><p>The diversity picture changes depending on whether the lens is pay level or employee count, so parameter switching is essential.</p></div><div class="insight"><span class="n">04</span><p>Tenure and salary clusters provide a compact view of workforce strata from entry-level roles to leadership.</p></div></div>
           </section>
 
           <section class="article-section" id="walkthrough">
-            <p class="kicker">04 · Dashboard walkthrough</p>
+            <p class="kicker">05 · Dashboard walkthrough</p>
             <h2>Four views, one question at a time.</h2>
-            <div class="view-block" id="view-1"><h3>01 · Treemap: top-paying roles by location</h3><p>The treemap answers where pay is concentrated. The top five city locations are chosen by employee count; within each location, the three job titles with the highest average annual salary are shown. Box size encodes average salary and colour distinguishes location.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-treemap.png" alt="Tableau treemap of the highest-paid jobs in major Cincinnati locations, with box area showing average salary and colour showing location." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 02 · Treemap: highest-paid jobs by location</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Top five city locations by employee count; within each location, the three job titles with the highest average annual salary.</li><li>Box size encodes average salary; colour distinguishes location.</li><li>Decision support: quickly identifies where compensation is concentrated and which roles drive high payroll in each major location.</li></ul></div><div class="view-block" id="view-2"><h3>02 · Bar chart: payroll share and composition by age &amp; gender</h3><p>The bar chart splits total annual payroll by age range and sets gender side by side within each group. A reference line marks average payroll per age group, and labels use a percent-of-total table calculation.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-bars.png" alt="Tableau bar chart of annual payroll by age range and gender, with a reference line for average payroll." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 03 · Bar chart: payroll composition by age and gender</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Total annual payroll, in millions, by age range.</li><li>Side-by-side bars split by gender; a reference line marks average payroll per age group.</li><li>Labels use a percent-of-total table calculation to show each bar’s share of total city payroll.</li><li>Decision support: reveals payroll composition across demographics and flags age-gender segments with outsized payroll share.</li></ul></div><div class="view-block" id="view-3"><h3>03 · Highlight table: representation in high-paying departments</h3><p>The highlight table crosses department with race, with cell colour driven by a parameterised metric. Readers can switch between average salary, median salary, and employee count, and restrict the view to departments with at least five employees among the five highest-paying departments.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-heatmap.png" alt="Tableau highlight table of average salary by department and race, with darker cells representing higher values." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 04 · Highlight table: representation in high-paying departments</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Heatmap crossing department and race, with cell colour controlled by a parameterised metric.</li><li>Parameter options: average salary, median salary, employee count.</li><li>Filters keep departments with at least five employees and restrict the view to the top five departments by average salary.</li><li>Decision support: lets users switch analytical lens instantly and assess representation in high-paying departments.</li></ul></div><div class="view-block" id="view-4"><h3>04 · Scatter plot: tenure and salary segmentation</h3><p>Each point in the scatter plot is a job title. The x-axis is average years of service, calculated from hire date; the y-axis is average annual salary. Four clusters mark different career stages and pay bands.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Tableau scatter plot showing four tenure and salary clusters." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 05 · Scatter plot: tenure and salary segmentation</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Each point represents a job title. X-axis: average years of service, calculated from hire date. Y-axis: average annual salary.</li><li>Clusters: 1 Senior / Supervisory; 2 Entry-Level Roles; 3 Skilled / Mid-Career; 4 Executive / Leadership.</li><li>Decision support: segments workforce roles by compensation and tenure profile for targeted workforce planning.</li></ul></div>
+            <div class="view-block" id="view-1"><h3>01 · Treemap: top-paying roles by location</h3><p>The treemap answers where pay is concentrated. The top five city locations are chosen by employee count; within each location, the three job titles with the highest average annual salary are shown. Box size encodes average salary and colour distinguishes location.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-treemap.png" alt="Tableau treemap of the highest-paid jobs in major Cincinnati locations, with box area showing average salary and colour showing location." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 01 · Treemap: highest-paid jobs by location</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Top five city locations by employee count; within each location, the three job titles with the highest average annual salary.</li><li>Box size encodes average salary; colour distinguishes location.</li><li>Decision support: quickly identifies where compensation is concentrated and which roles drive high payroll in each major location.</li></ul></div><div class="view-block" id="view-2"><h3>02 · Bar chart: payroll share and composition by age &amp; gender</h3><p>The bar chart splits total annual payroll by age range and sets gender side by side within each group. A reference line marks average payroll per age group, and labels use a percent-of-total table calculation.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-bars.png" alt="Tableau bar chart of annual payroll by age range and gender, with a reference line for average payroll." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 02 · Bar chart: payroll composition by age and gender</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Total annual payroll, in millions, by age range.</li><li>Side-by-side bars split by gender; a reference line marks average payroll per age group.</li><li>Labels use a percent-of-total table calculation to show each bar’s share of total city payroll.</li><li>Decision support: reveals payroll composition across demographics and flags age-gender segments with outsized payroll share.</li></ul></div><div class="view-block" id="view-3"><h3>03 · Highlight table: representation in high-paying departments</h3><p>The highlight table crosses department with race, with cell colour driven by a parameterised metric. Readers can switch between average salary, median salary, and employee count, and restrict the view to departments with at least five employees among the five highest-paying departments.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-heatmap.png" alt="Tableau highlight table of average salary by department and race, with darker cells representing higher values." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 03 · Highlight table: representation in high-paying departments</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Heatmap crossing department and race, with cell colour controlled by a parameterised metric.</li><li>Parameter options: average salary, median salary, employee count.</li><li>Filters keep departments with at least five employees and restrict the view to the top five departments by average salary.</li><li>Decision support: lets users switch analytical lens instantly and assess representation in high-paying departments.</li></ul></div><div class="view-block" id="view-4"><h3>04 · Scatter plot: tenure and salary segmentation</h3><p>Each point in the scatter plot is a job title. The x-axis is average years of service, calculated from hire date; the y-axis is average annual salary. Four clusters mark different career stages and pay bands.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Tableau scatter plot showing four tenure and salary clusters." loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 04 · Scatter plot: tenure and salary segmentation</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Each point represents a job title. X-axis: average years of service, calculated from hire date. Y-axis: average annual salary.</li><li>Clusters: 1 Senior / Supervisory; 2 Entry-Level Roles; 3 Skilled / Mid-Career; 4 Executive / Leadership.</li><li>Decision support: segments workforce roles by compensation and tenure profile for targeted workforce planning.</li></ul></div>
           </section>
 
           <section class="article-section" id="takeaways">
-            <p class="kicker">05 · What I took from it</p>
+            <p class="kicker">06 · What I took from it</p>
             <h2>From question to interface.</h2>
             <h3>Skills demonstrated</h3>
             <ul><li>Turning business questions into dashboard-ready analytical views.</li><li>Building interactive Tableau components: parameters, table calculations, and clustering.</li><li>Designing visuals that balance readability with analytical depth.</li><li>Communicating findings for hiring, compensation, and workforce planning decisions.</li></ul>
-            <h3>How to interact</h3>
-            <ol><li>Use the location and demographic filters to narrow the analysis scope.</li><li>Switch the metric parameter in the third view to compare salary and headcount patterns.</li><li>Hover over points in the scatter plot to inspect cluster-level role characteristics.</li><li>Read the treemap and bar chart together to compare where pay concentration and demographic composition align.</li></ol>
             <p class="footnote-small">Data note: dashboard inputs come from the City of Cincinnati Open Data portal. All filters, calculations, and aggregations are transformations of that dataset. Source data and chart snapshots are used for study and portfolio presentation.</p>
           </section>
         </article>
 
         <aside class="article-aside" aria-label="On this page">
           <div class="aside-live">
-            <h2>Open the live dashboard</h2>
-            <p>Explore the four views directly on Tableau Public, filter by location and group, and switch the metric parameter.</p>
-            <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open dashboard <span class="go" aria-hidden="true">↗</span></a>
+            <h2>Open the full dashboard</h2>
+            <p>View the complete dashboard on Tableau Public for a larger canvas.</p>
+            <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open on Tableau Public <span class="go" aria-hidden="true">↗</span></a>
           </div>
           <div class="aside-card">
             <h2>On this page</h2>
-            <ol class="aside-nav"><li><a href="#question"><span class="n">01</span><span>The question</span></a></li><li><a href="#data"><span class="n">02</span><span>The data</span></a></li><li><a href="#findings"><span class="n">03</span><span>What stands out</span></a></li><li><a href="#walkthrough"><span class="n">04</span><span>Walkthrough</span></a></li><li><a href="#takeaways"><span class="n">05</span><span>Takeaways</span></a></li></ol>
+            <ol class="aside-nav"><li><a href="#live-dashboard"><span class="n">01</span><span>Live dashboard</span></a></li><li><a href="#question"><span class="n">02</span><span>The question</span></a></li><li><a href="#data"><span class="n">03</span><span>The data</span></a></li><li><a href="#findings"><span class="n">04</span><span>What stands out</span></a></li><li><a href="#walkthrough"><span class="n">05</span><span>Walkthrough</span></a></li><li><a href="#takeaways"><span class="n">06</span><span>Takeaways</span></a></li></ol>
           </div>
         </aside>
       </div>
@@ -143,7 +164,7 @@
       </div>
       <div class="footer-col">
         <h2>Colophon</h2>
-        <p>Static HTML, CSS and JavaScript. Set in Newsreader and Libre Franklin. No analytics, no trackers.</p>
+        <p>Static HTML, CSS and JavaScript. Set in Newsreader and Libre Franklin. No first-party analytics or trackers; the embedded Tableau view is served by Tableau Public.</p>
       </div>
     </div>
     <div class="footer-bottom">

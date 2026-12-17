@@ -78,6 +78,26 @@
     });
   }
 
+  /* The Tableau workbook has a fixed desktop canvas and a taller phone layout.
+     Match the iframe height to the rendered width so neither layout is clipped. */
+  function fitTableauFrames() {
+    var frames = document.querySelectorAll('iframe[data-tableau]');
+    if (!frames.length) return;
+    function resize(frame) {
+      var width = frame.getBoundingClientRect().width || frame.offsetWidth;
+      if (!width) return;
+      frame.style.height = (width <= 500 ? 1180 : 900) + 'px';
+    }
+    frames.forEach(function (frame) {
+      resize(frame);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(function () { resize(frame); }).observe(frame);
+      } else {
+        window.addEventListener('resize', function () { resize(frame); });
+      }
+    });
+  }
+
   /* Masthead / issue chrome --------------------------------------------- */
   function applyChrome(data) {
     var semesters = Array.isArray(data.semesters) ? data.semesters : [];
@@ -346,6 +366,7 @@
   }
 
   updateLanguageLinks();
+  fitTableauFrames();
 
   var dataPromise = fetch('/data/courses.json', { cache: 'no-cache' }).then(function (response) {
     if (!response.ok) throw new Error('HTTP ' + response.status);

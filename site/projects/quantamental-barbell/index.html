@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
 <title>The 10-Asset Quantamental Barbell · Chen Hejian</title>
 <meta name="description" content="An interactive research dossier: after-tax risk budgeting, factor decomposition, 5,000-path stress tests, five equity initiations and circuit-breaker governance on a $30,000 hypothetical model portfolio." />
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/fonts.css?v=4555f9ce84" />
 <link rel="canonical" href="https://jermainechen404.github.io/projects/quantamental-barbell/">
 <meta name="theme-color" content="#fff1e5">
 <meta property="og:type" content="website">
@@ -26,11 +28,12 @@
     --ink: #33302e;
     --ink-secondary: #4d4845;
     --ink-muted: #66605c;
-    --navy: #0d7680;
-    --navy-soft: #0a5e66;
-    --gold: #990f3d;
-    --green: #0d7680;
-    --green-soft: #e7f0ef;
+    /* 4-Color FT Visual Journalism Semantic Data Palette (Zero Collisions) */
+    --navy: #0f5499;
+    --navy-soft: #0a3d73;
+    --gold: #a66a00;
+    --green: #09815c;
+    --green-soft: #e6f4ef;
     --amber: #8a5a00;
     --amber-soft: #fbf1e2;
     --crimson: #990f3d;
@@ -39,8 +42,8 @@
     --border-strong: #ccc1b7;
     --chart-grid: #efdccd;
     --bar-muted: #b9a99b;
-    --font-serif: "Newsreader", "Noto Serif SC", Georgia, serif;
-    --font-sans: "Libre Franklin", "Noto Serif SC", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "Libre Franklin", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
     --paper: #fff1e5;
     --rule: #e6d9ce;
@@ -63,10 +66,11 @@
     line-height: 1.62;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
     transition: background-color 0.18s ease, color 0.18s ease;
   }
 
-  a { color: var(--navy); text-decoration: none; }
+  a { color: var(--teal); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
   /* --- Top Institutional Navigation Bar (Synced with JermaineChen404.github.io) --- */
@@ -139,13 +143,19 @@
     text-decoration: none;
     transition: border-color 0.14s, background-color 0.14s;
   }
-  .btn:hover { border-color: var(--navy); text-decoration: none; background: var(--surface-alt); }
+  .btn:hover { border-color: var(--teal); text-decoration: none; background: var(--surface-alt); }
   .btn-primary {
-    background: var(--navy);
-    border-color: var(--navy);
+    background: var(--teal);
+    border-color: var(--teal);
     color: #FFFFFF;
   }
-  .btn-primary:hover { opacity: 0.9; background: var(--navy); color: #FFFFFF; }
+  .btn-primary:hover { opacity: 0.92; background: var(--teal-dark); border-color: var(--teal-dark); color: #FFFFFF; }
+  .btn-claret {
+    background: var(--claret);
+    border-color: var(--claret);
+    color: #FFFFFF;
+  }
+  .btn-claret:hover { opacity: 0.92; background: #7d0c32; border-color: #7d0c32; color: #FFFFFF; }
 
   /* --- Page Container --- */
   .container {
@@ -156,7 +166,7 @@
 
   /* --- Editorial Masthead --- */
   .masthead {
-    border-top: 3px solid var(--navy);
+    border-top: 3px solid var(--slate);
     border-bottom: 1px solid var(--border);
     padding: 26px 0 24px 0;
     margin-bottom: 32px;
@@ -166,7 +176,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--claret);
     margin-bottom: 10px;
   }
   .masthead h1 {
@@ -254,7 +264,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    border-bottom: 1.5px solid var(--navy);
+    border-bottom: 1.5px solid var(--ink);
     padding-bottom: 8px;
     margin-bottom: 18px;
   }
@@ -263,7 +273,7 @@
     font-weight: 700;
     letter-spacing: 0.11em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--claret);
     display: block;
     margin-bottom: 3px;
   }
@@ -317,10 +327,10 @@
     cursor: pointer;
     border-radius: 2px;
   }
-  .seg-btn:hover { border-color: var(--navy); color: var(--ink); }
+  .seg-btn:hover { border-color: var(--teal); color: var(--ink); }
   .seg-btn.active {
-    background: var(--navy);
-    border-color: var(--navy);
+    background: var(--teal);
+    border-color: var(--teal);
     color: #FFFFFF;
   }
 
@@ -353,7 +363,11 @@
     background: var(--surface);
     border: 1px solid var(--border);
     padding: 18px 20px;
+    min-width: 0;
+    max-width: 100%;
   }
+  .grid-2 > *, .grid-equal > *, .kpi-cell, .exhibit-card, .alpha-card { min-width: 0; }
+  .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
   .panel-title {
     font-size: 11.5px;
     font-weight: 700;
@@ -376,7 +390,6 @@
   }
 
   /* --- Institutional Booktabs Tables --- */
-  .table-wrap { overflow-x: auto; }
   table.booktabs {
     width: 100%;
     border-collapse: collapse;
@@ -468,8 +481,8 @@
   }
   .tab-btn:hover { color: var(--ink); }
   .tab-btn.active {
-    color: var(--navy);
-    border-bottom-color: var(--navy);
+    color: var(--teal-dark);
+    border-bottom-color: var(--teal);
   }
 
   /* --- Alpha Research Desk Selector --- */
@@ -563,7 +576,7 @@
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--claret);
   }
   .exhibit-card h4 {
     font-family: var(--font-serif);
@@ -628,11 +641,11 @@
   /* --- Responsive --- */
   @media (max-width: 980px) {
     .nav-links { display: none; }
-    .kpi-tape { grid-template-columns: repeat(2, 1fr); }
+    .kpi-tape { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi-cell { border-bottom: 1px solid var(--border); }
-    .grid-2, .grid-equal, .exhibit-grid { grid-template-columns: 1fr; }
-    .alpha-strip { grid-template-columns: repeat(2, 1fr); }
-    .alpha-metrics-6 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2, .grid-equal, .exhibit-grid { grid-template-columns: minmax(0, 1fr); }
+    .alpha-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .alpha-metrics-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   /* --- Site chrome (mirrors jermainechen404.github.io) --- */
@@ -684,10 +697,33 @@
   }
   .site-nav-edition .site-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--claret); }
   @media (max-width: 760px) {
+    .site-wrap, .topbar-inner, .container { width: min(calc(100% - 28px), 1220px); max-width: 100%; }
+    .site-topbar .site-wrap { flex-wrap: wrap; padding: 8px 0; gap: 6px 12px; justify-content: center; font-size: 9px; }
+    .site-topbar .site-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .site-topbar .site-lang { border-left: 0; padding-left: 0; }
     .site-mast-side, .site-topbar .site-mid { display: none; }
-    .site-wordmark { font-size: 42px; }
-    .site-mainnav .site-wrap { gap: 18px; overflow-x: auto; }
+    .site-masthead { width: min(calc(100% - 28px), 1220px); padding: 20px 0 16px; }
+    .site-wordmark { font-size: 38px; }
+    .site-wordmark .site-alias { display: block; font-size: .33em; margin: 6px 0 0; }
+    .site-mast-sub { font-size: 8.5px; letter-spacing: .14em; margin-top: 9px; gap: 8px; }
+    .site-mast-sub::before, .site-mast-sub::after { width: 18px; }
+    .site-mainnav .site-wrap { gap: 16px; overflow-x: auto; }
     .site-nav-edition { display: none; }
+    .topbar-inner { height: auto; padding: 8px 0; flex-wrap: wrap; gap: 7px 8px; }
+    .crumb { font-size: 11.5px; white-space: normal; }
+    .crumb-sep, .crumb-cur { display: none; }
+    .top-actions { gap: 5px; flex-wrap: wrap; white-space: normal; }
+    .btn { padding: 5px 8px; font-size: 11px; }
+    .container { padding: 20px 0 56px; }
+    .kpi-tape { grid-template-columns: minmax(0, 1fr); }
+    .kpi-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .kpi-cell:last-child { border-bottom: none; }
+    .alpha-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .alpha-metrics-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel { padding: 13px 11px; }
+    .controls-bar { padding: 11px; }
+    .ctrl-group { min-width: 0 !important; max-width: 100%; }
+    .callout-bar, .masthead-sub, .sec-desc { overflow-wrap: anywhere; }
   }
 </style>
 </head>
@@ -739,6 +775,7 @@
       <a href="#exhibits">Exhibits</a>
     </nav>
     <div class="top-actions">
+      <a class="btn btn-claret" href="monitor/">Live Monitor &rarr;</a>
       <a class="btn btn-primary" href="Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">31-Page PDF &darr;</a>
       <a class="btn" href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noopener">GitHub &nearr;</a>
     </div>
@@ -970,7 +1007,7 @@
     <div class="panel" id="alphaDetailPanel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <div>
-          <div id="aSector" style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--gold);"></div>
+          <div id="aSector" style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--claret);"></div>
           <h3 id="aName" style="font-family:var(--font-serif);font-size:21px;margin:2px 0 0 0;"></h3>
         </div>
         <div id="aVerdictWrap"></div>
@@ -1080,6 +1117,7 @@
       <strong>Quantamental Barbell Portfolio Research</strong> &bull; By <a href="/about/">Chen Hejian (Jermaine)</a> &bull;
       <a href="/">Academic notebook</a> &bull;
       <a href="/projects/">Selected work</a> &bull;
+      <a href="monitor/">Live portfolio monitor</a> &bull;
       <a href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noopener">GitHub repository</a>
     </div>
     <div>

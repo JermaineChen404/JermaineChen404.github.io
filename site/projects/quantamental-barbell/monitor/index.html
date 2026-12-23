@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>Live Portfolio Monitor &amp; Operations Terminal · Chen Hejian</title>
+<meta name="description" content="Daily portfolio operations terminal for the 10-Asset Quantamental Barbell: live quotes, SMA50/SMA200 &amp; 63d relative strength charts, US Treasury yield curve, macro prints, curated news, and mechanical Buy/Trim/Circuit-Breaker alerts." />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/fonts.css?v=4555f9ce84" />
+<link rel="canonical" href="https://jermainechen404.github.io/projects/quantamental-barbell/monitor/" />
+<meta name="theme-color" content="#fff1e5" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chen Hejian — Academic notebook" />
+<meta property="og:title" content="Live Portfolio Monitor &amp; Operations Terminal · Chen Hejian" />
+<meta property="og:description" content="Institutional daily monitoring dashboard: live quotes, interactive charts, US macro cockpit, curated company/market news, and automated Buy/Trim/Circuit-Breaker alerts." />
+<meta property="og:url" content="https://jermainechen404.github.io/projects/quantamental-barbell/monitor/" />
+
+<style>
+  /* =========================================================================
+     FT MARKETS × BUY-SIDE RISK DESK TERMINAL DESIGN SYSTEM
+     Salmon broadsheet paper (#fff1e5), crisp white data cards, tabular nums,
+     4-color FT Visual Journalism semantic system (Oxford / Jade / Ochre / Claret)
+     ========================================================================= */
+  :root {
+    --bg: #fff1e5;
+    --surface: #ffffff;
+    --surface-alt: #f2dfce;
+    --surface-tint: #fff7ef;
+    --ink: #33302e;
+    --ink-secondary: #4d4845;
+    --ink-muted: #66605c;
+    --slate: #262a33;
+    --teal: #0d7680;
+    --teal-dark: #0a5e66;
+    --oxford: #0f5499;
+    --oxford-soft: #e8f0f8;
+    --green: #09815c;
+    --green-soft: #e6f4ef;
+    --gold: #a66a00;
+    --gold-soft: #fbf1e2;
+    --crimson: #990f3d;
+    --crimson-soft: #f9e9ec;
+    --border: #e6d9ce;
+    --border-strong: #ccc1b7;
+    --chart-grid: #efdccd;
+    --bar-muted: #b9a99b;
+    --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "Libre Franklin", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.56;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
+
+  /* --- Shared Site Chrome (Synced with jermainechen404.github.io) --- */
+  .site-wrap { width: min(calc(100% - 64px), 1260px); margin-inline: auto; }
+  .site-topbar { background: var(--slate); color: #fff; }
+  .site-topbar .site-wrap {
+    position: relative; min-height: 34px; display: flex; align-items: center;
+    justify-content: space-between; gap: 22px; font-size: 10px; font-weight: 500;
+    letter-spacing: .085em; line-height: 1.35; text-transform: uppercase;
+  }
+  .site-topbar .site-mid { position: absolute; left: 50%; transform: translateX(-50%); color: #c9c7c5; white-space: nowrap; }
+  .site-topbar .site-links { display: flex; align-items: center; gap: 17px; white-space: nowrap; }
+  .site-topbar .site-links a { color: #fff; display: inline-flex; align-items: center; gap: 5px; }
+  .site-topbar .site-links a:hover { color: #9dd8de; text-decoration: none; }
+  .site-topbar .site-lang { border-left: 1px solid rgba(255,255,255,.3); padding-left: 17px; }
+
+  .site-header { background: var(--bg); }
+  .site-masthead { position: relative; width: min(calc(100% - 64px), 1260px); margin: 0 auto; padding: 20px 0 16px; text-align: center; }
+  .site-wordmark {
+    display: inline-block; font-family: var(--font-serif); font-weight: 500; font-size: 52px;
+    line-height: .94; letter-spacing: -.035em; color: var(--ink);
+  }
+  .site-wordmark:hover { text-decoration: none; }
+  .site-wordmark .site-alias { font-style: italic; font-weight: 400; font-size: .37em; letter-spacing: -.01em; margin-left: .12em; }
+  .site-mast-sub {
+    display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px;
+    font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .site-mast-sub::before, .site-mast-sub::after { content: ""; width: 34px; height: 1px; background: var(--crimson); opacity: .55; }
+  .site-mast-side {
+    position: absolute; bottom: 24px; font-size: 9.5px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .site-mast-side.left { left: 0; }
+  .site-mast-side.right { right: 0; }
+
+  .site-mainnav { border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--ink); }
+  .site-mainnav .site-wrap { display: flex; align-items: stretch; gap: 32px; min-height: 42px; }
+  .site-mainnav a {
+    display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600;
+    letter-spacing: .025em; position: relative; white-space: nowrap; color: var(--ink);
+  }
+  .site-mainnav a:hover { color: var(--teal-dark); text-decoration: none; }
+  .site-mainnav a[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--crimson);
+  }
+  .site-nav-edition {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 10px;
+    font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .site-nav-edition .site-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
+
+  /* --- Dark Market Pulse Ticker Ribbon --- */
+  .pulse-strip {
+    background: var(--slate);
+    color: #f3efe9;
+    border-bottom: 1px solid #14171d;
+  }
+  .pulse-inner {
+    width: min(calc(100% - 64px), 1260px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .pulse-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 11.5px;
+    padding-right: 14px;
+    border-right: 1px solid rgba(255,255,255,0.14);
+  }
+  .pulse-item:last-child { border-right: 0; padding-right: 0; }
+  .pulse-lbl { font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #b8b5b0; text-transform: uppercase; }
+  .pulse-px { font-family: var(--font-mono); font-weight: 700; color: #ffffff; }
+  .pulse-chg { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; }
+  .pulse-chg.up { color: #5cd6b0; }
+  .pulse-chg.dn { color: #ff8aa8; }
+  .pulse-chg.flat { color: #c9c7c5; }
+  .pulse-meta {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    color: #c9c7c5;
+    white-space: nowrap;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #5cd6b0;
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(92, 214, 176, 0.25);
+  }
+
+  /* --- Sticky Operations Bar --- */
+  .ops-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .ops-inner {
+    width: min(calc(100% - 64px), 1260px);
+    margin: 0 auto;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+  }
+  .crumb { display: flex; align-items: center; gap: 7px; font-size: 12px; white-space: nowrap; }
+  .crumb a { color: var(--ink); font-weight: 600; }
+  .crumb a:hover { color: var(--teal); text-decoration: none; }
+  .crumb-sep, .crumb-cur { color: var(--ink-muted); }
+
+  .sec-nav {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sec-nav a { color: var(--ink-secondary); }
+  .sec-nav a:hover { color: var(--teal); text-decoration: none; }
+
+  .ops-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; font-size: 11.5px; font-weight: 600;
+    border-radius: 2px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color .14s, background-color .14s;
+  }
+  .btn:hover { border-color: var(--teal); background: var(--surface-alt); text-decoration: none; }
+  .btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+  .btn-claret { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .btn-claret:hover { background: #7a0b30; border-color: #7a0b30; color: #fff; }
+  .btn-ghost { background: var(--surface-tint); }
+
+  /* --- Main Container --- */
+  .container {
+    width: min(calc(100% - 64px), 1260px);
+    margin: 0 auto;
+    padding: 26px 0 72px;
+  }
+
+  /* --- Masthead Banner --- */
+  .term-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-top: 3px solid var(--slate);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 18px 0 16px;
+    margin-bottom: 20px;
+  }
+  .kicker {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--crimson); margin-bottom: 6px;
+  }
+  .term-head h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3.2vw, 35px);
+    font-weight: 600; line-height: 1.12; letter-spacing: -.015em;
+    margin: 0 0 6px;
+  }
+  .term-sub {
+    font-size: 13.5px; color: var(--ink-secondary); max-width: 780px; margin: 0;
+  }
+  .head-status-box {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* --- Pills & Badges --- */
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase; border-radius: 2px;
+    white-space: nowrap;
+  }
+  .pill-green { background: var(--green-soft); color: var(--green); }
+  .pill-crimson { background: var(--crimson-soft); color: var(--crimson); }
+  .pill-gold { background: var(--gold-soft); color: var(--gold); }
+  .pill-oxford { background: var(--oxford-soft); color: var(--oxford); }
+  .pill-muted { background: var(--surface-alt); color: var(--ink-secondary); }
+  .pill-slate { background: var(--slate); color: #fff; }
+
+  /* --- Top KPI Strip --- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    margin-bottom: 18px;
+  }
+  .kpi-cell {
+    padding: 13px 15px;
+    border-right: 1px solid var(--border);
+    min-width: 0;
+  }
+  .kpi-cell:last-child { border-right: 0; }
+  .kpi-lbl {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--ink-muted); margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 21px; font-weight: 700; line-height: 1.15; color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  .kpi-val.pos { color: var(--green); }
+  .kpi-val.neg { color: var(--crimson); }
+  .kpi-val.ox { color: var(--oxford); }
+  .kpi-val.gold { color: var(--gold); }
+  .kpi-sub { font-size: 11.2px; color: var(--ink-muted); margin-top: 4px; line-height: 1.35; }
+
+  /* --- Sections & Panels --- */
+  section.block { margin-bottom: 38px; scroll-margin-top: 64px; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 7px; margin-bottom: 14px;
+  }
+  .sec-num {
+    display: block; font-size: 10px; font-weight: 700; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--crimson); margin-bottom: 2px;
+  }
+  .sec-head h2 {
+    font-family: var(--font-serif); font-size: 21px; font-weight: 600; margin: 0;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 15px 17px;
+    min-width: 0;
+  }
+  .panel-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 6px;
+  }
+  .panel-title .sub {
+    font-weight: 500; text-transform: none; letter-spacing: 0;
+    color: var(--ink-muted); font-size: 11.2px;
+  }
+
+  .grid-65-35 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+
+  /* --- Control Strip & Segmented Buttons --- */
+  .ctrl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 14px; padding: 10px 14px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    margin-bottom: 12px;
+  }
+  .ctrl-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .ctrl-lbl {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink-muted); margin-right: 4px;
+  }
+  .seg {
+    padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--ink-secondary); cursor: pointer; border-radius: 2px;
+  }
+  .seg:hover { border-color: var(--teal); color: var(--ink); }
+  .seg.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .seg.sim-active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+  /* --- Command Action Queue Cards --- */
+  .alert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 12px; }
+  .alert-card {
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--teal);
+    background: var(--surface);
+    padding: 13px 15px;
+    min-width: 0;
+  }
+  .alert-grid > *, .grid-65-35 > *, .grid-2 > *, .grid-3 > *, .news-grid > *, .kill-grid > *, .kv-grid > * { min-width: 0; }
+  .alert-card.buy { border-left-color: var(--green); background: var(--green-soft); }
+  .alert-card.trim { border-left-color: var(--crimson); background: var(--crimson-soft); }
+  .alert-card.halt { border-left-color: var(--crimson); background: #fff5f6; }
+  .alert-card.sweep { border-left-color: var(--gold); background: var(--gold-soft); }
+  .alert-card.deploy { border-left-color: var(--oxford); background: var(--oxford-soft); }
+  .alert-card.clear { border-left-color: var(--green); background: var(--surface); }
+  .alert-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .alert-title { font-weight: 700; font-size: 13px; color: var(--ink); }
+  .alert-body { font-size: 12.4px; color: var(--ink-secondary); line-height: 1.5; margin: 0; }
+  .alert-ticket {
+    margin-top: 8px; padding: 6px 9px;
+    background: rgba(255,255,255,0.75); border: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  /* --- Booktabs Live Holdings Table --- */
+  .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  table.booktabs { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  table.booktabs thead th {
+    text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--ink-muted); padding: 8px 8px;
+    border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  table.booktabs thead th.num, table.booktabs tbody td.num { text-align: right; white-space: nowrap; }
+  table.booktabs tbody td {
+    padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: middle;
+  }
+  table.booktabs tbody tr.holding-row { cursor: pointer; transition: background-color .12s; }
+  table.booktabs tbody tr.holding-row:hover { background: var(--surface-tint); }
+  table.booktabs tbody tr.holding-row.selected {
+    background: var(--surface-alt);
+    box-shadow: inset 3px 0 0 var(--teal);
+  }
+  table.booktabs tbody tr.total-row {
+    font-weight: 700; background: var(--surface-alt);
+    border-top: 1px solid var(--border-strong); border-bottom: 1.5px solid var(--ink);
+  }
+  .tk-cell { font-family: var(--font-mono); font-weight: 700; font-size: 12.5px; color: var(--oxford); }
+  .tk-sub { display: block; font-family: var(--font-sans); font-weight: 500; font-size: 10.5px; color: var(--ink-muted); }
+  .chg-pos { color: var(--green); font-weight: 600; }
+  .chg-neg { color: var(--crimson); font-weight: 600; }
+  .chg-flat { color: var(--ink-muted); }
+
+  /* Relative Drift Rail (-25% to +25%) */
+  .drift-rail {
+    position: relative; width: 108px; height: 10px;
+    background: #f0e6dc; border: 1px solid var(--border-strong);
+    margin: 2px 0;
+  }
+  .drift-mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--ink); }
+  .drift-bar { position: absolute; top: 1px; bottom: 1px; }
+  .drift-lbl { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; }
+
+  /* --- Chart Readout & TradingView Container --- */
+  .chart-readout {
+    display: flex; flex-wrap: wrap; gap: 8px 16px;
+    padding: 7px 10px; background: var(--surface-tint); border: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11.2px; margin-bottom: 10px;
+  }
+  .tv-frame {
+    width: 100%; height: 420px; border: 1px solid var(--border); background: #fff;
+  }
+
+  /* Telemetry Key-Value Grid */
+  .kv-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; margin-bottom: 12px;
+  }
+  .kv-box {
+    padding: 8px 10px; background: var(--surface-tint); border: 1px solid var(--border);
+  }
+  .kv-k { font-size: 9.8px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+  .kv-v { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+  /* 52W Range Bar */
+  .range-track { position: relative; height: 7px; background: var(--surface-alt); border: 1px solid var(--border-strong); margin: 7px 0 4px; }
+  .range-dot { position: absolute; top: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--oxford); border: 2px solid #fff; transform: translateX(-50%); box-shadow: 0 0 0 1px var(--oxford); }
+
+  /* --- News Feed Grid --- */
+  .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .news-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+    transition: border-color .14s;
+  }
+  .news-card:hover { border-color: var(--teal); }
+  .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 10.5px; color: var(--ink-muted); }
+  .news-title { font-family: var(--font-serif); font-size: 15px; font-weight: 600; line-height: 1.32; color: var(--ink); margin: 0 0 6px; }
+  .news-title a { color: var(--ink); }
+  .news-title a:hover { color: var(--teal-dark); text-decoration: underline; }
+  .news-src { font-size: 11px; color: var(--ink-muted); display: flex; justify-content: space-between; }
+
+  /* --- Kill Criteria Cards --- */
+  .kill-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .kill-card {
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--slate); padding: 12px 13px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .kill-card.status-pass { border-top-color: var(--green); }
+  .kill-card.status-watch { border-top-color: var(--gold); }
+  .kill-card.status-breach { border-top-color: var(--crimson); background: var(--crimson-soft); }
+  .kill-list { margin: 6px 0 0; padding-left: 16px; font-size: 11.6px; color: var(--ink-secondary); line-height: 1.48; }
+  .kill-list li { margin-bottom: 4px; }
+  .kill-select {
+    width: 100%; padding: 5px 7px; font-size: 11.5px; font-weight: 700;
+    border: 1px solid var(--border-strong); background: var(--surface-tint); color: var(--ink);
+  }
+
+  /* --- Modal Drawer (Private Local Position Editor) --- */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(38, 42, 51, 0.65); padding: 20px;
+    align-items: center; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--ink);
+    width: min(760px, 100%); max-height: 90vh; overflow-y: auto;
+    padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .modal-head h3 { font-family: var(--font-serif); font-size: 21px; margin: 0; }
+  .pos-input {
+    width: 96px; padding: 4px 6px; font-family: var(--font-mono); font-size: 12px;
+    border: 1px solid var(--border-strong); background: var(--surface-tint); color: var(--ink);
+    text-align: right;
+  }
+  .search-input {
+    padding: 5px 9px; font-size: 12px; border: 1px solid var(--border-strong);
+    background: var(--surface-tint); color: var(--ink); border-radius: 2px; min-width: 180px;
+  }
+
+  /* --- Footer --- */
+  footer.site-footer {
+    border-top: 1.5px solid var(--ink); padding-top: 18px; margin-top: 40px;
+    font-size: 11.8px; color: var(--ink-muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* --- Responsive Breakpoints (Zero Mobile Overflow Verified at 390px) --- */
+  @media (max-width: 1100px) {
+    .sec-nav { display: none; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi-cell { border-bottom: 1px solid var(--border); }
+    .grid-65-35, .grid-2, .grid-3, .news-grid { grid-template-columns: minmax(0, 1fr); }
+    .kill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .site-wrap, .pulse-inner, .ops-inner, .container { width: min(calc(100% - 28px), 1260px); max-width: 100%; }
+    .site-topbar .site-wrap { flex-wrap: wrap; padding: 8px 0; gap: 6px 12px; justify-content: center; font-size: 9px; }
+    .site-topbar .site-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .site-topbar .site-lang { border-left: 0; padding-left: 0; }
+    .site-mast-side, .site-topbar .site-mid, .site-nav-edition { display: none; }
+    .site-masthead { width: min(calc(100% - 28px), 1260px); padding: 18px 0 14px; }
+    .site-wordmark { font-size: 38px; }
+    .site-wordmark .site-alias { display: block; font-size: .33em; margin: 6px 0 0; }
+    .site-mast-sub { font-size: 8.5px; letter-spacing: .14em; }
+    .site-mast-sub::before, .site-mast-sub::after { width: 18px; }
+    .site-mainnav .site-wrap { gap: 16px; overflow-x: auto; }
+    .ops-inner { flex-wrap: wrap; gap: 7px; padding: 8px 0; }
+    .crumb { white-space: normal; }
+    .crumb-sep, .crumb-cur { display: none; }
+    .ops-actions { gap: 5px; }
+    .btn { padding: 5px 8px; font-size: 11px; }
+    .container { padding: 18px 0 52px; }
+    .head-status-box { text-align: left; }
+    .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpi-cell { border-right: 0; }
+    .kpi-cell:last-child { border-bottom: 0; }
+    .kill-grid { grid-template-columns: minmax(0, 1fr); }
+    .alert-grid { grid-template-columns: minmax(0, 1fr); }
+    .panel { padding: 13px 11px; }
+    .term-sub, .alert-body, .news-title { overflow-wrap: anywhere; }
+    .search-input { width: 100%; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared Site Chrome -->
+<div class="site-topbar">
+  <div class="site-wrap">
+    <span>Chen Hejian &middot; Academic notebook</span>
+    <span class="site-mid">Fall 2026 &middot; Issue 01</span>
+    <span class="site-links">
+      <a href="https://github.com/JermaineChen404" target="_blank" rel="noreferrer">GitHub &#8599;</a>
+      <a href="https://www.linkedin.com/in/hejian-chen-b4945a35b/" target="_blank" rel="noreferrer">LinkedIn &#8599;</a>
+      <a class="site-lang" href="/zh/projects/" lang="zh-CN" hreflang="zh-CN">中文</a>
+    </span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="site-masthead">
+    <span class="site-mast-side left">Hong Kong</span>
+    <a class="site-wordmark" href="/">Chen Hejian<span class="site-alias">Jermaine</span></a>
+    <div class="site-mast-sub">Academic notebook &middot; HKUST</div>
+    <span class="site-mast-side right">Fall 2026</span>
+  </div>
+  <nav class="site-mainnav" aria-label="Primary">
+    <div class="site-wrap">
+      <a href="/">Home</a>
+      <a href="/courses/">Course workspaces</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/about/">About</a>
+      <span class="site-nav-edition"><span class="site-dot" aria-hidden="true"></span>Fall 2026 edition</span>
+    </div>
+  </nav>
+</header>
+
+<!-- Live Market Pulse Ribbon -->
+<div class="pulse-strip" aria-label="Market Pulse Tape">
+  <div class="pulse-inner" id="pulseTape">
+    <span class="pulse-item"><span class="pulse-lbl">Loading market feed...</span></span>
+  </div>
+</div>
+
+<!-- Sticky Operations Action Bar -->
+<div class="ops-bar">
+  <div class="ops-inner">
+    <div class="crumb">
+      <a href="/projects/quantamental-barbell/">&larr; Research Dossier</a>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-cur">Live Portfolio Monitor</span>
+    </div>
+    <nav class="sec-nav" aria-label="Terminal Sections">
+      <a href="#command">Alerts</a>
+      <a href="#holdings">Holdings</a>
+      <a href="#charts">Chart Desk</a>
+      <a href="#macro">Macro &amp; Econ</a>
+      <a href="#news">News</a>
+      <a href="#kill">Kill Criteria</a>
+    </nav>
+    <div class="ops-actions">
+      <span id="topAlertBadge" class="pill pill-green">0 Alerts</span>
+      <button class="btn btn-primary" id="editPosBtn" type="button">Edit Positions</button>
+      <button class="btn btn-ghost" id="syncBtcBtn" type="button" title="Fetch real-time BTC-USD spot from Coinbase">Sync BTC</button>
+      <a class="btn" href="../Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">PDF &darr;</a>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <!-- Terminal Masthead -->
+  <section class="term-head">
+    <div>
+      <div class="kicker">Quantamental Barbell &bull; Daily Portfolio Operations Terminal</div>
+      <h1>Live Portfolio Monitor &amp; Rebalance Desk</h1>
+      <p class="term-sub">
+        Real-time position drift, mechanical <strong>Buy / Trim / Circuit-Breaker / SGOV Dip-Buy</strong> order routing, 1-year technical &amp; relative-strength charts, US yield curve &amp; economic data, and curated holding news—synced twice daily via GitHub Actions with 100% browser-local custom position tracking.
+      </p>
+    </div>
+    <div class="head-status-box">
+      <div id="feedTimestamp">Feed: Loading...</div>
+      <div id="posModeLabel" style="margin-top:4px;">Mode: <strong>$30,000 Public Model</strong> (Private edits stay in your browser)</div>
+    </div>
+  </section>
+
+  <!-- Error Banner (only if JSON cannot load) -->
+  <div id="loadErrorBanner" style="display:none;padding:14px 16px;background:var(--crimson-soft);border:1px solid var(--crimson);margin-bottom:18px;font-size:13px;"></div>
+
+  <!-- Top 5 KPI Cards -->
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- =====================================================================
+       SECTION 1: COMMAND CENTER & MECHANICAL ACTION ALERT QUEUE
+       ===================================================================== -->
+  <section class="block" id="command">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Desk 01 &bull; Automated Trade Signal &amp; Risk Gate Engine</span>
+        <h2>Rebalance &amp; Risk Alert Queue</h2>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-lbl">Alert Preview</span>
+        <button class="seg sim-btn active" data-sim="live" type="button">Live Market</button>
+        <button class="seg sim-btn" data-sim="tsm_crash" type="button">Sim: TSM -32% (CB Halt)</button>
+        <button class="seg sim-btn" data-sim="lly_surge" type="button">Sim: LLY +38% (Trim)</button>
+        <button class="seg sim-btn" data-sim="bear_reclaim" type="button">Sim: -22% Dip Deploy</button>
+        <button class="seg sim-btn" data-sim="waterfall" type="button">Sim: -24% Waterfall Gate</button>
+      </div>
+    </div>
+    <div id="simNotice" style="display:none;margin-bottom:12px;padding:9px 13px;background:var(--crimson-soft);border-left:3px solid var(--crimson);font-size:12.3px;"></div>
+    <div class="alert-grid" id="alertQueue"></div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: 10-ASSET LIVE HOLDINGS & DRIFT MATRIX
+       ===================================================================== -->
+  <section class="block" id="holdings">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Desk 02 &bull; Live Quotes, Technicals &amp; ±25% Relative Drift Rails</span>
+        <h2>10-Asset Portfolio Watchlist &amp; Rebalance Matrix</h2>
+      </div>
+      <div class="ctrl-group">
+        <button class="seg grp-btn active" data-grp="all" type="button">All (10)</button>
+        <button class="seg grp-btn" data-grp="core" type="button">Core &amp; Anchor</button>
+        <button class="seg grp-btn" data-grp="alpha" type="button">Alpha-5</button>
+        <button class="seg grp-btn" data-grp="alt" type="button">Alt &amp; Shield</button>
+        <span style="width:1px;height:18px;background:var(--border-strong);margin:0 4px;"></span>
+        <button class="seg venue-btn active" data-venue="hkex" type="button">BTC: 9008.HK</button>
+        <button class="seg venue-btn" data-venue="us" type="button">BTC: IBIT</button>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:12px 14px;">
+      <div class="table-wrap">
+        <table class="booktabs" id="holdingsTable">
+          <thead>
+            <tr>
+              <th>Ticker / Sleeve</th>
+              <th class="num">Last Price</th>
+              <th class="num">1D %</th>
+              <th class="num">63D vs SCHG</th>
+              <th class="num">vs SMA50 / 200</th>
+              <th class="num">RSI(14)</th>
+              <th class="num">Curr / Tgt Wt</th>
+              <th>Rel. Drift (&plusmn;25%)</th>
+              <th>CB Check</th>
+              <th class="num">Action Signal</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="margin-top:8px;font-size:11.4px;color:var(--ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span>Click any row to load its 1-year technical chart, TradingView live feed, exact Trim/Buy trigger prices &amp; fundamentals below.</span>
+        <span id="whtFootNote"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: TICKER DEEP-DIVE CHART & TELEMETRY INSPECTOR
+       ===================================================================== -->
+  <section class="block" id="charts">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Desk 03 &bull; Technical Price Action, SMA Governance &amp; Fundamental Telemetry</span>
+        <h2 id="chartDeskHeading">Ticker Deep-Dive: TSM</h2>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-lbl">Ticker</span>
+        <div class="ctrl-group" id="quickTickerPills"></div>
+      </div>
+    </div>
+
+    <div class="grid-65-35">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="chartPanelTitle">1-Year Price, SMA50 / SMA200 &amp; 63D Relative Strength vs. SCHG</span>
+          <div class="ctrl-group">
+            <button class="seg chart-engine active" data-eng="native" type="button">FT Native Chart</button>
+            <button class="seg chart-engine" data-eng="tv" type="button">TradingView Live Pro</button>
+          </div>
+        </div>
+
+        <div id="nativeChartControls" class="ctrl-group" style="margin-bottom:10px;justify-content:space-between;">
+          <div class="ctrl-group">
+            <span class="ctrl-lbl">Range</span>
+            <button class="seg tf-btn" data-tf="22" type="button">1M</button>
+            <button class="seg tf-btn" data-tf="63" type="button">3M</button>
+            <button class="seg tf-btn" data-tf="126" type="button">6M</button>
+            <button class="seg tf-btn active" data-tf="252" type="button">1Y</button>
+          </div>
+          <div style="font-size:11px;color:var(--ink-muted);">
+            <span style="color:var(--oxford);font-weight:700;">&#9644; Price</span> &nbsp;
+            <span style="color:var(--gold);font-weight:700;">&#9476; SMA50</span> &nbsp;
+            <span style="color:var(--crimson);font-weight:700;">&#9644; SMA200</span>
+          </div>
+        </div>
+
+        <div class="chart-readout" id="chartReadout">Hover over the chart to inspect exact daily close, moving averages &amp; 63D relative return.</div>
+        <div id="nativeChartWrap"></div>
+        <div id="tvChartWrap" style="display:none;"></div>
+      </div>
+
+      <div class="panel" id="telemetryPanel"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: MACRO, YIELD CURVE & ECONOMIC DATA COCKPIT
+       ===================================================================== -->
+  <section class="block" id="macro">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Desk 04 &bull; Rates, Volatility, USD Funding &amp; Official Macro Prints</span>
+        <h2>Macroeconomic &amp; Cross-Asset Risk Cockpit</h2>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">
+          <span>US Treasury Yield Curve &amp; Tail-Risk Gauges</span>
+          <span class="sub" id="curveSummarySub">3M / 5Y / 10Y / 30Y Live</span>
+        </div>
+        <div id="yieldCurveSvg"></div>
+        <div id="macroGauges" style="margin-top:14px;display:grid;gap:10px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>US Economic Indicators &amp; Catalyst Calendar</span>
+          <span class="sub">BLS / BEA / Federal Reserve / FRED</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table class="booktabs" id="econTable">
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th class="num">Latest</th>
+                <th>Period / Source</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel-title" style="margin-top:6px;">
+          <span>Upcoming Macro &amp; Portfolio Earnings Watchlist</span>
+          <span class="sub">Kill-Criteria Checkpoints</span>
+        </div>
+        <div class="table-wrap">
+          <table class="booktabs" id="calTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Event</th>
+                <th>Desk Watchpoint</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: CURATED PORTFOLIO & MACRO NEWS DESK
+       ===================================================================== -->
+  <section class="block" id="news">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Desk 05 &bull; Automated Yahoo Finance &amp; Google News RSS Wire</span>
+        <h2>Curated Holdings &amp; Macro News Desk</h2>
+      </div>
+      <div class="ctrl-group">
+        <input class="search-input" id="newsSearch" type="search" placeholder="Filter headlines (e.g. AWS, N2, Fed)..." aria-label="Filter news headlines" />
+      </div>
+    </div>
+
+    <div class="ctrl-bar" style="padding:8px 12px;">
+      <div class="ctrl-group" id="newsFilterBar"></div>
+      <span id="newsCountLabel" style="font-size:11.5px;color:var(--ink-muted);"></span>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 6: QUARTERLY ALPHA-5 KILL-CRITERIA AUDIT TRACKER
+       ===================================================================== -->
+  <section class="block" id="kill">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Desk 06 &bull; Fundamental Exit Discipline (Persisted Locally)</span>
+        <h2>Alpha-5 Quarterly Kill-Criteria &amp; 2029E Valuation Monitor</h2>
+      </div>
+      <span style="font-size:11.5px;color:var(--ink-muted);">Saved privately in browser <code>localStorage</code> &bull; Review every quarter after 10-Q / 20-F</span>
+    </div>
+    <div class="kill-grid" id="killGrid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Quantamental Barbell Operations Terminal</strong> &bull;
+      <a href="/projects/quantamental-barbell/">Research Dossier</a> &bull;
+      <a href="/projects/">Selected work</a> &bull;
+      <a href="/">Academic notebook</a> &bull;
+      <a href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+    <div>
+      Public model defaults to hypothetical $30,000 NAV. Personal edits stay 100% local in your browser. Not investment advice.
+    </div>
+  </footer>
+</main>
+
+<!-- Private Local Position Editor Modal -->
+<div class="modal-bg" id="posModal" role="dialog" aria-modal="true" aria-label="Edit Local Portfolio Positions">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Private Portfolio Position Editor (Local Browser Only)</h3>
+      <button class="btn" id="closePosModal" type="button">Close &times;</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-secondary);margin:0 0 12px;">
+      Enter your actual share counts and historical Peak NAV below to drive real-time drift, Buy/Trim/Circuit-Breaker order tickets, and non-US <code>$60,000</code> estate-tax monitoring. <strong>All edits are stored strictly in your browser's <code>localStorage</code> and never leave your device.</strong>
+    </p>
+
+    <div class="ctrl-bar" style="margin-bottom:12px;">
+      <div class="ctrl-group">
+        <span class="ctrl-lbl">Auto-Size Model</span>
+        <button class="seg preset-size" data-usd="10000" type="button">$10K</button>
+        <button class="seg preset-size" data-usd="30000" type="button">$30K Model</button>
+        <button class="seg preset-size" data-usd="50000" type="button">$50K UCITS</button>
+        <button class="seg preset-size" data-usd="100000" type="button">$100K</button>
+      </div>
+      <div class="ctrl-group">
+        <label style="font-size:11.5px;font-weight:600;">Peak NAV ($):
+          <input class="pos-input" id="peakNavInput" type="number" step="100" min="1000" />
+        </label>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="booktabs" id="posEditorTable">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th class="num">Target Wt</th>
+            <th class="num">Live Price</th>
+            <th class="num">My Shares</th>
+            <th class="num">Est. Value</th>
+            <th class="num">12M Injected ($)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+      <div class="ctrl-group">
+        <button class="btn" id="exportPosBtn" type="button">Export JSON</button>
+        <button class="btn" id="importPosBtn" type="button">Import JSON</button>
+        <button class="btn" id="resetPosBtn" type="button">Reset to $30K Model</button>
+      </div>
+      <button class="btn btn-primary" id="savePosBtn" type="button">Save &amp; Recalculate Alerts</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// QUANTAMENTAL BARBELL LIVE MONITOR ENGINE
+// ============================================================================
+const STORAGE_KEY = "qb_monitor_user_v1";
+const KILL_STORAGE_KEY = "qb_monitor_kill_v1";
+
+const KILL_CRITERIA = {
+  TSM: [
+    "Consolidated Gross Margin < 53.0% for 2 consecutive quarters.",
+    "Loss of flagship N2/A16 socket (Apple/Nvidia/ASIC) pushing <=7nm YoY < -10% for 2 quarters.",
+    "Cross-strait sanctions or maritime blockade halts Taiwan wafer exports."
+  ],
+  LLY: [
+    "Gross Margin < 78.0% OR Mounjaro+Zepbound YoY growth < 15% before oral GLP-1 scaling.",
+    "TTM FCF Conversion fails to recover > 65% by Q4 2027 OR ROIC < 35%.",
+    "FDA Complete Response Letter (CRL) or black-box safety signal on orforglipron/retatrutide."
+  ],
+  HWM: [
+    "Engine Products Adj. EBITDA margin < 33.0% OR GAAP OM < 23.0% for 2 quarters.",
+    "Engine spares YoY < 10% alongside OEM build cuts turning organic growth negative.",
+    "Debt-funded M&A pushes Net Debt/EBITDA > 2.75x or TTM ROIC < 18.0%."
+  ],
+  AMZN: [
+    "AWS YoY growth < 22% AND AWS operating margin < 32% for 2 consecutive quarters.",
+    "TTM Free Cash Flow stays < $0B through Q4 2027 OR TTM ROIC < 10.0%.",
+    "Consolidated GAAP operating margin contracts > -250 bps YoY from D&A surge."
+  ],
+  MSFT: [
+    "Azure constant-currency YoY < 25% AND consolidated GM < 64.0% for 2 quarters.",
+    "TTM FCF Conversion < 35% through Q4 2027 OR TTM ROIC < 25.0%.",
+    "Loss of M365/AI pricing power pushes consolidated OM < 40.0% for 2 quarters."
+  ]
+};
+
+let SNAP = null;
+let uiState = {
+  selectedTk: "TSM",
+  groupFilter: "all",
+  btcVenue: "hkex",
+  chartEngine: "native",
+  tfDays: 252,
+  simMode: "live",
+  newsFilter: "ALL",
+  newsQuery: "",
+  liveBtcOverride: null
+};
+let userPos = null; // { custom: bool, peakNav: num, shares: {tk: num}, injected12m: {tk: num} }
+let killAudit = {};
+
+const fmtUSD = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtUSD0 = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
+const fmtPct = (v, d = 2) => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%";
+const chgClass = (v) => v == null ? "chg-flat" : (v > 0.001 ? "chg-pos" : v < -0.001 ? "chg-neg" : "chg-flat");
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function buildModelPositions(navUsd) {
+  const shares = {};
+  const injected12m = {};
+  SNAP.holdings.forEach(h => {
+    const usd = navUsd * (h.target_wt / 100);
+    shares[h.tk] = Number((usd / h.price).toFixed(4));
+    injected12m[h.tk] = 0;
+  });
+  return { custom: false, peakNav: navUsd, shares, injected12m };
+}
+
+function loadLocalState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && saved.shares && Object.keys(saved.shares).length === 10) {
+      userPos = saved;
+    } else {
+      userPos = buildModelPositions(SNAP.default_model_nav || 30000);
+    }
+  } catch {
+    userPos = buildModelPositions(SNAP.default_model_nav || 30000);
+  }
+  try {
+    killAudit = JSON.parse(localStorage.getItem(KILL_STORAGE_KEY) || "{}");
+  } catch {
+    killAudit = {};
+  }
+}
+
+// Apply optional stress-preview overrides WITHOUT touching userPos
+function getEffectiveSnapshot() {
+  const baseHoldings = SNAP.holdings.map(h => {
+    const copy = { ...h, cb_reasons: [...(h.cb_reasons || [])] };
+    if (uiState.liveBtcOverride && copy.tk === "IBIT") {
+      const ratio = uiState.liveBtcOverride.ratio;
+      copy.price = Number((copy.price * ratio).toFixed(2));
+      copy.chg_1d_pct = Number(((copy.chg_1d_pct || 0) + (ratio - 1) * 100).toFixed(2));
+    }
+    return copy;
+  });
+
+  const baseGate = { ...SNAP.rule3_gate };
+  const baseRegime = { ...SNAP.regime };
+  let peakNav = userPos.peakNav;
+  let simBanner = "";
+
+  if (uiState.simMode === "tsm_crash") {
+    const tsm = baseHoldings.find(x => x.tk === "TSM");
+    tsm.price = Number((tsm.price * 0.68).toFixed(2));
+    tsm.chg_1d_pct = -14.2;
+    tsm.rel_63d_vs_schg_pct = -31.8;
+    tsm.death_cross = true;
+    tsm.cb_tripped = true;
+    tsm.cb_reasons = ["Trigger A: 63d vs SCHG (-31.8%) <= -25%", "Trigger B: Death Cross Active"];
+    simBanner = "SIMULATION ACTIVE: TSM suffers a -32% idiosyncratic shock. Observe Rule 2 Anti-Falling-Knife Circuit Breaker overriding the -25% drift Buy signal ($0 poured into TSM; cash routed 50/50 SGOV & BRK-B).";
+  } else if (uiState.simMode === "lly_surge") {
+    const lly = baseHoldings.find(x => x.tk === "LLY");
+    lly.price = Number((lly.price * 1.38).toFixed(2));
+    lly.chg_1d_pct = +6.4;
+    lly.rel_63d_vs_schg_pct = +34.5;
+    simBanner = "SIMULATION ACTIVE: LLY surges +38% after positive Phase 3 readout, breaching the +25% relative drift ceiling (8.75% NAV). Observe Rule 1 generating an exact TRIM order ticket.";
+  } else if (uiState.simMode === "bear_reclaim") {
+    baseHoldings.forEach(h => {
+      if (h.tk === "SGOV") h.price = Number((h.price * 1.01).toFixed(2));
+      else if (h.tk === "GLDM") h.price = Number((h.price * 1.06).toFixed(2));
+      else if (h.tk === "BRK-B") h.price = Number((h.price * 0.86).toFixed(2));
+      else h.price = Number((h.price * 0.72).toFixed(2));
+    });
+    baseGate.schg_above_sma50 = true;
+    baseGate.schg_vs_sma50_pct = +1.8;
+    baseGate.vix_now = 23.4;
+    baseGate.vix_20d_peak = 34.8;
+    baseGate.vix_drop_from_peak_pct = -32.8;
+    baseGate.vix_reversal_ok = true;
+    baseGate.gate_open = true;
+    baseRegime.state = "Liquidity Crisis → Reclaim";
+    baseRegime.tone = "oxford";
+    simBanner = "SIMULATION ACTIVE: Portfolio drawdown crosses -20% WITH both SCHG > SMA50 and VIX -32.8% reversal from >30 peak confirmed. Rule 3 opens Tranche 1 (4% SGOV → 50/50 SCHG & BRK-B).";
+  } else if (uiState.simMode === "waterfall") {
+    baseHoldings.forEach(h => {
+      if (h.tk === "SGOV") return;
+      if (h.tk === "GLDM") h.price = Number((h.price * 0.96).toFixed(2));
+      else if (h.tk === "BRK-B") h.price = Number((h.price * 0.84).toFixed(2));
+      else h.price = Number((h.price * 0.70).toFixed(2));
+    });
+    baseGate.schg_above_sma50 = false;
+    baseGate.schg_vs_sma50_pct = -11.4;
+    baseGate.vix_now = 36.2;
+    baseGate.vix_20d_peak = 37.0;
+    baseGate.vix_drop_from_peak_pct = -2.2;
+    baseGate.vix_reversal_ok = false;
+    baseGate.gate_open = false;
+    baseRegime.state = "Liquidity Crisis";
+    baseRegime.tone = "crimson";
+    simBanner = "SIMULATION ACTIVE: Acute -24% waterfall crash with SCHG -11.4% below SMA50 and VIX spiking at 36.2. Rule 3 Trend Gate BLOCKS premature SGOV deployment—preserving dry powder.";
+  }
+
+  return { holdings: baseHoldings, gate: baseGate, regime: baseRegime, peakNav, simBanner };
+}
+
+// Compute Live Valuation, Weights, Relative Drift & Exact Governance Signals
+function computePortfolioModel() {
+  const eff = getEffectiveSnapshot();
+  let totalNav = 0;
+  let totalPrevNav = 0;
+  let usSitusNav = 0;
+  let totalWhtBp = 0;
+
+  const rows = eff.holdings.map(h => {
+    const sh = Number(userPos.shares[h.tk] || 0);
+    const val = sh * h.price;
+    const prevPx = h.chg_1d_pct != null ? h.price / (1 + h.chg_1d_pct / 100) : h.price;
+    const prevVal = sh * prevPx;
+    totalNav += val;
+    totalPrevNav += prevVal;
+    const isUsSitus = h.tk === "IBIT" ? (uiState.btcVenue === "us") : h.us_situs;
+    if (isUsSitus) usSitusNav += val;
+    totalWhtBp += h.wht_bp * (h.target_wt / 100);
+    return { ...h, shares: sh, value: val, prevValue: prevVal, isUsSitus };
+  });
+
+  if (totalNav <= 0) totalNav = 1;
+  const effPeak = Math.max(eff.peakNav || totalNav, uiState.simMode === "live" ? totalNav : eff.peakNav);
+  const ddPct = ((totalNav / effPeak) - 1) * 100;
+  const dayPnlUsd = totalNav - totalPrevNav;
+  const dayPnlPct = totalPrevNav > 0 ? (dayPnlUsd / totalPrevNav) * 100 : 0;
+
+  const sgovRow = rows.find(r => r.tk === "SGOV");
+  const sgovWt = sgovRow ? (sgovRow.value / totalNav) * 100 : 0;
+  const vixNow = eff.gate.vix_now || 16;
+
+  // Evaluate each holding
+  const alerts = [];
+  const enriched = rows.map(r => {
+    const currWt = (r.value / totalNav) * 100;
+    const absDrift = currWt - r.target_wt;
+    const relDrift = r.target_wt > 0 ? ((currWt - r.target_wt) / r.target_wt) * 100 : 0;
+    const targetUsd = totalNav * (r.target_wt / 100);
+    const deltaUsd = targetUsd - r.value; // + means buy, - means sell
+    const deltaSh = r.price > 0 ? deltaUsd / r.price : 0;
+
+    // Trigger C check for Alpha-5 (rolling 12m injections >= 2% NAV)
+    const injUsd = Number((userPos.injected12m && userPos.injected12m[r.tk]) || 0);
+    const cbReasons = [...(r.cb_reasons || [])];
+    if (r.is_alpha && injUsd >= totalNav * 0.02) {
+      cbReasons.push(`Trigger C: 12m injections (${fmtUSD0(injUsd)}) >= 2% NAV`);
+    }
+    const cbActive = r.is_alpha && cbReasons.length > 0;
+    const killBreached = r.is_alpha && killAudit[r.tk] === "breach";
+
+    // Exact closed-form Trim (+25% rel) & Buy (-25% rel) trigger prices
+    const otherVal = totalNav - r.value;
+    const wTrim = Math.min(0.95, (r.target_wt * 1.25) / 100);
+    const wBuy = Math.max(0.005, (r.target_wt * 0.75) / 100);
+    const trimPx = r.shares > 0 ? (wTrim / (1 - wTrim)) * (otherVal / r.shares) : null;
+    const buyPx = r.shares > 0 ? (wBuy / (1 - wBuy)) * (otherVal / r.shares) : null;
+
+    let signal = "HOLD";
+    let signalTone = "pill-muted";
+    let signalNote = "Within ±25% band";
+
+    if (killBreached) {
+      signal = "EXIT (KILL)";
+      signalTone = "pill-crimson";
+      signalNote = "Quarterly Kill Criterion marked BREACH";
+      alerts.push({
+        type: "halt",
+        badge: "FUNDAMENTAL EXIT",
+        badgeClass: "pill-crimson",
+        title: `${r.tk} — Quarterly Kill Criterion Breached`,
+        body: `You flagged ${r.tk} as BREACH in Desk 06. Per IPS Volume IV, exit the position systematically and park proceeds in SGOV / BRK-B until IC replacement review.`,
+        ticket: `SELL 100% ${r.tk}: ${r.shares.toFixed(2)} sh (~${fmtUSD(r.value)})`
+      });
+    } else if (r.tk === "SGOV") {
+      if (sgovWt > 12.0) {
+        signal = "SWEEP";
+        signalTone = "pill-gold";
+        const excessUsd = (sgovWt - 8.0) / 100 * totalNav;
+        const dest = vixNow > 20 ? "100% BRK-B (VIX > 20)" : "50% SCHG / 50% BRK-B (VIX ≤ 20)";
+        signalNote = `Sweep excess ${fmtUSD0(excessUsd)} → ${dest}`;
+        alerts.push({
+          type: "sweep",
+          badge: "RULE 1 CASH SWEEP",
+          badgeClass: "pill-gold",
+          title: `SGOV (${sgovWt.toFixed(1)}%) Exceeded 12.0% Upper Rail`,
+          body: `Cash accumulated above the 12% sweep ceiling. Redeploy excess down to 8.0% baseline into ${dest}.`,
+          ticket: `SELL ${fmtUSD(excessUsd)} SGOV → BUY ${dest}`
+        });
+      } else if (sgovWt < 8.0 && ddPct > -20.0) {
+        signal = "PROTECT FLOOR";
+        signalTone = "pill-gold";
+        signalNote = "Below 8.0% normal floor";
+      }
+    } else if (relDrift >= 25.0) {
+      signal = "TRIM";
+      signalTone = "pill-crimson";
+      signalNote = `Sell ${fmtUSD0(Math.abs(deltaUsd))} (${Math.abs(deltaSh).toFixed(2)} sh)`;
+      alerts.push({
+        type: "trim",
+        badge: "RULE 1 TRIM (减仓)",
+        badgeClass: "pill-crimson",
+        title: `${r.tk} Breached +25% Upper Drift Band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%)`,
+        body: `Relative drift reached +${relDrift.toFixed(1)}%. Harvest excess gains back to ${r.target_wt.toFixed(1)}% target weight and route cash to underweight sleeves or SGOV (up to 12% cap).`,
+        ticket: `SELL ${r.tk}: ${Math.abs(deltaSh).toFixed(2)} sh (~${fmtUSD(Math.abs(deltaUsd))})`
+      });
+    } else if (relDrift <= -25.0) {
+      if (cbActive) {
+        signal = "HALT (CB)";
+        signalTone = "pill-crimson";
+        signalNote = `CB Tripped — $0 into ${r.tk}`;
+        const half = deltaUsd / 2;
+        alerts.push({
+          type: "halt",
+          badge: "RULE 2 CIRCUIT BREAKER HALT (熔断禁买)",
+          badgeClass: "pill-crimson",
+          title: `${r.tk} Blocked from Automatic Dip-Buy (${relDrift.toFixed(1)}% rel. drift)`,
+          body: `${cbReasons.join(" | ")}. Mechanical Anti-Falling-Knife rule blocks all automatic buys ($0 injected into ${r.tk}) until Kill Criteria pass AND price reclaims SMA50.`,
+          ticket: `HALT ${r.tk} ($0) → REROUTE ${fmtUSD(half)} SGOV + ${fmtUSD(half)} BRK-B`
+        });
+      } else {
+        signal = "BUY";
+        signalTone = "pill-green";
+        signalNote = `Buy ${fmtUSD0(deltaUsd)} (${deltaSh.toFixed(2)} sh)`;
+        alerts.push({
+          type: "buy",
+          badge: "RULE 1 BUY (补仓)",
+          badgeClass: "pill-green",
+          title: `${r.tk} Breached -25% Lower Drift Band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%)`,
+          body: `All 3 Anti-Falling-Knife triggers CLEAR. Rebalance back to ${r.target_wt.toFixed(1)}% target weight funded from trimmed winners or SCHG (protecting 8% SGOV floor).`,
+          ticket: `BUY ${r.tk}: ${deltaSh.toFixed(2)} sh (~${fmtUSD(deltaUsd)})`
+        });
+      }
+    } else if (cbActive) {
+      signal = "CB WATCH";
+      signalTone = "pill-gold";
+      signalNote = "CB armed (within drift band)";
+      alerts.push({
+        type: "sweep",
+        badge: "RULE 2 CB ARMED (WATCH)",
+        badgeClass: "pill-gold",
+        title: `${r.tk} Circuit Breaker Pre-Armed (No Immediate Sale — Buys Locked)`,
+        body: `${cbReasons.join(" | ")}. ${r.tk} remains inside its ±25% drift band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%), so hold current shares—but automatic dip-buying is PRE-LOCKED to $0 if ${r.tk} falls to its -25% band (${buyPx ? fmtUSD(buyPx) : "N/A"}) until Kill Criteria pass and price reclaims SMA50 ($${r.sma50}).`,
+        ticket: `HOLD ${r.tk} | AUTO-BUY LOCKED ($0) BELOW ${buyPx ? fmtUSD(buyPx) : "N/A"} UNTIL PX > $${r.sma50}`
+      });
+    }
+
+    return {
+      ...r, currWt, absDrift, relDrift, targetUsd, deltaUsd, deltaSh,
+      cbActive, cbReasons, trimPx, buyPx, signal, signalTone, signalNote, injUsd
+    };
+  });
+
+  // Rule 3 Trend-Gated SGOV Dip-Buy Evaluation
+  if (ddPct <= -20.0) {
+    const isT2 = ddPct <= -30.0;
+    const trancheUsd = totalNav * 0.04;
+    if (eff.gate.gate_open) {
+      alerts.unshift({
+        type: "deploy",
+        badge: isT2 ? "RULE 3 TRANCHE 2 DEPLOY (抄底触发)" : "RULE 3 TRANCHE 1 DEPLOY (抄底触发)",
+        badgeClass: "pill-oxford",
+        title: `Drawdown (${ddPct.toFixed(1)}%) + Trend Confirmation Gate OPEN`,
+        body: `Confirmed by ${eff.gate.schg_above_sma50 ? `SCHG above SMA50 (${fmtPct(eff.gate.schg_vs_sma50_pct)})` : ""}${eff.gate.schg_above_sma50 && eff.gate.vix_reversal_ok ? " and " : ""}${eff.gate.vix_reversal_ok ? `VIX reversal (${eff.gate.vix_drop_from_peak_pct}% off ${eff.gate.vix_20d_peak} peak)` : ""}. Deploy 4.0% NAV from SGOV equally into SCHG and BRK-B.`,
+        ticket: `SELL ${fmtUSD(trancheUsd)} SGOV → BUY ${fmtUSD(trancheUsd/2)} SCHG + ${fmtUSD(trancheUsd/2)} BRK-B`
+      });
+    } else {
+      alerts.unshift({
+        type: "sweep",
+        badge: "RULE 3 GATED — HOLD FIRE (瀑布保护)",
+        badgeClass: "pill-gold",
+        title: `Drawdown (${ddPct.toFixed(1)}%) Hit Trigger, But Trend Gate is CLOSED`,
+        body: `SCHG is ${fmtPct(eff.gate.schg_vs_sma50_pct)} vs SMA50 and VIX (${eff.gate.vix_now}) has NOT reversed ≥20% off a >30 peak. Hold SGOV dry powder to avoid 2000–2002 / 2008 premature deployment.`,
+        ticket: `HOLD ${sgovWt.toFixed(1)}% SGOV (${fmtUSD(sgovRow ? sgovRow.value : 0)}) — AWAIT SCHG > SMA50 OR VIX REVERSAL`
+      });
+    }
+  }
+
+  // DXY Stress Warning if >= +3% in 20d
+  if (SNAP.dxy_stress && SNAP.dxy_stress.alert) {
+    alerts.push({
+      type: "sweep",
+      badge: "MACRO RISK ALERT",
+      badgeClass: "pill-gold",
+      title: `US Dollar Squeeze Alert (DXY ${SNAP.dxy_stress.level}, ${fmtPct(SNAP.dxy_stress.chg_20d_pct)} / 20d)`,
+      body: `Short-USD (DXY β = -0.49) is the portfolio's primary residual macro tilt. Estimated 20-day USD translation headwind: ${fmtPct(SNAP.dxy_stress.est_portfolio_impact_pct)}. Avoid adding unhedged EM/commodity beta.`,
+      ticket: `MONITOR ONLY — Retain 8% USD SGOV Shield`
+    });
+  }
+
+  // Non-US Estate Tax Alert
+  if (usSitusNav >= 50000) {
+    alerts.push({
+      type: usSitusNav >= 60000 ? "trim" : "sweep",
+      badge: usSitusNav >= 60000 ? "ESTATE TAX BREACH" : "UCITS MIGRATION TRIGGER",
+      badgeClass: usSitusNav >= 60000 ? "pill-crimson" : "pill-gold",
+      title: `US-Situs Assets (${fmtUSD0(usSitusNav)}) ${usSitusNav >= 60000 ? "Exceed $60,000 Statutory Ceiling" : "Crossed $50,000 Warning Trigger"}`,
+      body: `Non-US tax residents face up to 40% US estate tax above $60,000 US-situs NAV. Migrate 45% SCHG core to an Ireland-domiciled UCITS US Growth ETF (also cuts dividend WHT 30% → 15%).`,
+      ticket: `ACTION: Schedule SCHG → Ireland UCITS Migration`
+    });
+  }
+
+  return {
+    rows: enriched,
+    alerts,
+    totalNav,
+    effPeak,
+    ddPct,
+    dayPnlUsd,
+    dayPnlPct,
+    usSitusNav,
+    totalWhtBp,
+    sgovWt,
+    gate: eff.gate,
+    regime: eff.regime,
+    simBanner: eff.simBanner
+  };
+}
+
+// ============================================================================
+// RENDERERS
+// ============================================================================
+function renderPulseTape() {
+  const mq = SNAP.macro_quotes || {};
+  const keys = ["SPY", "QQQ", "^VIX", "^TNX", "DX-Y.NYB", "GC=F", "BTC-USD"];
+  let html = "";
+  keys.forEach(k => {
+    const q = mq[k];
+    if (!q) return;
+    let px = q.price;
+    let chg = q.chg_1d_pct;
+    if (k === "BTC-USD" && uiState.liveBtcOverride) {
+      px = uiState.liveBtcOverride.spot;
+      chg = ((px / q.price - 1) * 100) + (q.chg_1d_pct || 0);
+    }
+    const pxStr = q.unit === "$" ? (px >= 1000 ? "$" + Math.round(px).toLocaleString("en-US") : "$" + px.toFixed(2))
+      : (q.unit === "%" ? px.toFixed(2) + "%" : px.toFixed(2));
+    const cls = chg == null ? "flat" : (chg > 0 ? "up" : chg < 0 ? "dn" : "flat");
+    html += `<span class="pulse-item">
+      <span class="pulse-lbl">${q.label}</span>
+      <span class="pulse-px">${pxStr}</span>
+      <span class="pulse-chg ${cls}">${fmtPct(chg, 2)}</span>
+    </span>`;
+  });
+  const sp = SNAP.yield_curve ? SNAP.yield_curve.spread_10y3m_bp : null;
+  if (sp != null) {
+    html += `<span class="pulse-item">
+      <span class="pulse-lbl">10Y–3M</span>
+      <span class="pulse-px">${sp >= 0 ? "+" : ""}${sp.toFixed(0)} bp</span>
+    </span>`;
+  }
+  html += `<span class="pulse-meta"><span class="live-dot"></span><span>As of ${SNAP.market_as_of}</span></span>`;
+  document.getElementById("pulseTape").innerHTML = html;
+}
+
+function renderCommandAndKpis(model) {
+  document.getElementById("feedTimestamp").innerHTML =
+    `Market Close: <strong>${SNAP.market_as_of}</strong> &bull; Built ${SNAP.generated_at_utc}` +
+    (uiState.liveBtcOverride ? ` &bull; <span style="color:var(--green);font-weight:700;">BTC Spot Synced ${uiState.liveBtcOverride.time}</span>` : "");
+  document.getElementById("posModeLabel").innerHTML = userPos.custom
+    ? `Mode: <strong style="color:var(--teal);">Custom Private Positions</strong> (Saved locally in browser)`
+    : `Mode: <strong>${fmtUSD0(userPos.peakNav)} Public Model</strong> (<a href="#" id="inlineEditLink">enter your real shares</a>)`;
+  const inlineEdit = document.getElementById("inlineEditLink");
+  if (inlineEdit) inlineEdit.addEventListener("click", (e) => { e.preventDefault(); openPosModal(); });
+
+  // Top Alert Badge
+  const badge = document.getElementById("topAlertBadge");
+  if (model.alerts.length === 0) {
+    badge.className = "pill pill-green";
+    badge.textContent = "All Clear (0)";
+  } else {
+    badge.className = "pill pill-crimson";
+    badge.textContent = `${model.alerts.length} Action Alert${model.alerts.length > 1 ? "s" : ""}`;
+  }
+
+  // KPI Grid
+  const regTone = model.regime.tone === "crimson" ? "neg" : model.regime.tone === "amber" ? "gold" : model.regime.tone === "oxford" ? "ox" : "pos";
+  const gateOpen = model.gate.gate_open;
+  const estateTone = model.usSitusNav >= 60000 ? "neg" : model.usSitusNav >= 50000 ? "gold" : "pos";
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-cell">
+      <div class="kpi-lbl">Tracked Portfolio NAV</div>
+      <div class="kpi-val">${fmtUSD(model.totalNav)}</div>
+      <div class="kpi-sub">1D P&amp;L: <span class="${chgClass(model.dayPnlUsd)}">${fmtUSD(model.dayPnlUsd)} (${fmtPct(model.dayPnlPct)})</span></div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-lbl">Drawdown vs. Peak NAV</div>
+      <div class="kpi-val ${model.ddPct <= -20 ? 'neg' : model.ddPct <= -10 ? 'gold' : 'pos'}">${model.ddPct.toFixed(2)}%</div>
+      <div class="kpi-sub">Peak ${fmtUSD0(model.effPeak)} &bull; Dip T1 at -20% (${fmtUSD0(model.effPeak * 0.8)})</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-lbl">Live Macro Regime (HMM)</div>
+      <div class="kpi-val ${regTone}" style="font-size:17px;padding-top:2px;">${model.regime.state}</div>
+      <div class="kpi-sub">VIX ${model.gate.vix_now} &bull; US 10Y ${SNAP.yield_curve.points[2].yield.toFixed(2)}% (${SNAP.yield_curve.tnx_20d_bp >= 0 ? '+' : ''}${SNAP.yield_curve.tnx_20d_bp} bp / 20d)</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-lbl">Rule 3 SGOV Dip-Buy Gate</div>
+      <div class="kpi-val ${gateOpen ? 'pos' : 'gold'}">${gateOpen ? "GATE OPEN" : "GATED"}</div>
+      <div class="kpi-sub">SCHG vs SMA50: <strong>${fmtPct(model.gate.schg_vs_sma50_pct)}</strong> &bull; SGOV ${model.sgovWt.toFixed(1)}%</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-lbl">US-Situs Estate &amp; DXY Risk</div>
+      <div class="kpi-val ${estateTone}">${fmtUSD0(model.usSitusNav)}</div>
+      <div class="kpi-sub">${model.usSitusNav >= 50000 ? "UCITS Trigger Armed ($50K+)" : "Below $50K UCITS trigger"} &bull; DXY 20d ${fmtPct(SNAP.dxy_stress.chg_20d_pct)}</div>
+    </div>
+  `;
+
+  // Sim notice
+  const sn = document.getElementById("simNotice");
+  if (model.simBanner) {
+    sn.style.display = "block";
+    sn.innerHTML = `<strong>${model.simBanner}</strong> <button class="seg" id="exitSimBtn" style="margin-left:8px;">Return to Live Data</button>`;
+    document.getElementById("exitSimBtn").addEventListener("click", () => {
+      uiState.simMode = "live";
+      document.querySelectorAll(".sim-btn").forEach(b => b.classList.toggle("active", b.dataset.sim === "live"));
+      document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("sim-active"));
+      renderAll();
+    });
+  } else {
+    sn.style.display = "none";
+  }
+
+  // Action Alert Queue
+  const qEl = document.getElementById("alertQueue");
+  const cbTrippedNames = model.rows.filter(r => r.cbActive).map(r => r.tk);
+  if (model.alerts.length === 0) {
+    // Find closest holding to +25% or -25% drift + closest Alpha to CB -25%
+    const nonCash = model.rows.filter(r => r.tk !== "SGOV");
+    const closestDrift = [...nonCash].sort((a, b) => Math.abs(b.relDrift) - Math.abs(a.relDrift) || (b.vol20_ann_pct || 0) - (a.vol20_ann_pct || 0))[0];
+    const alphas = model.rows.filter(r => r.is_alpha);
+    const worstAlpha = [...alphas].sort((a, b) => (a.rel_63d_vs_schg_pct || 0) - (b.rel_63d_vs_schg_pct || 0))[0];
+
+    qEl.innerHTML = `
+      <div class="alert-card clear">
+        <div class="alert-top">
+          <span class="alert-title">System All Clear — Zero Trades Required Today</span>
+          <span class="pill pill-green">HOLD &amp; COMPOUND</span>
+        </div>
+        <p class="alert-body">
+          All 10 sleeves sit inside their <strong>&plusmn;25% relative drift bands</strong>, SGOV (${model.sgovWt.toFixed(1)}%) sits cleanly inside the <strong>8%–12% cash rail</strong>, and ${cbTrippedNames.length ? `Circuit Breaker watch is active on ${cbTrippedNames.join(", ")}` : "zero Alpha-5 stocks have tripped a Circuit Breaker"}. Avoid discretionary overtrading.
+        </p>
+        <div class="alert-ticket">NEXT WATCH: ${closestDrift.tk} (${fmtPct(closestDrift.relDrift, 1)} rel. drift) &bull; Trim @ ${fmtUSD(closestDrift.trimPx)} | Buy @ ${fmtUSD(closestDrift.buyPx)}</div>
+      </div>
+      <div class="alert-card">
+        <div class="alert-top">
+          <span class="alert-title">Macro Regime &amp; Circuit-Breaker Safety Margin</span>
+          <span class="pill ${model.regime.tone === 'crimson' ? 'pill-crimson' : model.regime.tone === 'amber' ? 'pill-gold' : 'pill-green'}">${model.regime.state}</span>
+        </div>
+        <p class="alert-body">${model.regime.summary}</p>
+        <div class="alert-ticket">WEAKEST ALPHA 63D vs SCHG: ${worstAlpha.tk} (${fmtPct(worstAlpha.rel_63d_vs_schg_pct, 1)} vs -25.0% CB Trigger) &bull; Death Cross: ${worstAlpha.death_cross ? "YES" : "NO"}</div>
+      </div>
+    `;
+  } else {
+    qEl.innerHTML = model.alerts.map(a => `
+      <div class="alert-card ${a.type}">
+        <div class="alert-top">
+          <span class="alert-title">${a.title}</span>
+          <span class="pill ${a.badgeClass}">${a.badge}</span>
+        </div>
+        <p class="alert-body">${a.body}</p>
+        <div class="alert-ticket">${a.ticket}</div>
+      </div>
+    `).join("");
+  }
+}
+
+function renderHoldingsTable(model) {
+  const tbody = document.querySelector("#holdingsTable tbody");
+  const filtered = model.rows.filter(r => {
+    if (uiState.groupFilter === "all") return true;
+    if (uiState.groupFilter === "alt") return r.group === "alt" || r.group === "cash";
+    return r.group === uiState.groupFilter;
+  });
+
+  let html = "";
+  filtered.forEach(r => {
+    const dispTk = (r.tk === "IBIT" && uiState.btcVenue === "hkex") ? "9008.HK" : r.tk;
+    const subTk = (r.tk === "IBIT" && uiState.btcVenue === "hkex" && r.hkex_quote)
+      ? `IBIT proxy ($${r.price.toFixed(2)}) · HKEX $${r.hkex_quote.price_usd}`
+      : r.sleeve;
+    const capped = Math.max(-35, Math.min(35, r.relDrift));
+    const barW = (Math.abs(capped) / 35) * 50;
+    const barLeft = capped >= 0 ? 50 : 50 - barW;
+    const barCol = Math.abs(r.relDrift) >= 25 ? "var(--crimson)" : Math.abs(r.relDrift) >= 15 ? "var(--gold)" : "var(--oxford)";
+
+    const cbHtml = !r.is_alpha
+      ? `<span class="pill pill-muted">N/A</span>`
+      : r.cbActive
+        ? `<span class="pill pill-crimson" title="${r.cbReasons.join('; ')}">TRIPPED</span>`
+        : `<span class="pill pill-green">CLEAR</span>`;
+
+    html += `<tr class="holding-row ${r.tk === uiState.selectedTk ? 'selected' : ''}" data-tk="${r.tk}">
+      <td><span class="tk-cell">${dispTk}</span><span class="tk-sub">${subTk}</span></td>
+      <td class="num"><strong>$${r.price.toFixed(2)}</strong><span class="tk-sub">${fmtUSD0(r.value)}</span></td>
+      <td class="num ${chgClass(r.chg_1d_pct)}">${fmtPct(r.chg_1d_pct)}</td>
+      <td class="num ${r.rel_63d_vs_schg_pct <= -25 ? 'chg-neg' : chgClass(r.rel_63d_vs_schg_pct)}">${r.tk === "SCHG" ? "Bench" : fmtPct(r.rel_63d_vs_schg_pct, 1)}</td>
+      <td class="num">
+        <span class="${chgClass(r.vs_sma50_pct)}">${fmtPct(r.vs_sma50_pct, 1)}</span>
+        <span class="tk-sub">200d: ${fmtPct(r.vs_sma200_pct, 1)}</span>
+      </td>
+      <td class="num ${r.tk === 'SGOV' ? 'chg-flat' : (r.rsi14 >= 70 ? 'chg-neg' : r.rsi14 <= 30 ? 'chg-pos' : '')}">${r.tk === 'SGOV' ? 'T-Bill' : (r.rsi14 != null ? r.rsi14.toFixed(1) : "—")}</td>
+      <td class="num"><strong>${r.currWt.toFixed(2)}%</strong><span class="tk-sub">Tgt ${r.target_wt.toFixed(1)}%</span></td>
+      <td>
+        <div class="drift-rail" title="Relative drift vs ±25% trigger bands">
+          <div class="drift-mid"></div>
+          <div class="drift-bar" style="left:${barLeft}%;width:${barW}%;background:${barCol};"></div>
+        </div>
+        <span class="drift-lbl ${Math.abs(r.relDrift) >= 25 ? 'chg-neg' : ''}">${fmtPct(r.relDrift, 1)}</span>
+      </td>
+      <td>${cbHtml}</td>
+      <td class="num"><span class="pill ${r.signalTone}">${r.signal}</span><span class="tk-sub">${r.signalNote}</span></td>
+    </tr>`;
+  });
+
+  if (uiState.groupFilter === "all") {
+    html += `<tr class="total-row">
+      <td>PORTFOLIO TOTAL (10)</td>
+      <td class="num">${fmtUSD(model.totalNav)}</td>
+      <td class="num ${chgClass(model.dayPnlPct)}">${fmtPct(model.dayPnlPct)}</td>
+      <td class="num">—</td>
+      <td class="num">DD ${model.ddPct.toFixed(1)}%</td>
+      <td class="num">—</td>
+      <td class="num">100.00%</td>
+      <td>SGOV ${model.sgovWt.toFixed(1)}%</td>
+      <td>${model.rows.filter(r => r.cbActive).length} Tripped</td>
+      <td class="num">${model.alerts.length} Alerts</td>
+    </tr>`;
+  }
+  tbody.innerHTML = html;
+
+  const estWhtUsd = model.totalNav * (model.totalWhtBp / 10000);
+  const erDelta = uiState.btcVenue === "hkex" ? ` + 1.8 bp HKEX BTC ER (~${fmtUSD(model.totalNav * 0.00018)}/yr)` : "";
+  document.getElementById("whtFootNote").textContent =
+    `Est. Annual WHT Drag: ${model.totalWhtBp.toFixed(1)} bp/yr (~${fmtUSD(estWhtUsd)}/yr)${erDelta}`;
+
+  tbody.querySelectorAll("tr.holding-row").forEach(tr => {
+    tr.addEventListener("click", () => {
+      uiState.selectedTk = tr.dataset.tk;
+      renderHoldingsTable(model);
+      renderChartDesk(model);
+    });
+  });
+}
+
+function renderChartDesk(model) {
+  const h = model.rows.find(r => r.tk === uiState.selectedTk) || model.rows[0];
+  const dispTk = (h.tk === "IBIT" && uiState.btcVenue === "hkex") ? "9008.HK (IBIT Proxy)" : h.tk;
+  document.getElementById("chartDeskHeading").textContent = `Ticker Deep-Dive: ${dispTk} — ${h.name}`;
+
+  // Quick ticker switcher pills
+  const pillWrap = document.getElementById("quickTickerPills");
+  pillWrap.innerHTML = model.rows.map(r =>
+    `<button class="seg ${r.tk === h.tk ? 'active' : ''}" data-qtk="${r.tk}" type="button">${r.tk}</button>`
+  ).join("");
+  pillWrap.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      uiState.selectedTk = b.dataset.qtk;
+      renderHoldingsTable(model);
+      renderChartDesk(model);
+    });
+  });
+
+  // Toggle Native vs TradingView
+  const nativeWrap = document.getElementById("nativeChartWrap");
+  const tvWrap = document.getElementById("tvChartWrap");
+  const nativeCtrls = document.getElementById("nativeChartControls");
+  const readout = document.getElementById("chartReadout");
+
+  if (uiState.chartEngine === "tv") {
+    nativeWrap.style.display = "none";
+    nativeCtrls.style.display = "none";
+    readout.style.display = "none";
+    tvWrap.style.display = "block";
+    const tvSym = encodeURIComponent(h.tv);
+    const src = `https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=${tvSym}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=fff7ef&studies=MASimple%40tv-basicstudies&theme=light&style=1&timezone=Asia%2FHong_Kong&withdateranges=1&locale=en`;
+    tvWrap.innerHTML = `<iframe class="tv-frame" src="${src}" title="TradingView Live Chart for ${h.tk}" loading="lazy"></iframe>
+      <div style="font-size:11px;color:var(--ink-muted);margin-top:6px;">Live interactive chart served on-demand by TradingView (${h.tv}). Switch back to <strong>FT Native Chart</strong> for zero-tracker SMA50/200 &amp; -25% Circuit-Breaker relative overlay.</div>`;
+  } else {
+    tvWrap.style.display = "none";
+    tvWrap.innerHTML = "";
+    nativeWrap.style.display = "block";
+    nativeCtrls.style.display = "flex";
+    readout.style.display = "flex";
+    renderNativeTechnicalChart(h);
+  }
+
+  // Right Telemetry Panel
+  const f = h.fundamentals || {};
+  const rangePct = (h.high_52w && h.low_52w && h.high_52w > h.low_52w)
+    ? Math.max(0, Math.min(100, ((h.price - h.low_52w) / (h.high_52w - h.low_52w)) * 100))
+    : 50;
+  const baseUpside = h.base_px ? ((h.base_px / h.price - 1) * 100) : null;
+
+  document.getElementById("telemetryPanel").innerHTML = `
+    <div class="panel-title">
+      <span>${h.tk} Institutional Telemetry</span>
+      <span class="pill ${h.signalTone}">${h.signal}</span>
+    </div>
+    <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:10px;">${h.role}</div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+      <span style="font-size:25px;font-weight:700;font-family:var(--font-mono);">$${h.price.toFixed(2)}</span>
+      <span class="${chgClass(h.chg_1d_pct)}" style="font-size:13px;">1D ${fmtPct(h.chg_1d_pct)} &bull; 5D ${fmtPct(h.chg_5d_pct)} &bull; 1Y ${fmtPct(h.chg_1y_pct, 1)}</span>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:10.8px;color:var(--ink-muted);">
+        <span>52W Low: <strong>$${h.low_52w != null ? h.low_52w.toFixed(2) : "—"}</strong></span>
+        <span>Off 52W High: <strong class="${chgClass(h.dd_from_52w_pct)}">${fmtPct(h.dd_from_52w_pct, 1)}</strong></span>
+        <span>52W High: <strong>$${h.high_52w != null ? h.high_52w.toFixed(2) : "—"}</strong></span>
+      </div>
+      <div class="range-track"><div class="range-dot" style="left:${rangePct}%;"></div></div>
+    </div>
+
+    <div class="kv-grid">
+      <div class="kv-box"><div class="kv-k">Position / Weight</div><div class="kv-v">${fmtUSD0(h.value)} (${h.currWt.toFixed(2)}%)</div></div>
+      <div class="kv-box"><div class="kv-k">20D Ann. Vol / RSI</div><div class="kv-v">${h.vol20_ann_pct != null ? h.vol20_ann_pct + "%" : "—"} / ${h.rsi14 != null ? h.rsi14 : "—"}</div></div>
+      <div class="kv-box"><div class="kv-k">Fwd P/E ${h.peg ? "/ 2Y PEG" : ""}</div><div class="kv-v">${f.forward_pe != null ? f.forward_pe + "x" : "ETF"} ${h.peg ? "/ " + h.peg + "x" : ""}</div></div>
+      <div class="kv-box"><div class="kv-k">Market Cap / Next Earn.</div><div class="kv-v">${f.market_cap_b ? "$" + f.market_cap_b + "B" : "—"} ${f.next_earnings ? "· " + f.next_earnings : ""}</div></div>
+      <div class="kv-box"><div class="kv-k">Post-24 PCTR / Dur.</div><div class="kv-v">${h.pctr_24.toFixed(2)}% / ${h.dur_yrs >= 0 ? "+" : ""}${h.dur_yrs}y</div></div>
+      <div class="kv-box"><div class="kv-k">${h.base_px ? "Dec 2029E Base Target" : "SPY Beta / WHT"}</div><div class="kv-v">${h.base_px ? "$" + h.base_px + " (" + fmtPct(baseUpside, 1) + ")" : h.beta_spy + " β / " + h.wht_bp + " bp"}</div></div>
+    </div>
+
+    <div style="padding:10px 12px;background:var(--surface-alt);border-left:3px solid var(--oxford);font-size:12px;margin-bottom:10px;">
+      <strong>Exact ±25% Rebalance Trigger Prices (at current other NAV):</strong><br/>
+      <span style="color:var(--crimson);font-weight:700;">TRIM (+25% rel): ${h.trimPx ? fmtUSD(h.trimPx) : "N/A"}</span> &nbsp;|&nbsp;
+      <span style="color:var(--green);font-weight:700;">BUY (-25% rel): ${h.buyPx ? fmtUSD(h.buyPx) : "N/A"}</span>
+    </div>
+
+    ${h.is_alpha ? `
+      <div style="padding:9px 11px;background:${h.cbActive ? 'var(--crimson-soft)' : 'var(--green-soft)'};border:1px solid var(--border);font-size:11.6px;">
+        <strong>Rule 2 Circuit-Breaker Telemetry:</strong><br/>
+        &bull; Trigger A (63D vs SCHG &le; -25%): <strong>${fmtPct(h.rel_63d_vs_schg_pct, 1)}</strong> (${h.rel_63d_vs_schg_pct <= -25 ? "TRIPPED" : "Pass"})<br/>
+        &bull; Trigger B (Death Cross): <strong>${h.death_cross ? "TRIPPED" : "Pass"}</strong> (SMA50 $${h.sma50} / SMA200 $${h.sma200})<br/>
+        &bull; Trigger C (12m Injected &ge; 2% NAV): <strong>${fmtUSD0(h.injUsd)}</strong> (${h.injUsd >= model.totalNav * 0.02 ? "TRIPPED" : "Pass"})
+      </div>` : ""}
+  `;
+}
+
+function renderNativeTechnicalChart(h) {
+  const hist = h.history;
+  const n = Math.min(uiState.tfDays, hist.dates.length);
+  const start = hist.dates.length - n;
+  const dates = hist.dates.slice(start);
+  const close = hist.close.slice(start);
+  const sma50 = hist.sma50.slice(start);
+  const sma200 = hist.sma200.slice(start);
+  const rel63 = hist.rel63.slice(start);
+
+  const cOx = cssVar("--oxford"), cGold = cssVar("--gold"), cRed = cssVar("--crimson"), cGreen = cssVar("--green"),
+    cGrid = cssVar("--chart-grid"), cSub = cssVar("--ink-muted"), cInk = cssVar("--ink");
+
+  const showRel = h.tk !== "SCHG" && rel63.some(v => v != null);
+  const W = 720, H1 = 240, H2 = showRel ? 112 : 0, GAP = showRel ? 24 : 0;
+  const H = H1 + H2 + GAP;
+  const padL = 52, padR = 16, padT = 14, padB = 22;
+
+  const vals = [...close, ...sma50, ...sma200].filter(v => v != null);
+  const minP = Math.min(...vals) * 0.97;
+  const maxP = Math.max(...vals) * 1.03;
+  const x = (i) => padL + (i / Math.max(1, dates.length - 1)) * (W - padL - padR);
+  const y1 = (v) => padT + (1 - (v - minP) / Math.max(0.01, maxP - minP)) * (H1 - padT - padB);
+
+  const mkPath = (arr, yFn) => {
+    let d = "";
+    arr.forEach((v, i) => {
+      if (v == null) return;
+      d += (d === "" || arr[i - 1] == null ? "M" : "L") + x(i).toFixed(1) + "," + yFn(v).toFixed(1);
+    });
+    return d;
+  };
+
+  let svg = `<svg id="techSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;cursor:crosshair;">`;
+  // Upper pane grid
+  for (let g = 0; g <= 4; g++) {
+    const pv = minP + (g / 4) * (maxP - minP);
+    const py = y1(pv);
+    svg += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="${cGrid}" stroke-width="1"/>`;
+    svg += `<text x="${padL - 6}" y="${py + 3}" font-size="9.5" fill="${cSub}" text-anchor="end">$${pv.toFixed(pv >= 100 ? 0 : 1)}</text>`;
+  }
+  // X date ticks
+  [0, Math.floor(dates.length * 0.33), Math.floor(dates.length * 0.66), dates.length - 1].forEach(idx => {
+    svg += `<text x="${x(idx)}" y="${H1 - 5}" font-size="9.2" fill="${cSub}" text-anchor="middle">${dates[idx].slice(2)}</text>`;
+  });
+
+  // Area under price
+  const pPath = mkPath(close, y1);
+  if (pPath) {
+    svg += `<path d="${pPath} L${x(close.length - 1).toFixed(1)},${(H1 - padB).toFixed(1)} L${x(0).toFixed(1)},${(H1 - padB).toFixed(1)} Z" fill="${cOx}" opacity="0.08"/>`;
+  }
+  const s200Path = mkPath(sma200, y1);
+  if (s200Path) svg += `<path d="${s200Path}" fill="none" stroke="${cRed}" stroke-width="1.5" opacity="0.85"/>`;
+  const s50Path = mkPath(sma50, y1);
+  if (s50Path) svg += `<path d="${s50Path}" fill="none" stroke="${cGold}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  svg += `<path d="${pPath}" fill="none" stroke="${cOx}" stroke-width="2.1"/>`;
+
+  // Lower pane: 63D Relative Strength vs SCHG with -25% CB red line
+  let y2 = null;
+  if (showRel) {
+    const top2 = H1 + GAP;
+    const bot2 = H - 16;
+    const rVals = rel63.filter(v => v != null);
+    const rMin = Math.min(-28, Math.min(...rVals) - 4);
+    const rMax = Math.max(12, Math.max(...rVals) + 4);
+    y2 = (v) => top2 + (1 - (v - rMin) / Math.max(1, rMax - rMin)) * (bot2 - top2);
+
+    svg += `<text x="${padL}" y="${top2 - 6}" font-size="9.5" font-weight="700" fill="${cInk}">63-DAY RELATIVE RETURN vs. SCHG (%) — RULE 2 CIRCUIT-BREAKER MONITOR</text>`;
+    [rMax, 0, -25].forEach(rv => {
+      if (rv < rMin || rv > rMax) return;
+      const py = y2(rv);
+      const isCb = rv === -25;
+      svg += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="${isCb ? cRed : (rv === 0 ? cInk : cGrid)}" stroke-width="${isCb ? 1.3 : 1}" ${isCb ? 'stroke-dasharray="4 3"' : ''}/>`;
+      svg += `<text x="${padL - 6}" y="${py + 3}" font-size="9" font-weight="${isCb ? 700 : 400}" fill="${isCb ? cRed : cSub}" text-anchor="end">${rv > 0 ? "+" : ""}${Math.round(rv)}%</text>`;
+    });
+    const relPath = mkPath(rel63, y2);
+    svg += `<path d="${relPath}" fill="none" stroke="${h.cbActive ? cRed : cGreen}" stroke-width="1.8"/>`;
+  }
+
+  // Interactive Crosshair elements
+  svg += `<line id="chLine" x1="0" y1="${padT}" x2="0" y2="${H - 16}" stroke="${cInk}" stroke-width="1" stroke-dasharray="3 2" visibility="hidden"/>`;
+  svg += `<circle id="chDot" cx="0" cy="0" r="4" fill="${cOx}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>`;
+  svg += `</svg>`;
+
+  document.getElementById("nativeChartWrap").innerHTML = svg;
+
+  const updateReadout = (idx) => {
+    const r63 = rel63[idx];
+    document.getElementById("chartReadout").innerHTML = `
+      <span><strong>${dates[idx]}</strong></span>
+      <span style="color:var(--oxford);">Close: <strong>$${close[idx].toFixed(2)}</strong></span>
+      <span style="color:var(--gold);">SMA50: <strong>${sma50[idx] != null ? "$" + sma50[idx].toFixed(2) : "—"}</strong></span>
+      <span style="color:var(--crimson);">SMA200: <strong>${sma200[idx] != null ? "$" + sma200[idx].toFixed(2) : "—"}</strong></span>
+      ${showRel ? `<span>63D vs SCHG: <strong class="${r63 != null && r63 <= -25 ? 'chg-neg' : chgClass(r63)}">${fmtPct(r63, 1)}</strong></span>` : ""}
+    `;
+  };
+  updateReadout(dates.length - 1);
+
+  const svgEl = document.getElementById("techSvg");
+  const chLine = document.getElementById("chLine");
+  const chDot = document.getElementById("chDot");
+  svgEl.addEventListener("mousemove", (ev) => {
+    const rect = svgEl.getBoundingClientRect();
+    const mx = ((ev.clientX - rect.left) / rect.width) * W;
+    const t = Math.max(0, Math.min(1, (mx - padL) / (W - padL - padR)));
+    const idx = Math.round(t * (dates.length - 1));
+    const cx = x(idx);
+    const cy = y1(close[idx]);
+    chLine.setAttribute("x1", cx); chLine.setAttribute("x2", cx); chLine.setAttribute("visibility", "visible");
+    chDot.setAttribute("cx", cx); chDot.setAttribute("cy", cy); chDot.setAttribute("visibility", "visible");
+    updateReadout(idx);
+  });
+  svgEl.addEventListener("mouseleave", () => {
+    chLine.setAttribute("visibility", "hidden");
+    chDot.setAttribute("visibility", "hidden");
+    updateReadout(dates.length - 1);
+  });
+}
+
+function renderMacroCockpit() {
+  const yc = SNAP.yield_curve;
+  const pts = yc.points;
+  const cOx = cssVar("--oxford"), cGrid = cssVar("--chart-grid"), cSub = cssVar("--ink-muted"), cInk = cssVar("--ink"), cRed = cssVar("--crimson");
+
+  document.getElementById("curveSummarySub").textContent =
+    `10Y–3M: ${yc.spread_10y3m_bp >= 0 ? "+" : ""}${yc.spread_10y3m_bp} bp • 20d Δ10Y: ${yc.tnx_20d_bp >= 0 ? "+" : ""}${yc.tnx_20d_bp} bp`;
+
+  const W = 520, H = 165, padL = 48, padR = 32, padT = 24, padB = 26;
+  const ys = pts.map(p => p.yield);
+  const lo = Math.floor((Math.min(...ys) - 0.3) * 2) / 2;
+  const hi = Math.ceil((Math.max(...ys) + 0.3) * 2) / 2;
+  const x = (i) => (padL + 18) + (i / (pts.length - 1)) * (W - padL - padR - 24);
+  const y = (v) => padT + (1 - (v - lo) / Math.max(0.5, hi - lo)) * (H - padT - padB);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  for (let g = 0; g <= 3; g++) {
+    const val = lo + (g / 3) * (hi - lo);
+    const py = y(val);
+    svg += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="${cGrid}" stroke-width="1"/>`;
+    svg += `<text x="${padL - 6}" y="${py + 3}" font-size="9.5" fill="${cSub}" text-anchor="end">${val.toFixed(1)}%</text>`;
+  }
+  const poly = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.yield).toFixed(1)}`).join(" ");
+  svg += `<polygon points="${poly} ${x(pts.length - 1)},${H - padB} ${x(0)},${H - padB}" fill="${cOx}" opacity="0.10"/>`;
+  svg += `<polyline fill="none" stroke="${cOx}" stroke-width="2.4" points="${poly}"/>`;
+  pts.forEach((p, i) => {
+    const cx = x(i), cy = y(p.yield);
+    svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${p.tenor === '10Y' && p.yield >= 5 ? cRed : cOx}" stroke="#fff" stroke-width="1.5"/>`;
+    svg += `<text x="${cx}" y="${cy - 9}" font-size="10.5" font-weight="700" fill="${cInk}" text-anchor="middle">${p.yield.toFixed(2)}%</text>`;
+    svg += `<text x="${cx}" y="${H - 7}" font-size="10" font-weight="700" fill="${cSub}" text-anchor="middle">${p.tenor}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("yieldCurveSvg").innerHTML = svg;
+
+  // Macro risk gauges
+  const mq = SNAP.macro_quotes || {};
+  const g3 = SNAP.rule3_gate;
+  const dxy = SNAP.dxy_stress;
+  const cr = SNAP.credit_proxy;
+  const gold = mq["GC=F"] || {};
+  const btc = mq["BTC-USD"] || {};
+
+  document.getElementById("macroGauges").innerHTML = `
+    <div style="padding:10px 12px;background:var(--surface-tint);border:1px solid var(--border);font-size:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+        <strong>CBOE VIX &amp; Rule 3 Reversal Monitor</strong>
+        <span class="pill ${g3.vix_now >= 25 ? 'pill-crimson' : g3.vix_now >= 20 ? 'pill-gold' : 'pill-green'}">VIX ${g3.vix_now}</span>
+      </div>
+      20D Peak: <strong>${g3.vix_20d_peak}</strong> (${g3.vix_drop_from_peak_pct}% off peak) &bull; Crisis reversal (&gt;30 peak &amp; -20% drop): <strong>${g3.vix_reversal_ok ? "ACTIVE" : "Inactive"}</strong>
+    </div>
+    <div style="padding:10px 12px;background:${dxy.alert ? 'var(--gold-soft)' : 'var(--surface-tint)'};border:1px solid var(--border);font-size:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+        <strong>US Dollar (DXY) — Primary Residual Risk (β = -0.49)</strong>
+        <span class="pill ${dxy.alert ? 'pill-gold' : 'pill-muted'}">DXY ${dxy.level} (${fmtPct(dxy.chg_20d_pct)} / 20d)</span>
+      </div>
+      Estimated 20D portfolio translation effect: <strong class="${chgClass(dxy.est_portfolio_impact_pct)}">${fmtPct(dxy.est_portfolio_impact_pct)}</strong> &bull; Alert triggers at DXY +3.0% / 20d.
+    </div>
+    <div style="padding:10px 12px;background:var(--surface-tint);border:1px solid var(--border);font-size:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+        <strong>Cross-Asset Pulse: Credit, Gold &amp; Bitcoin</strong>
+        <span class="pill ${cr.status.includes('Widening') ? 'pill-crimson' : 'pill-green'}">${cr.status}</span>
+      </div>
+      HYG/IEF 20D: <strong class="${chgClass(cr.hyg_ief_20d_pct)}">${fmtPct(cr.hyg_ief_20d_pct)}</strong> &bull;
+      Gold: <strong>$${gold.price ? gold.price.toLocaleString() : "—"}</strong> (${fmtPct(gold.chg_20d_pct)} / 20d) &bull;
+      BTC: <strong>$${btc.price ? Math.round(btc.price).toLocaleString() : "—"}</strong> (${fmtPct(btc.chg_20d_pct)} / 20d)
+    </div>
+  `;
+
+  // Economic Prints Table
+  document.querySelector("#econTable tbody").innerHTML = (SNAP.macro_prints || []).map(m => {
+    const lbl = (m.key === "fed_funds" && m.live_fred) ? "Effective Fed Funds (FRED)" : m.label;
+    return `<tr>
+      <td><strong>${lbl}</strong><span class="tk-sub">${m.note}</span></td>
+      <td class="num"><strong>${m.value}</strong></td>
+      <td><span class="pill ${m.live_fred ? 'pill-green' : 'pill-muted'}">${m.period}</span></td>
+    </tr>`;
+  }).join("");
+
+  // Events Calendar
+  document.querySelector("#calTable tbody").innerHTML = (SNAP.events_calendar || []).map(e => `
+    <tr>
+      <td style="white-space:nowrap;font-family:var(--font-mono);font-size:11.5px;">${e.date}</td>
+      <td><span class="pill ${e.type === 'MACRO' ? 'pill-oxford' : 'pill-gold'}" style="margin-right:5px;">${e.type}</span><strong>${e.title}</strong></td>
+      <td style="font-size:11.6px;color:var(--ink-secondary);">${e.watch}</td>
+    </tr>
+  `).join("");
+}
+
+function renderNewsDesk() {
+  const tags = ["ALL", "ALPHA", "MACRO", "ALT", "TSM", "LLY", "HWM", "AMZN", "MSFT", "BRK-B"];
+  const bar = document.getElementById("newsFilterBar");
+  bar.innerHTML = tags.map(t =>
+    `<button class="seg ${uiState.newsFilter === t ? 'active' : ''}" data-nf="${t}" type="button">${t === "ALL" ? "All Wire" : t === "ALPHA" ? "Alpha-5" : t === "ALT" ? "Gold & BTC" : t}</button>`
+  ).join("");
+  bar.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      uiState.newsFilter = b.dataset.nf;
+      renderNewsDesk();
+    });
+  });
+
+  const q = uiState.newsQuery.trim().toLowerCase();
+  const items = (SNAP.news || []).filter(n => {
+    if (uiState.newsFilter === "ALPHA" && n.category !== "alpha") return false;
+    if (uiState.newsFilter === "ALT" && n.category !== "alt") return false;
+    if (uiState.newsFilter === "MACRO" && n.category !== "macro") return false;
+    if (!["ALL", "ALPHA", "ALT", "MACRO"].includes(uiState.newsFilter) && n.tag !== uiState.newsFilter) return false;
+    if (q && !(n.title.toLowerCase().includes(q) || n.source.toLowerCase().includes(q) || n.tag.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById("newsCountLabel").textContent = `${items.length} headline${items.length === 1 ? "" : "s"}`;
+  const grid = document.getElementById("newsGrid");
+  if (!items.length) {
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1;color:var(--ink-muted);">No headlines match this filter.</div>`;
+    return;
+  }
+  grid.innerHTML = items.slice(0, 18).map(n => {
+    const tagCls = n.category === "macro" ? "pill-oxford" : n.category === "alt" ? "pill-gold" : "pill-crimson";
+    return `<article class="news-card">
+      <div>
+        <div class="news-meta">
+          <span class="pill ${tagCls}">${n.tag}</span>
+          <span>${n.published || ""}</span>
+        </div>
+        <h3 class="news-title"><a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.title}</a></h3>
+      </div>
+      <div class="news-src">
+        <span>${n.source}</span>
+        <a href="${n.link}" target="_blank" rel="noopener noreferrer">Read &nearr;</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderKillTracker(model) {
+  const alphas = model.rows.filter(r => r.is_alpha);
+  document.getElementById("killGrid").innerHTML = alphas.map(a => {
+    const st = killAudit[a.tk] || "pass";
+    const up = a.base_px ? ((a.base_px / a.price - 1) * 100) : 0;
+    return `<div class="kill-card status-${st}">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong style="font-family:var(--font-mono);font-size:15px;color:var(--oxford);">${a.tk}</strong>
+          <span class="pill ${a.cbActive ? 'pill-crimson' : 'pill-green'}">${a.cbActive ? 'CB TRIP' : 'CB OK'}</span>
+        </div>
+        <div style="font-size:11.2px;color:var(--ink-muted);margin-bottom:6px;">
+          Now <strong>$${a.price.toFixed(2)}</strong> &rarr; Base <strong>$${a.base_px}</strong> (<span class="${chgClass(up)}">${fmtPct(up, 1)}</span>)
+        </div>
+        <ul class="kill-list">
+          ${(KILL_CRITERIA[a.tk] || []).map(k => `<li>${k}</li>`).join("")}
+        </ul>
+      </div>
+      <div>
+        <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);display:block;margin-bottom:4px;">Quarterly IC Status</label>
+        <select class="kill-select" data-ktk="${a.tk}">
+          <option value="pass" ${st === "pass" ? "selected" : ""}>PASS — Thesis Intact</option>
+          <option value="watch" ${st === "watch" ? "selected" : ""}>WATCH — Monitoring</option>
+          <option value="breach" ${st === "breach" ? "selected" : ""}>BREACH — Mandate Exit</option>
+        </select>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll(".kill-select").forEach(sel => {
+    sel.addEventListener("change", () => {
+      killAudit[sel.dataset.ktk] = sel.value;
+      localStorage.setItem(KILL_STORAGE_KEY, JSON.stringify(killAudit));
+      renderAll();
+    });
+  });
+}
+
+// ============================================================================
+// PRIVATE POSITION EDITOR MODAL
+// ============================================================================
+function openPosModal() {
+  document.getElementById("peakNavInput").value = Math.round(userPos.peakNav);
+  const tbody = document.querySelector("#posEditorTable tbody");
+  tbody.innerHTML = SNAP.holdings.map(h => {
+    const sh = Number(userPos.shares[h.tk] || 0);
+    const inj = Number((userPos.injected12m && userPos.injected12m[h.tk]) || 0);
+    return `<tr>
+      <td><strong>${h.tk}</strong> <span style="font-size:11px;color:var(--ink-muted);">${h.sleeve}</span></td>
+      <td class="num">${h.target_wt.toFixed(1)}%</td>
+      <td class="num">$${h.price.toFixed(2)}</td>
+      <td class="num"><input class="pos-input sh-in" data-tk="${h.tk}" data-px="${h.price}" type="number" step="0.0001" min="0" value="${sh}" /></td>
+      <td class="num val-out" data-tk="${h.tk}">${fmtUSD(sh * h.price)}</td>
+      <td class="num">${h.is_alpha ? `<input class="pos-input inj-in" data-tk="${h.tk}" type="number" step="50" min="0" value="${inj}" />` : "—"}</td>
+    </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll(".sh-in").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const val = (Number(inp.value) || 0) * Number(inp.dataset.px);
+      tbody.querySelector(`.val-out[data-tk="${inp.dataset.tk}"]`).textContent = fmtUSD(val);
+    });
+  });
+  document.getElementById("posModal").classList.add("open");
+}
+
+function renderAll() {
+  const model = computePortfolioModel();
+  renderPulseTape();
+  renderCommandAndKpis(model);
+  renderHoldingsTable(model);
+  renderChartDesk(model);
+  renderMacroCockpit();
+  renderNewsDesk();
+  renderKillTracker(model);
+}
+
+// ============================================================================
+// EVENT WIRING & BOOT
+// ============================================================================
+document.querySelectorAll(".sim-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    uiState.simMode = b.dataset.sim;
+    document.querySelectorAll(".sim-btn").forEach(x => {
+      x.classList.remove("active", "sim-active");
+      if (x.dataset.sim === uiState.simMode) x.classList.add(uiState.simMode === "live" ? "active" : "sim-active");
+    });
+    renderAll();
+  });
+});
+
+document.querySelectorAll(".grp-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    uiState.groupFilter = b.dataset.grp;
+    document.querySelectorAll(".grp-btn").forEach(x => x.classList.toggle("active", x.dataset.grp === uiState.groupFilter));
+    renderHoldingsTable(computePortfolioModel());
+  });
+});
+
+document.querySelectorAll(".venue-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    uiState.btcVenue = b.dataset.venue;
+    document.querySelectorAll(".venue-btn").forEach(x => x.classList.toggle("active", x.dataset.venue === uiState.btcVenue));
+    renderAll();
+  });
+});
+
+document.querySelectorAll(".chart-engine").forEach(b => {
+  b.addEventListener("click", () => {
+    uiState.chartEngine = b.dataset.eng;
+    document.querySelectorAll(".chart-engine").forEach(x => x.classList.toggle("active", x.dataset.eng === uiState.chartEngine));
+    renderChartDesk(computePortfolioModel());
+  });
+});
+
+document.querySelectorAll(".tf-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    uiState.tfDays = Number(b.dataset.tf);
+    document.querySelectorAll(".tf-btn").forEach(x => x.classList.toggle("active", Number(x.dataset.tf) === uiState.tfDays));
+    renderChartDesk(computePortfolioModel());
+  });
+});
+
+document.getElementById("newsSearch").addEventListener("input", (e) => {
+  uiState.newsQuery = e.target.value;
+  renderNewsDesk();
+});
+
+// Live Coinbase 24/7 BTC Spot Sync
+document.getElementById("syncBtcBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("syncBtcBtn");
+  btn.textContent = "Syncing...";
+  try {
+    const r = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot");
+    const j = await r.json();
+    const spot = Number(j.data.amount);
+    const baseBtc = SNAP.macro_quotes["BTC-USD"].price;
+    if (spot > 0 && baseBtc > 0) {
+      uiState.liveBtcOverride = {
+        spot,
+        ratio: spot / baseBtc,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+      renderAll();
+      btn.textContent = `BTC $${Math.round(spot).toLocaleString()}`;
+    }
+  } catch {
+    btn.textContent = "BTC Sync N/A";
+    setTimeout(() => { btn.textContent = "Sync BTC"; }, 2200);
+  }
+});
+
+// Modal wiring
+document.getElementById("editPosBtn").addEventListener("click", openPosModal);
+document.getElementById("closePosModal").addEventListener("click", () => document.getElementById("posModal").classList.remove("open"));
+document.getElementById("posModal").addEventListener("click", (e) => {
+  if (e.target.id === "posModal") document.getElementById("posModal").classList.remove("open");
+});
+
+document.querySelectorAll(".preset-size").forEach(b => {
+  b.addEventListener("click", () => {
+    const nav = Number(b.dataset.usd);
+    document.getElementById("peakNavInput").value = nav;
+    SNAP.holdings.forEach(h => {
+      const sh = Number(((nav * h.target_wt / 100) / h.price).toFixed(4));
+      const inp = document.querySelector(`.sh-in[data-tk="${h.tk}"]`);
+      if (inp) {
+        inp.value = sh;
+        document.querySelector(`.val-out[data-tk="${h.tk}"]`).textContent = fmtUSD(sh * h.price);
+      }
+    });
+  });
+});
+
+document.getElementById("savePosBtn").addEventListener("click", () => {
+  const shares = {};
+  const injected12m = {};
+  let sumUsd = 0;
+  document.querySelectorAll(".sh-in").forEach(inp => {
+    const v = Math.max(0, Number(inp.value) || 0);
+    shares[inp.dataset.tk] = v;
+    sumUsd += v * Number(inp.dataset.px);
+  });
+  document.querySelectorAll(".inj-in").forEach(inp => {
+    injected12m[inp.dataset.tk] = Math.max(0, Number(inp.value) || 0);
+  });
+  const peak = Math.max(sumUsd, Number(document.getElementById("peakNavInput").value) || sumUsd);
+  userPos = { custom: true, peakNav: peak, shares, injected12m };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
+  document.getElementById("posModal").classList.remove("open");
+  renderAll();
+});
+
+document.getElementById("resetPosBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  userPos = buildModelPositions(SNAP.default_model_nav || 30000);
+  openPosModal();
+  renderAll();
+});
+
+document.getElementById("exportPosBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ positions: userPos, killAudit }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "quantamental_barbell_local_positions.json";
+  a.click();
+});
+
+document.getElementById("importPosBtn").addEventListener("click", () => {
+  const raw = prompt("Paste previously exported JSON configuration:");
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed.positions && parsed.positions.shares) {
+      userPos = parsed.positions;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
+    }
+    if (parsed.killAudit) {
+      killAudit = parsed.killAudit;
+      localStorage.setItem(KILL_STORAGE_KEY, JSON.stringify(killAudit));
+    }
+    openPosModal();
+    renderAll();
+  } catch {
+    alert("Invalid JSON format.");
+  }
+});
+
+// Boot: fetch live market snapshot
+async function boot() {
+  try {
+    const resp = await fetch(`data/market_snapshot.json?v=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    SNAP = await resp.json();
+    loadLocalState();
+    renderAll();
+  } catch (err) {
+    const b = document.getElementById("loadErrorBanner");
+    b.style.display = "block";
+    b.innerHTML = `<strong>Unable to load live market snapshot (<code>data/market_snapshot.json</code>):</strong> ${err.message}. If previewing locally, serve via <code>python -m http.server 8000 --directory site</code> rather than opening <code>file://</code> directly.`;
+  }
+}
+boot();
+</script>
+</body>
+</html>

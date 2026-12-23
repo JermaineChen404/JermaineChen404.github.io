@@ -25,7 +25,9 @@ site/
 ├── index.html                    English home
 ├── courses/index.html            English course library (rendered from the catalogue)
 ├── course.html?id=<course>       English course overview (rendered from the catalogue)
-├── projects/index.html           Tableau case study with embedded live dashboard
+├── projects/
+│   ├── index.html                Tableau case study with embedded live dashboard
+│   └── quantamental-barbell/     Interactive portfolio dossier (HTML, 31-page PDF, exhibits)
 ├── about/index.html              About, method, and sources
 ├── zh/                           Complete Chinese mirror of the framework pages
 ├── data/courses.json             Single course catalogue
@@ -105,6 +107,7 @@ Adding a course requires no edits to the homepage, library, or course overview t
 
 - **Palette:** FT-inspired paper `#fff1e5`, ink `#33302e`, claret `#990f3d` for kickers, teal `#0d7680` for links and actions, slate `#262a33` for the top strip.
 - **Type:** Newsreader for display, Libre Franklin for UI/body, and a self-hosted Noto Serif SC subset for Chinese display (with Songti SC / STSong fallback); Chinese body uses PingFang SC / Microsoft YaHei / Noto Sans SC. No external font requests at runtime.
+- **Projects:** The Tableau case study embeds a live Tableau Public dashboard; the Quantamental Barbell dossier is a standalone interactive HTML page under `site/projects/quantamental-barbell/` with a self-hosted-font design system, six 300-DPI exhibits and a 31-page PDF. It loads no third-party scripts.
 - **No first-party analytics or trackers.** The library, course pages and about page load no third-party JavaScript. The Projects page embeds the live Tableau dashboard from Tableau Public, which loads its own scripts and may set its own cookies; its full-screen and data-source links also leave the site. The two profile links leave the site as well.
 - **Course material:** independently prepared study summaries, not official HKUST material. MATH 2023 and MATH 2121 state that they are AI-assisted. Source PDFs belong to their respective authors.
 - The old MkDocs site and duplicate note set are preserved at the Git tag `pre-redesign-2026-12`. The separate Obsidian vault is untouched.

@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 10-Asset Quantamental Barbell · Chen Hejian</title>
+<meta name="description" content="An interactive research dossier: after-tax risk budgeting, factor decomposition, 5,000-path stress tests, five equity initiations and circuit-breaker governance on a $30,000 hypothetical model portfolio." />
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="canonical" href="https://jermainechen404.github.io/projects/quantamental-barbell/">
+<meta name="theme-color" content="#fff1e5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chen Hejian — Academic notebook">
+<meta property="og:title" content="The 10-Asset Quantamental Barbell · Chen Hejian">
+<meta property="og:description" content="An interactive research dossier: after-tax risk budgeting, factor decomposition, 5,000-path stress tests, five equity initiations and circuit-breaker governance on a $30,000 hypothetical model portfolio.">
+<meta property="og:url" content="https://jermainechen404.github.io/projects/quantamental-barbell/">
+
+<style>
+  /* =========================================================================
+     EDITORIAL INSTITUTIONAL DESIGN SYSTEM (FT / Bloomberg / GitHub Primer)
+     Zero neon, zero glassmorphism, crisp architectural hairlines, tabular nums
+     ========================================================================= */
+  :root {
+    --bg: #fff1e5;
+    --surface: #ffffff;
+    --surface-alt: #f2dfce;
+    --ink: #33302e;
+    --ink-secondary: #4d4845;
+    --ink-muted: #66605c;
+    --navy: #0d7680;
+    --navy-soft: #0a5e66;
+    --gold: #990f3d;
+    --green: #0d7680;
+    --green-soft: #e7f0ef;
+    --amber: #8a5a00;
+    --amber-soft: #fbf1e2;
+    --crimson: #990f3d;
+    --crimson-soft: #f9e9ec;
+    --border: #e6d9ce;
+    --border-strong: #ccc1b7;
+    --chart-grid: #efdccd;
+    --bar-muted: #b9a99b;
+    --font-serif: "Newsreader", "Noto Serif SC", Georgia, serif;
+    --font-sans: "Libre Franklin", "Noto Serif SC", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --paper: #fff1e5;
+    --rule: #e6d9ce;
+    --rule-strong: #ccc1b7;
+    --claret: #990f3d;
+    --teal: #0d7680;
+    --teal-dark: #0a5e66;
+    --slate: #262a33;
+  }
+
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.62;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  a { color: var(--navy); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* --- Top Institutional Navigation Bar (Synced with JermaineChen404.github.io) --- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    width: min(calc(100% - 64px), 1220px);
+    margin: 0 auto;
+    padding: 0;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .crumb a.back-link {
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .crumb a.back-link:hover { color: var(--navy); text-decoration: none; }
+  .crumb-sep { color: var(--ink-muted); }
+  .crumb-cur { color: var(--ink-muted); font-weight: 500; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav-links a { color: var(--ink-secondary); }
+  .nav-links a:hover { color: var(--navy); text-decoration: none; }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.14s, background-color 0.14s;
+  }
+  .btn:hover { border-color: var(--navy); text-decoration: none; background: var(--surface-alt); }
+  .btn-primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { opacity: 0.9; background: var(--navy); color: #FFFFFF; }
+
+  /* --- Page Container --- */
+  .container {
+    width: min(calc(100% - 64px), 1220px);
+    margin: 0 auto;
+    padding: 36px 0 80px;
+  }
+
+  /* --- Editorial Masthead --- */
+  .masthead {
+    border-top: 3px solid var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding: 26px 0 24px 0;
+    margin-bottom: 32px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .masthead h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.16;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 12px 0;
+    letter-spacing: -0.01em;
+  }
+  .masthead-sub {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    max-width: 920px;
+    margin: 0 0 20px 0;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-strip strong { color: var(--ink); font-weight: 600; }
+
+  /* --- Bloomberg / FT Headline Metric Tape --- */
+  .kpi-tape {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 16px;
+  }
+  .kpi-cell {
+    padding: 16px 18px;
+    border-right: 1px solid var(--border);
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .kpi-val.pos { color: var(--green); }
+  .kpi-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+
+  .callout-bar {
+    border-left: 3px solid var(--navy);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    margin-bottom: 42px;
+  }
+  .callout-bar strong { color: var(--ink); }
+  .callout-bar.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout-bar.risk { border-left-color: var(--crimson); background: var(--crimson-soft); }
+
+  /* --- Section Architecture --- */
+  section.block {
+    margin-bottom: 52px;
+    scroll-margin-top: 72px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1.5px solid var(--navy);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+  .sec-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .sec-head h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+  }
+  .sec-desc {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    max-width: 820px;
+    margin: 0 0 18px 0;
+  }
+
+  /* --- Control Strip & Tabs --- */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ctrl-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-right: 4px;
+  }
+  .seg-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .seg-btn:hover { border-color: var(--navy); color: var(--ink); }
+  .seg-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .num-input {
+    width: 110px;
+    padding: 5px 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+  }
+
+  /* --- Panels & Grids --- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .grid-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+  }
+  .panel-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin: 0 0 14px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .panel-title span.sub {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-muted);
+    font-size: 11.5px;
+  }
+
+  /* --- Institutional Booktabs Tables --- */
+  .table-wrap { overflow-x: auto; }
+  table.booktabs {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.4px;
+    line-height: 1.42;
+  }
+  table.booktabs thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    padding: 8px 8px;
+    border-top: 1.5px solid var(--navy);
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  table.booktabs thead th.num, table.booktabs tbody td.num { text-align: right; white-space: nowrap; }
+  table.booktabs tbody td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  table.booktabs tbody tr:hover { background: var(--surface-alt); }
+  table.booktabs tbody tr.total-row {
+    font-weight: 700;
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .ticker-tag {
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .pill-green { background: var(--green-soft); color: var(--green); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-red { background: var(--crimson-soft); color: var(--crimson); }
+
+  /* --- Estate Tax Bar --- */
+  .gauge-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 12.2px;
+  }
+  .gauge-track {
+    height: 8px;
+    background: var(--border);
+    margin: 8px 0 6px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .gauge-fill {
+    height: 100%;
+    transition: width 0.22s ease, background-color 0.22s ease;
+  }
+
+  /* --- Underlined Institutional Tabs --- */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+
+  /* --- Alpha Research Desk Selector --- */
+  .alpha-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .alpha-card {
+    text-align: left;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--border-strong);
+    cursor: pointer;
+    transition: border-color 0.14s, background-color 0.14s;
+  }
+  .alpha-card:hover { border-color: var(--navy); }
+  .alpha-card.active {
+    border-color: var(--navy);
+    border-top: 3px solid var(--navy);
+    background: var(--surface-alt);
+  }
+  .alpha-card .tk { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .alpha-card .wt { font-size: 11.5px; color: var(--ink-muted); float: right; font-weight: 600; }
+  .alpha-card .nm { font-size: 11.5px; color: var(--ink-secondary); margin: 3px 0 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .alpha-card .stat { font-size: 11px; color: var(--ink-muted); display: flex; justify-content: space-between; }
+
+  .alpha-metrics-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .alpha-metrics-6 > div {
+    padding: 10px 12px;
+    border-right: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .alpha-metrics-6 > div:last-child { border-right: none; }
+  .alpha-metrics-6 .m-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700; }
+  .alpha-metrics-6 .m-val { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+  /* --- Governance Simulator --- */
+  .sim-row {
+    margin-bottom: 14px;
+  }
+  .sim-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.2px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-bottom: 4px;
+  }
+  .sim-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+  .verdict-box {
+    padding: 16px 18px;
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--navy);
+    background: var(--surface-alt);
+  }
+  .verdict-box h4 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* --- Exhibits Gallery & Lightbox --- */
+  .exhibit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .exhibit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    cursor: zoom-in;
+    transition: border-color 0.14s;
+  }
+  .exhibit-card:hover { border-color: var(--navy); }
+  .exhibit-card .ex-num {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .exhibit-card h4 {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    margin: 2px 0 8px 0;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .exhibit-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+  }
+  .exhibit-card .ex-src {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 7px;
+  }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(11, 18, 28, 0.88);
+    padding: 28px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 84vh;
+    background: #FFFFFF;
+    padding: 8px;
+    border: 1px solid #30363D;
+  }
+  .lightbox-cap {
+    color: #E6EDF3;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  /* --- Footer --- */
+  footer.site-footer {
+    border-top: 1.5px solid var(--navy);
+    padding-top: 20px;
+    margin-top: 48px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .kpi-tape { grid-template-columns: repeat(2, 1fr); }
+    .kpi-cell { border-bottom: 1px solid var(--border); }
+    .grid-2, .grid-equal, .exhibit-grid { grid-template-columns: 1fr; }
+    .alpha-strip { grid-template-columns: repeat(2, 1fr); }
+    .alpha-metrics-6 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* --- Site chrome (mirrors jermainechen404.github.io) --- */
+  .site-wrap { width: min(calc(100% - 64px), 1220px); margin-inline: auto; }
+  .site-topbar { background: var(--slate); color: #fff; }
+  .site-topbar .site-wrap {
+    position: relative; min-height: 34px; display: flex; align-items: center;
+    justify-content: space-between; gap: 22px; font-size: 10px; font-weight: 500;
+    letter-spacing: .085em; line-height: 1.35; text-transform: uppercase;
+  }
+  .site-topbar .site-mid { position: absolute; left: 50%; transform: translateX(-50%); color: #c9c7c5; white-space: nowrap; }
+  .site-topbar .site-links { display: flex; align-items: center; gap: 17px; white-space: nowrap; }
+  .site-topbar .site-links a { color: #fff; display: inline-flex; align-items: center; gap: 5px; transition: color .2s ease; }
+  .site-topbar .site-links a:hover { color: #9dd8de; text-decoration: none; }
+  .site-topbar .site-lang { border-left: 1px solid rgba(255,255,255,.3); padding-left: 17px; }
+  .site-topbar .site-arrow { font-size: 12px; line-height: 1; }
+  .site-header { background: var(--bg); }
+  .site-masthead { position: relative; width: min(calc(100% - 64px), 1220px); margin: 0 auto; padding: 26px 0 22px; text-align: center; }
+  .site-wordmark {
+    display: inline-block; font-family: var(--font-serif); font-weight: 500; font-size: 64px;
+    line-height: .93; letter-spacing: -.035em; color: var(--ink);
+  }
+  .site-wordmark:hover { text-decoration: none; }
+  .site-wordmark .site-alias { font-style: italic; font-weight: 400; font-size: .37em; letter-spacing: -.01em; margin-left: .12em; }
+  .site-mast-sub {
+    display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px;
+    font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .site-mast-sub::before, .site-mast-sub::after { content: ""; width: 34px; height: 1px; background: var(--claret); opacity: .55; }
+  .site-mast-side {
+    position: absolute; bottom: 31px; font-size: 9.5px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .site-mast-side.left { left: 0; }
+  .site-mast-side.right { right: 0; }
+  .site-mainnav { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--ink); }
+  .site-mainnav .site-wrap { display: flex; align-items: stretch; gap: 32px; min-height: 44px; }
+  .site-mainnav a {
+    display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600;
+    letter-spacing: .025em; position: relative; white-space: nowrap; color: var(--ink);
+  }
+  .site-mainnav a:hover { color: var(--teal-dark); text-decoration: none; }
+  .site-mainnav a[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--claret);
+  }
+  .site-nav-edition {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 10px;
+    font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .site-nav-edition .site-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--claret); }
+  @media (max-width: 760px) {
+    .site-mast-side, .site-topbar .site-mid { display: none; }
+    .site-wordmark { font-size: 42px; }
+    .site-mainnav .site-wrap { gap: 18px; overflow-x: auto; }
+    .site-nav-edition { display: none; }
+  }
+</style>
+</head>
+<body>
+<!-- Site chrome (mirrors jermainechen404.github.io) -->
+<div class="site-topbar">
+  <div class="site-wrap">
+    <span>Chen Hejian &middot; Academic notebook</span>
+    <span class="site-mid">Fall 2026 &middot; Issue 01</span>
+    <span class="site-links">
+      <a href="https://github.com/JermaineChen404" target="_blank" rel="noreferrer">GitHub <span class="site-arrow" aria-hidden="true">&#8599;</span></a>
+      <a href="https://www.linkedin.com/in/hejian-chen-b4945a35b/" target="_blank" rel="noreferrer">LinkedIn <span class="site-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="site-lang" href="/zh/projects/" lang="zh-CN" hreflang="zh-CN">中文</a>
+    </span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="site-masthead">
+    <span class="site-mast-side left">Hong Kong</span>
+    <a class="site-wordmark" href="/">Chen Hejian<span class="site-alias">Jermaine</span></a>
+    <div class="site-mast-sub">Academic notebook &middot; HKUST</div>
+    <span class="site-mast-side right">Fall 2026</span>
+  </div>
+  <nav class="site-mainnav" aria-label="Primary">
+    <div class="site-wrap">
+      <a class="site-navlink" href="/">Home</a>
+      <a class="site-navlink" href="/courses/">Course workspaces</a>
+      <a class="site-navlink" href="/projects/" aria-current="page">Projects</a>
+      <a class="site-navlink" href="/about/">About</a>
+      <span class="site-nav-edition"><span class="site-dot" aria-hidden="true"></span>Fall 2026 edition</span>
+    </div>
+  </nav>
+</header>
+
+<!-- Sticky Institutional Navigation Bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="crumb">
+      <a class="back-link" href="/projects/">&larr; Projects</a>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-cur">Quantamental Barbell Portfolio</span>
+    </div>
+    <nav class="nav-links" aria-label="Section Navigation">
+      <a href="#sizing">Sizing</a>
+      <a href="#risk">Risk X-Ray</a>
+      <a href="#stress">Stress Lab</a>
+      <a href="#alpha">Alpha Desk</a>
+      <a href="#governance">Governance</a>
+      <a href="#exhibits">Exhibits</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-primary" href="Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">31-Page PDF &darr;</a>
+      <a class="btn" href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noopener">GitHub &nearr;</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Editorial Research Masthead -->
+  <section class="masthead">
+    <div class="kicker">Quantamental Portfolio Engineering &bull; Interactive Research Dossier &bull; December 2026</div>
+    <h1>The 10-Asset Quantamental Barbell</h1>
+    <p class="masthead-sub">
+      A six-phase quantitative risk engineering and primary-source buy-side equity research case study—combining after-tax non-US withholding optimization, Ledoit-Wolf shrinkage risk budgeting, Hidden Markov Macro Regimes, 5,000-path Stationary Block Bootstraps, five standalone equity initiations, and mechanical circuit-breaker governance on a standardized <strong>$30,000 hypothetical model portfolio</strong>.
+    </p>
+    <div class="meta-strip">
+      <span><strong>Author:</strong> Jermaine Chen (<a href="https://github.com/JermaineChen404" target="_blank" rel="noopener">@JermaineChen404</a>)</span>
+      <span><strong>Model Mandate:</strong> $30,000 USD Hypothetical NAV &bull; 0.0x Leverage</span>
+      <span><strong>Tax Framework:</strong> Non-US Resident (30% US / 21% Taiwan WHT)</span>
+      <span><strong>Data Cutoff:</strong> Market Close Dec 22–23, 2026 &bull; SEC Filings thru Q3 2026</span>
+    </div>
+  </section>
+
+  <!-- Headline Empirical Metric Tape -->
+  <div class="kpi-tape">
+    <div class="kpi-cell">
+      <div class="kpi-label">After-Tax CAGR (2018–26)</div>
+      <div class="kpi-val pos">21.15%</div>
+      <div class="kpi-note">vs. SPY 13.06% &bull; QQQ 18.20%</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Annualized Volatility</div>
+      <div class="kpi-val">18.62%</div>
+      <div class="kpi-note">Lower than S&amp;P 500 (19.12%); -317 bp vs. Phase 1</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Sharpe (Hist. / Fwd Budget)</div>
+      <div class="kpi-val">0.981</div>
+      <div class="kpi-note">DSR-adjusted forward anchor: <strong>0.50–0.65</strong></div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Max Drawdown / 2022 Bear</div>
+      <div class="kpi-val">-27.66%</div>
+      <div class="kpi-note">2022 bear: -23.23% (+1,060 bp saved vs. Phase 1)</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Current WHT &amp; Crowding</div>
+      <div class="kpi-val">~12.3 bp</div>
+      <div class="kpi-note">Max look-through stock 10.0% &bull; Pure Mom &beta; -0.02</div>
+    </div>
+  </div>
+
+  <div class="callout-bar">
+    <strong>Anti-Overfitting Disclosure (Deflated Sharpe Ratio):</strong> Observed historical Sharpe (<code>0.981 &plusmn; 0.340</code>, Skew <code>-0.38</code>, Excess Kurtosis <code>8.76</code>) reflects ex-post survivor winners across <code>N = 20–30</code> strategy trials (strict independent-null DSR = <code>79.1%–83.8%</code>). Forward capital planning intentionally budgets for <strong>0.50–0.65 Sharpe</strong>, <strong>10%–14% nominal CAGR</strong>, and recurring <strong>-20% to -42%</strong> equity drawdowns. All dollar figures below model a hypothetical portfolio for educational research only.
+  </div>
+
+  <!-- =====================================================================
+       SECTION 1: INTERACTIVE MODEL PORTFOLIO SIZING & CAPITAL-VS-RISK LAB
+       ===================================================================== -->
+  <section class="block" id="sizing">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Module 01 &bull; Interactive Portfolio Sandbox</span>
+        <h2>Model Portfolio Sizing, Risk Budget &amp; Estate-Tax Monitor</h2>
+      </div>
+    </div>
+    <p class="sec-desc">
+      Test how the locked 10-asset barbell scales across hypothetical account sizes, compare <strong>Capital Allocation vs. Ledoit-Wolf Risk Contribution (PCTR)</strong>, inspect indirect look-through exposure inside <code>45% SCHG</code>, and monitor the non-US <code>$60,000</code> US-situs estate tax threshold.
+    </p>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Model NAV (USD)</span>
+        <button class="seg-btn nav-preset" data-nav="10000">$10K</button>
+        <button class="seg-btn nav-preset active" data-nav="30000">$30K</button>
+        <button class="seg-btn nav-preset" data-nav="50000">$50K</button>
+        <button class="seg-btn nav-preset" data-nav="100000">$100K</button>
+        <input class="num-input" id="navInput" type="number" min="5000" max="500000" step="1000" value="30000" aria-label="Custom Model NAV in USD" />
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Chart Mode</span>
+        <button class="seg-btn chart-mode active" data-mode="pctr">Capital vs. Risk (PCTR)</button>
+        <button class="seg-btn chart-mode" data-mode="lookthrough">Look-Through Top Stocks</button>
+        <button class="seg-btn chart-mode" data-mode="sectors">Look-Through Sectors</button>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">BTC Venue</span>
+        <button class="seg-btn btc-venue active" data-venue="hkex">HKEX 9008.HK</button>
+        <button class="seg-btn btc-venue" data-venue="us">US Proxy (IBIT)</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3 class="panel-title">
+          <span id="sizingChartTitle">Capital Weight vs. Ledoit-Wolf Risk Budget (PCTR)</span>
+          <span class="sub" id="sizingChartSub">ENRB = 3.09 &bull; Post-24 PC1 = 37.7%</span>
+        </h3>
+        <div id="sizingSvgWrap"></div>
+        <div class="gauge-box" id="estateGaugeBox"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">
+          <span>10-Asset Reconciled Blueprint</span>
+          <span class="sub" id="whtSummarySub">Est. WHT: ~12.3 bp/yr</span>
+        </h3>
+        <div class="table-wrap">
+          <table class="booktabs" id="blueprintTable">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Sleeve</th>
+                <th class="num">Wt.</th>
+                <th class="num">Model USD</th>
+                <th class="num">Est. Qty</th>
+                <th class="num">Post-24 PCTR</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: MULTI-ERA PERFORMANCE & 7-FACTOR MACRO X-RAY
+       ===================================================================== -->
+  <section class="block" id="risk">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Module 02 &bull; Empirical Risk Architecture</span>
+        <h2>Multi-Era Performance &amp; 7-Factor Macro Decomposition</h2>
+      </div>
+    </div>
+    <p class="sec-desc">
+      Switch across historical regimes—from the <code>2018–2026</code> modern rate/AI cycle to the synthetic <code>2000–2010</code> Lost Decade (Dot-Com + 2008 GFC)—and inspect Newey-West HAC factor betas proving that pure momentum crowding was compressed to statistical zero (<code>-0.02</code>).
+    </p>
+
+    <div class="tab-bar" id="eraTabBar">
+      <button class="tab-btn active" data-era="full">Full Sample (2018–2026)</button>
+      <button class="tab-btn" data-era="post24">Post-2024 AI Regime</button>
+      <button class="tab-btn" data-era="hmm">HMM 3-State Regimes</button>
+      <button class="tab-btn" data-era="lost">2000–2010 Lost Decade</button>
+      <button class="tab-btn" data-era="crises">Historical Crisis Replays</button>
+    </div>
+
+    <div class="grid-equal">
+      <div class="panel">
+        <h3 class="panel-title">
+          <span id="eraPanelTitle">Full-Sample After-Tax Scorecard (2,256 Days)</span>
+          <span class="sub" id="eraPanelSub">30% US / 21% TW WHT + 5 bp TC</span>
+        </h3>
+        <div id="eraTableWrap" class="table-wrap"></div>
+        <div id="eraInsight" style="margin-top:12px;font-size:12.6px;color:var(--ink-secondary);"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">
+          <span>7-Factor Newey-West HAC Decomposition (R&sup2; = 0.943)</span>
+          <span class="sub">Final 10-Asset vs. Phase 1 Baseline</span>
+        </h3>
+        <div id="factorSvgWrap"></div>
+        <div id="factorDetail" style="margin-top:10px;padding:10px 12px;background:var(--surface-alt);border:1px solid var(--border);font-size:12.3px;color:var(--ink-secondary);">
+          Hover or click any factor bar above to inspect Newey-West t-statistics and CRO risk commentary.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: 2027+ FORWARD MACRO & IDIOSYNCRATIC STRESS-TEST LAB
+       ===================================================================== -->
+  <section class="block" id="stress">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Module 03 &bull; Forward Tail-Risk Gauntlet</span>
+        <h2>2027+ Interactive Macro &amp; Geopolitical Stress Lab</h2>
+      </div>
+    </div>
+    <p class="sec-desc">
+      Simulate six severe factor-propagated macro and single-stock shocks scaled live to your chosen Model NAV, adjust shock severity (<code>0.5&times;</code> to <code>1.5&times;</code>), and inspect per-asset P&amp;L attribution alongside automated circuit-breaker responses.
+    </p>
+
+    <div class="controls-bar">
+      <div class="ctrl-group" id="shockBtnGroup"></div>
+      <div class="ctrl-group" style="min-width:220px;">
+        <span class="ctrl-label">Severity: <strong id="sevLabel" style="color:var(--navy)">1.0&times; Base</strong></span>
+        <input id="sevSlider" type="range" min="0.5" max="1.5" step="0.1" value="1.0" style="width:120px;accent-color:var(--navy);" />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3 class="panel-title">
+          <span id="shockChartTitle">Per-Asset Shock Contribution Waterfall (%)</span>
+          <span class="sub" id="shockChartSub">Positive offsets highlighted in green</span>
+        </h3>
+        <div id="shockWaterfallWrap"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">
+          <span>Scenario Impact &amp; Governance Trigger</span>
+          <span class="sub" id="shockNavBadge">$30,000 Model NAV</span>
+        </h3>
+        <div id="shockSummaryBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: BUY-SIDE EQUITY RESEARCH DESK (5 ALPHA INITIATIONS)
+       ===================================================================== -->
+  <section class="block" id="alpha">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Module 04 &bull; Buy-Side Equity Research Compendium</span>
+        <h2>Concentrated Alpha Desk (29% NAV &bull; 5 Standalone Initiations)</h2>
+      </div>
+    </div>
+    <p class="sec-desc">
+      Select any of the five primary-source audited equities (<code>TSM</code>, <code>LLY</code>, <code>HWM</code>, <code>AMZN</code>, <code>MSFT</code>) to examine its 4-year financial velocity, Dec 2029E Bear/Base/Bull valuation payoff range, activist short-seller bear thesis, and mandatory quarterly Kill Criteria.
+    </p>
+
+    <div class="alpha-strip" id="alphaStrip"></div>
+
+    <div class="panel" id="alphaDetailPanel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <div id="aSector" style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--gold);"></div>
+          <h3 id="aName" style="font-family:var(--font-serif);font-size:21px;margin:2px 0 0 0;"></h3>
+        </div>
+        <div id="aVerdictWrap"></div>
+      </div>
+
+      <div class="alpha-metrics-6" id="aMetrics6"></div>
+
+      <div class="grid-equal">
+        <div>
+          <div class="panel-title" style="margin-bottom:10px;">
+            <span>Dec 2029E 3-Year Valuation Payoff Range</span>
+            <span class="sub" id="aPayoffSub"></span>
+          </div>
+          <div id="aScenarioSvg"></div>
+          <div class="panel-title" style="margin:16px 0 10px 0;">
+            <span>4-Year Revenue ($B) &amp; Operating Margin Trajectory</span>
+            <span class="sub">FY2022/23 &rarr; Q3 2026 / Q1 FY27 TTM</span>
+          </div>
+          <div id="aHistSvg"></div>
+        </div>
+
+        <div>
+          <div class="tab-bar" id="alphaSubTabs">
+            <button class="tab-btn active" data-atab="thesis">Thesis &amp; Variant</button>
+            <button class="tab-btn" data-atab="catalysts">Catalysts</button>
+            <button class="tab-btn" data-atab="bear">Short Case</button>
+            <button class="tab-btn" data-atab="kill">Kill Criteria</button>
+          </div>
+          <div id="aTabContent" style="font-size:13.2px;color:var(--ink-secondary);line-height:1.6;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: INTERACTIVE LIVE GOVERNANCE OS RULEBOOK SIMULATOR
+       ===================================================================== -->
+  <section class="block" id="governance">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Module 05 &bull; Mechanical Portfolio Operating System</span>
+        <h2>Live Governance OS &amp; Circuit-Breaker Simulator</h2>
+      </div>
+    </div>
+    <p class="sec-desc">
+      Simulate real-time market conditions against the portfolio's three harmonized operating rules—Hybrid Quarterly <code>&plusmn;25%</code> Drift Rebalancing, 3-Trigger Anti-Falling-Knife Circuit Breakers, and Trend-Gated <code>SGOV</code> Dip-Buying—which cut annual orders by <code>-68%</code> and injected <code>$0</code> into crashing single-stock black swans.
+    </p>
+
+    <div class="grid-equal">
+      <div class="panel">
+        <h3 class="panel-title"><span>Simulate Market &amp; Single-Stock State</span><span class="sub">Adjust parameters</span></h3>
+
+        <div class="sim-row">
+          <label><span>Portfolio Drawdown from Peak</span><strong id="simDdVal">-8%</strong></label>
+          <input id="simDd" type="range" min="-40" max="0" step="1" value="-8" />
+        </div>
+        <div class="sim-row">
+          <label><span>Alpha Stock 63d Return vs. SCHG</span><strong id="simRelVal">-10%</strong></label>
+          <input id="simRel" type="range" min="-45" max="20" step="1" value="-10" />
+        </div>
+        <div class="sim-row">
+          <label><span>Current SGOV Cash Weight (% NAV)</span><strong id="simSgovVal">8.0%</strong></label>
+          <input id="simSgov" type="range" min="2" max="16" step="0.5" value="8" />
+        </div>
+        <div class="ctrl-group" style="margin-top:10px;">
+          <label style="font-size:12.2px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="simDeathX" type="checkbox" /> Alpha Death Cross (Px &lt; SMA200 &amp; SMA50 &lt; SMA200)
+          </label>
+        </div>
+        <div class="ctrl-group" style="margin-top:6px;">
+          <label style="font-size:12.2px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="simTrendOk" type="checkbox" checked /> Trend Confirmation Active (SCHG &gt; SMA50 or VIX &minus;20% from &gt;30 Peak)
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title"><span>Mechanical OS Order Routing Decision</span><span class="sub">Zero discretion</span></h3>
+        <div id="simOutput"></div>
+        <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:10px;">
+          <strong>Phase 6 Harmonization Audit ($30K Model):</strong> Plain quarterly rebalancing = <code>30.2</code> orders/yr (<code>$87.94</code> 9-yr TC). Unified Live OS = <strong><code>9.6</code> orders/yr</strong> (<code>$41.33</code> 9-yr TC), outperforms during <code>2000–2010</code> Lost Decade (<code>+2.99%</code> vs <code>+2.74%</code> CAGR; <code>-41.31%</code> vs <code>-42.32%</code> MDD), and blocks <code>$1,529–$2,231</code> of falling-knife injections on synthetic <code>-40%/-60%</code> shocks.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 6: PUBLICATION-GRADE EXHIBITS GALLERY (CLICK TO ZOOM)
+       ===================================================================== -->
+  <section class="block" id="exhibits">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">Module 06 &bull; Audited High-Resolution Exhibits</span>
+        <h2>Empirical Exhibits (300-DPI Python Pipeline Output)</h2>
+      </div>
+      <a class="btn btn-primary" href="Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">Open Full 31-Page XeLaTeX PDF &nearr;</a>
+    </div>
+    <p class="sec-desc">
+      Click any exhibit to inspect full-resolution charts directly generated by the reproducible <code>quant_eval/</code> Python pipeline at the standardized <code>$30,000</code> hypothetical model NAV.
+    </p>
+
+    <div class="exhibit-grid" id="exhibitGrid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Quantamental Barbell Portfolio Research</strong> &bull; By <a href="/about/">Chen Hejian (Jermaine)</a> &bull;
+      <a href="/">Academic notebook</a> &bull;
+      <a href="/projects/">Selected work</a> &bull;
+      <a href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noopener">GitHub repository</a>
+    </div>
+    <div>
+      Hypothetical $30,000 USD model case study. Educational &amp; quantitative methodology research only; not investment or tax advice.
+    </div>
+  </footer>
+</main>
+
+<!-- Full-Res Lightbox Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Exhibit Viewer">
+  <img id="lbImg" src="" alt="" />
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<script>
+// ============================================================================
+// RECONCILED SINGLE-SOURCE DATASET ($30,000 MODEL PORTFOLIO | DEC 23, 2026)
+// ============================================================================
+const HOLDINGS = [
+  { tk: "SCHG", sleeve: "Core Beta", wt: 45.0, px: 33.53, lt: 45.00, pctrF: 53.97, pctr24: 54.66, whtA: 18.6, usSitus: true, note: "US Large-Cap Growth Core (0.04% ER)" },
+  { tk: "BRK-B", sleeve: "Short-Dur. Anchor", wt: 10.0, px: 577.74, lt: 10.00, pctrF: 7.04, pctr24: 3.28, whtA: 0.0, usSitus: true, note: "Zero-WHT Deep Value (-0.60 G-V, -1.69y dur.)" },
+  { tk: "TSM", sleeve: "Alpha: Foundry", wt: 7.0, px: 358.04, lt: 7.00, pctrF: 9.75, pctr24: 12.90, whtA: 20.1, usSitus: false, note: "Taiwan ADR (21% WHT, Non-US Situs)" },
+  { tk: "LLY", sleeve: "Alpha: Biopharma", wt: 7.0, px: 1314.47, lt: 8.47, pctrF: 5.06, pctr24: 5.07, whtA: 15.2, usSitus: true, note: "Metabolic Incretins (-0.30 Anti-Semi)" },
+  { tk: "HWM", sleeve: "Alpha: Aero/IGT", wt: 7.0, px: 246.51, lt: 7.13, pctrF: 9.25, pctr24: 9.04, whtA: 6.3, usSitus: true, note: "Single-Crystal Airfoils (-3.58y dur.)" },
+  { tk: "AMZN", sleeve: "Alpha: Cloud/Ret.", wt: 4.0, px: 269.62, lt: 6.84, pctrF: 5.22, pctr24: 5.21, whtA: 0.0, usSitus: true, note: "AWS (+39.3%, $578B Backlog)" },
+  { tk: "MSFT", sleeve: "Alpha: Ent. Cloud", wt: 4.0, px: 458.76, lt: 8.17, pctrF: 4.87, pctr24: 3.85, whtA: 23.8, usSitus: true, note: "18.9x P/E Fortress ($677B RPO)" },
+  { tk: "GLDM", sleeve: "Alt: Macro Hedge", wt: 5.0, px: 71.53, lt: 5.00, pctrF: 0.84, pctr24: 1.85, whtA: 0.0, usSitus: true, note: "0.10% ER Stagflation/Crisis Diversifier" },
+  { tk: "9008.HK", altTk: "IBIT", sleeve: "Alt: Digital Beta", wt: 3.0, px: 25.27, lt: 3.00, pctrF: 4.00, pctr24: 4.15, whtA: 0.0, usSitus: false, note: "HKEX Spot BTC ETF (~0.85% TER, 0% US Estate)" },
+  { tk: "SGOV", sleeve: "Liquidity Shield", wt: 8.0, px: 100.30, lt: 8.00, pctrF: 0.00, pctr24: 0.00, whtA: 0.0, usSitus: true, note: "0–3M T-Bills (0% QII WHT, Dash-for-Cash)" }
+];
+
+const LOOKTHROUGH_STOCKS = [
+  { name: "BRK-B", direct: 10.00, schg: 0.00 },
+  { name: "LLY", direct: 7.00, schg: 1.47 },
+  { name: "MSFT", direct: 4.00, schg: 4.17 },
+  { name: "HWM", direct: 7.00, schg: 0.13 },
+  { name: "TSM", direct: 7.00, schg: 0.00 },
+  { name: "AMZN", direct: 4.00, schg: 2.84 },
+  { name: "AAPL", direct: 0.00, schg: 5.96 },
+  { name: "NVDA", direct: 0.00, schg: 4.15 },
+  { name: "GOOGL/G", direct: 0.00, schg: 3.31 },
+  { name: "AVGO", direct: 0.00, schg: 1.85 }
+];
+
+const LOOKTHROUGH_SECTORS = [
+  { name: "Technology", wt: 33.75 },
+  { name: "Financial Services", wt: 12.71 },
+  { name: "Healthcare", wt: 10.56 },
+  { name: "Industrials", wt: 9.99 },
+  { name: "Consumer Cyclical", wt: 9.39 },
+  { name: "US Treasury Cash", wt: 8.00 },
+  { name: "Comm. Services", wt: 5.76 },
+  { name: "Precious Metals (Gold)", wt: 5.00 },
+  { name: "Digital Assets (BTC)", wt: 3.00 },
+  { name: "Defensive / Other", wt: 1.83 }
+];
+
+const ERAS = {
+  full: {
+    title: "Full-Sample After-Tax Scorecard (2018-01-02 to 2026-12-22)",
+    sub: "2,256 trading days | 30% US / 21% TW WHT | 5 bp TC",
+    cols: ["Strategy", "CAGR", "WHT Drag", "Ann. Vol", "Sharpe", "Sortino", "Calmar", "Max DD"],
+    rows: [
+      ["Final 10-Asset (Locked)", "21.15%", "20.1 bp (~12.3 curr.)", "18.62%", "0.981", "1.389", "0.765", "-27.66%"],
+      ["Phase 1 Baseline (Port A)", "20.07%", "17.8 bp", "21.79%", "0.826", "1.160", "0.540", "-37.45%"],
+      ["SPY (S&P 500)", "13.06%", "51.8 bp", "19.12%", "0.598", "0.840", "0.390", "-33.84%"],
+      ["QQQ (Nasdaq-100)", "18.20%", "22.7 bp", "24.12%", "0.703", "0.990", "0.520", "-35.24%"]
+    ],
+    insight: "Relative to Phase 1 Portfolio A, the redesigned 10-asset barbell improves after-tax CAGR by +108 bps while cutting volatility by -317 bps (below the S&P 500) and shrinking Max Drawdown by +979 bps."
+  },
+  post24: {
+    title: "Post-2024 Structural Regime (2024-04-02 to 2026-12-22)",
+    sub: "Post-GE spin-off & Peak AI CapEx Era (686 Days)",
+    cols: ["Strategy", "CAGR", "Ann. Vol", "Sharpe", "Max DD", "Ulcer", "Post-24 Dur."],
+    rows: [
+      ["Final 10-Asset (Locked)", "19.93%", "17.15%", "0.907", "-16.69%", "3.58%", "-0.48 yrs"],
+      ["Phase 1 Baseline (Port A)", "16.13%", "20.68%", "0.629", "-22.52%", "6.19%", "+0.66 yrs"],
+      ["SPY (S&P 500)", "13.95%", "16.12%", "0.617", "-18.83%", "4.01%", "—"],
+      ["QQQ (Nasdaq-100)", "16.60%", "21.05%", "0.605", "-22.80%", "5.88%", "—"]
+    ],
+    insight: "During the live 2024–2026 AI CapEx & tariff-shock regime, PC1 systemic crowding dropped to 37.7% and empirical 10Y rate duration flipped negative (-0.48 yrs), outperforming Phase 1 by +380 bps/yr with +583 bps shallower drawdown."
+  },
+  hmm: {
+    title: "3-State Gaussian HMM Macro Regime Audit (2018–2026)",
+    sub: "Classified via standardized VIX, TNX levels & 20d ΔTNX",
+    cols: ["HMM Regime", "Days", "Avg Risky ρ", "Final 10 Ann.", "Final 10 Sh.", "SPY Ann.", "SPY Sh."],
+    rows: [
+      ["Low-Vol Bull", "733 d", "0.249", "+28.55%", "+1.79", "+22.91%", "+1.44"],
+      ["Inflation / Rate Shock", "1,038 d", "0.240", "+28.07%", "+1.39", "+18.43%", "+0.93"],
+      ["Liquidity Crisis", "485 d", "0.421 (+75%)", "-1.65%", "+0.06", "-9.79%", "-0.20"]
+    ],
+    insight: "In Liquidity Crises, average pairwise equity correlation jumps +75% (0.240 → 0.421). Yet the Final 10-Asset portfolio loses just -1.65% annualized vs. -9.79% for SPY and -4.56% for Phase 1."
+  },
+  lost: {
+    title: "2000–2010 Synthetic 'Lost Decade' Secular Bear Stress Test",
+    sub: "Dot-Com Bust + 2008 GFC (IWF/XLI/Gold/T-Bill Proxies)",
+    cols: ["Strategy (2000–2010)", "CAGR", "Max DD", "Dot-Com DD", "2008 GFC DD", "Recovery"],
+    rows: [
+      ["Final 10-Asset (Unified Live OS)", "+2.99%", "-41.31%", "-38.6%", "-39.2%", "5.9 yrs"],
+      ["Final 10-Asset (Plain Quarterly)", "+2.74%", "-42.32%", "-39.8%", "-40.0%", "6.1 yrs"],
+      ["SPY (S&P 500)", "-0.44%", "-55.60%", "-44.7%", "-55.2%", "Unrecovered"],
+      ["IWF (Russell 1000 Growth)", "-3.53%", "-64.70%", "-64.7%", "-49.8%", "Unrecovered"],
+      ["QQQ (Nasdaq-100)", "-5.38%", "-80.50%", "-80.5%", "-53.4%", "Unrecovered"]
+    ],
+    insight: "Where naive -20%/-30% dip-buying failed during Dot-Com and GFC (worsening MDD by -250 bps), adding the Trend-Gated SMA50/VIX confirmation rule flipped Lost Decade performance strictly positive (+2.99% CAGR, +101 bps shallower MDD)."
+  },
+  crises: {
+    title: "Historical Crisis Peak-to-Trough Drawdown Replays",
+    sub: "Exact after-tax peak-to-trough losses across major shocks",
+    cols: ["Historical Shock Window", "Final 10-Asset", "Phase 1 Port A", "SPY", "QQQ"],
+    rows: [
+      ["2018 Q4 QT Selloff", "-16.95%", "-23.22%", "-19.07%", "-22.61%"],
+      ["2020 COVID Full Crash", "-27.20%", "-29.23%", "-33.52%", "-27.27%"],
+      ["2020 9-Day Dash-for-Cash", "-17.16%", "-19.23%", "-20.48%", "-16.04%"],
+      ["2022 Inflation & Rate Bear", "-23.23%", "-33.83%", "-24.32%", "-33.75%"],
+      ["2025 April Tariff Shock", "-16.42%", "-21.25%", "-18.64%", "-22.78%"],
+      ["2025–2026 Full Period MDD", "-16.69%", "-22.52%", "-18.83%", "-22.80%"]
+    ],
+    insight: "The redesigned portfolio beat Phase 1 Port A across every single historical crisis—saving +1,060 bps in 2022 and +627 bps in 2018 Q4—while beating SPY in 5 of 6 windows."
+  }
+};
+
+const FACTORS = [
+  { key: "Market (SPY β)", final: 0.84, p1: 0.91, t: "+78.4", note: "Market beta compressed -0.07 vs. Phase 1 via 10% BRK-B, 5% GLDM, 8% SGOV, and low-beta LLY (0.60)." },
+  { key: "Growth–Value (IWF-IWD)", final: 0.21, p1: 0.37, t: "+18.7", note: "Growth style tilt cut nearly in half by counter-balancing 45% SCHG with HWM (-0.72 G-V) and BRK-B (-0.60 G-V)." },
+  { key: "Pure Momentum (MTUM⊥)", final: -0.02, p1: -0.05, t: "-1.2", note: "Statistically indistinguishable from zero (|t| = 1.2) — completely eliminates momentum-crash crowding." },
+  { key: "Pure Semis (SMH⊥)", final: 0.03, p1: 0.05, t: "+4.9", note: "Residual semiconductor factor cut 40% thanks to LLY's -0.30 anti-semi beta and BRK-B's -0.10 counterweight." },
+  { key: "10Y Rate Duration (Yrs/2)", final: 0.22, p1: 0.33, t: "+3.1", note: "Full-sample empirical rate duration is +0.44 yrs (-33% vs Phase 1's +0.66 yrs), flipping to -0.48 yrs negative duration post-2024." },
+  { key: "US Dollar (DXY Uncond.)", final: -0.49, p1: -0.53, t: "-4.7", note: "Primary unhedged residual macro tilt: a rapid +5% USD funding squeeze costs ~-2.45% due to GLDM (-1.14), BTC (-1.23), TSM (-0.75), and HWM (-0.67)." }
+];
+
+const SHOCKS = [
+  { id: "S1", label: "S1: Stagflation (+150bp)", pnl: -17.59, p1: -23.15, desc: "Secondary inflation wave spikes 10Y Treasury yields +150 bps rapidly; long-duration growth multiples compress while GLDM (+0.60%) and SGOV (+0.12%) cushion losses.", cb: "Monitor — broad macro repricing; Trend-Gated SGOV arms if DD crosses -20%.", contrib: { SCHG: -10.80, TSM: -1.82, HWM: -1.40, AMZN: -1.28, IBIT: -1.05, MSFT: -0.80, "BRK-B": -0.60, LLY: -0.56, SGOV: 0.12, GLDM: 0.60 } },
+  { id: "S2", label: "S2: AI CapEx Bust", pnl: -17.01, p1: -22.19, desc: "Cloud hyperscalers slash AI infrastructure spending as depreciation walls hit margins; SCHG, TSM, and AMZN sell off while healthcare (LLY) and Gold hold firm.", cb: "Circuit Breaker arms on TSM / AMZN if 63d relative return trails SCHG by <-25%.", contrib: { SCHG: -9.90, TSM: -2.45, AMZN: -1.28, HWM: -1.26, IBIT: -0.96, MSFT: -0.72, "BRK-B": -0.50, LLY: -0.28, SGOV: 0.04, GLDM: 0.30 } },
+  { id: "S3", label: "S3: Liquidity Crunch", pnl: -21.81, p1: -26.21, desc: "Violent global carry-trade unwind & forced margin deleveraging; risky correlations spike to 0.42+ and crypto drops -48%. Only SGOV (+0.02%) holds par.", cb: "DD crosses -20% — Trend-Gated SGOV holds fire during waterfall until SCHG > SMA50 or VIX reversal.", contrib: { SCHG: -11.25, HWM: -2.24, TSM: -2.10, "BRK-B": -1.50, IBIT: -1.44, AMZN: -1.12, LLY: -0.98, MSFT: -0.80, GLDM: -0.40, SGOV: 0.02 } },
+  { id: "S4", label: "S4: Taiwan Strait (TSM -60%)", pnl: -16.73, p1: -20.67, desc: "Severe cross-strait geopolitical escalation gaps TSM down -60% (-4.20% direct NAV hit at 7% cap) with US tech supply-chain spillover; Gold surges (+0.75% offset).", cb: "IMMEDIATE HALT — TSM Circuit Breaker blocks all dip-buys ($0 poured in); Kill Criterion #3 triggered if blockade.", contrib: { SCHG: -9.00, TSM: -4.20, HWM: -1.05, "BRK-B": -0.80, IBIT: -0.75, AMZN: -0.72, MSFT: -0.60, LLY: -0.42, SGOV: 0.06, GLDM: 0.75 } },
+  { id: "S5", label: "S5: Aero Freeze (HWM -35%)", pnl: -9.43, p1: -13.26, desc: "Major OEM narrowbody production freeze plus Class 8 commercial truck recession compresses HWM's 37x valuation multiple.", cb: "HWM Circuit Breaker halts automatic buys if 63d relative return vs. SCHG < -25%; cash routed 50/50 SGOV/BRK-B.", contrib: { SCHG: -4.50, HWM: -2.45, TSM: -0.70, "BRK-B": -0.60, IBIT: -0.54, AMZN: -0.40, MSFT: -0.32, LLY: -0.21, SGOV: 0.04, GLDM: 0.25 } },
+  { id: "S6", label: "S6: GLP-1 Shock (LLY -35%)", pnl: -4.88, p1: -3.09, desc: "Aggressive Medicare/IRA pricing cuts or unexpected safety/regulatory surprise hits LLY -35% with minimal spillover to tech or industrials.", cb: "LLY Circuit Breaker halts buys immediately; check Kill Criteria (GM < 78% or FDA CRL).", contrib: { LLY: -2.45, SCHG: -1.87, TSM: -0.14, HWM: -0.14, "BRK-B": -0.10, IBIT: -0.09, AMZN: -0.08, MSFT: -0.08, SGOV: 0.02, GLDM: 0.05 } }
+];
+
+const ALPHAS = {
+  TSM: {
+    name: "Taiwan Semiconductor Manufacturing Co.", exchange: "NYSE: TSM", sector: "Semiconductors & Advanced Foundry • Taiwan ADR",
+    wt: "7.0%", lt: "7.00% (0% SCHG)", verdict: "APPROVE — CORE ALPHA", vClass: "pill-green",
+    price: 358.04, pe: "15.3x", peg: "0.31x", roic: "66.0%", om: "58.0%", pctr24: "12.90%",
+    bear: { px: 242, cagr: -11.5 }, base: { px: 486, cagr: 11.5 }, bull: { px: 662, cagr: 23.5 }, ratio: "2.62×",
+    hist: [{ yr: "FY22", rev: 68.5, om: 49.5 }, { yr: "FY23", rev: 65.4, om: 42.6 }, { yr: "FY24", rev: 87.6, om: 45.7 }, { yr: "FY25", rev: 115.3, om: 50.8 }, { yr: "Q3 26 TTM", rev: 149.6, om: 58.0 }],
+    thesis: "<p><strong>1. Sub-3nm &amp; CoWoS Tollbooth:</strong> 79% of Q3 2026 revenue ($46.72B, +41.2% YoY) comes from advanced nodes (&le;7nm: N2 8%, N3 33%, N5 28%, N7 10%) with HPC at 68%.</p><p><strong>2. Architecture-Agnostic AI Winner:</strong> Manufactures both Nvidia GPUs <em>and</em> hyperscaler custom ASICs (Google TPU, AWS Trainium, Broadcom XPUs), neutralizing GPU-vs-ASIC substitution risk.</p><p><strong>3. Variant Perception:</strong> At 15.3x FY27E P/E (0.31 PEG, $89.2B net cash, 0.01% SBC), the market applies a ~55% geopolitical discount vs. US compounders; zero overlap with SCHG.</p>",
+    catalysts: "<ul><li><strong>1H 2027:</strong> N2P &amp; N2X 2nm volume ramp pushes N2 past &gt;20% of wafer revenue at premium ASPs.</li><li><strong>2H 2027:</strong> A16 (Super Power Rail backside power) launch for next-gen AI accelerators.</li><li><strong>Q3 2027:</strong> Arizona Fab 2 (N3) &amp; US packaging milestones verify overseas GM dilution stays within 3–4 pp.</li><li><strong>2028:</strong> A14 node + 14-reticle CoWoS interposers extend packaging pricing power through 2029.</li></ul>",
+    bearCase: "<div class='callout-bar risk' style='margin:0;'><strong>Activist Short Thesis:</strong> Q3 2026 GM (66.4%) is cyclical peak. Overseas fabs (Arizona/Kumamoto/Dresden) impose a structural 3–4 pp GM drag, Apple+Nvidia represent ~38% of revenue, and $60B–$64B CapEx creates violent negative leverage in a 2028 AI digestion pause—overlaid by uninsurable Taiwan Strait blockade risk (-50% to -70% instant gap).</div>",
+    kill: "<ul><li>Consolidated Gross Margin falls <strong>&lt; 53.0%</strong> for 2 consecutive quarters.</li><li>Loss of a flagship N2/A16 volume socket (Apple/Nvidia/top-3 ASIC) causing &le;7nm revenue to decline <strong>&gt;-10% YoY</strong> for 2 quarters.</li><li>Export sanctions or maritime blockade halt Taiwan wafer shipments.</li></ul>"
+  },
+  LLY: {
+    name: "Eli Lilly and Company", exchange: "NYSE: LLY", sector: "Biopharmaceuticals & Metabolic Health • United States",
+    wt: "7.0%", lt: "8.47% (+1.47% SCHG)", verdict: "APPROVE — REPLACED ISRG", vClass: "pill-green",
+    price: 1314.47, pe: "25.8x", peg: "0.58x", roic: "49.8%", om: "51.3%", pctr24: "5.07%",
+    bear: { px: 936, cagr: -10.3 }, base: { px: 1842, cagr: 12.3 }, bull: { px: 2424, cagr: 23.0 }, ratio: "2.93×",
+    hist: [{ yr: "FY22", rev: 28.5, om: 29.0 }, { yr: "FY23", rev: 34.1, om: 30.3 }, { yr: "FY24", rev: 45.0, om: 37.8 }, { yr: "FY25", rev: 65.2, om: 45.6 }, { yr: "Q3 26 TTM", rev: 86.5, om: 51.3 }],
+    thesis: "<p><strong>1. Category-Defining Incretin Scale:</strong> Q3 2026 revenue surged +39% YoY to $24.4B (FY26 guidance raised +$5.5B to $91B–$92B); Mounjaro ($10.7B) + Zepbound ($5.3B) lifted GM to 83.6% and OM to 51.3%.</p><p><strong>2. Post-2036 Pipeline Depth:</strong> Oral non-peptide GLP-1 <em>orforglipron</em> + triple-agonist <em>retatrutide</em> (20–22%+ weight loss; &gt;2× Ozempic in TRANSCEND-T2D-2) + Kisunla (+175% YoY).</p><p><strong>3. Portfolio Risk-Reducer:</strong> Market &beta; 0.60, Anti-Semi &beta; -0.30, USD-neutral (DXY &beta; -0.08); 7% capital consumes only 5.07% post-24 variance (0.72× risk ratio). Beat ISRG decisively (0.81% vs 7.21% SBC; 25.8x vs 34.6x P/E).</p>",
+    catalysts: "<ul><li><strong>Q1 2027:</strong> Retatrutide US FDA BLA filing for obesity, osteoarthritis, and sleep apnea.</li><li><strong>1H 2027:</strong> Retatrutide T2D filing &amp; oral Foundayo (orforglipron) global primary-care launch scaling.</li><li><strong>2H 2027:</strong> Sterile manufacturing CapEx peak passes &rarr; FCF conversion inflects back above 65%.</li><li><strong>Late 2027 / 2028:</strong> Potential retatrutide FDA Priority Review approval + EloraTZP Phase 3 milestones.</li></ul>",
+    bearCase: "<div class='callout-bar risk' style='margin:0;'><strong>Activist Short Thesis:</strong> ~66% of revenue is concentrated in tirzepatide. Medicare/IRA price negotiations, PBM rebate escalation, and cash-pay competition can compress net price 15%–25%, while rivals (Novo CagriSema, Roche, Viking) attack obesity share. Any real-world safety signal or retatrutide CRL collapses a 25.8x multiple to 15x–18x Big Pharma parity (-35% to -45%).</div>",
+    kill: "<ul><li>Consolidated Gross Margin falls <strong>&lt; 78.0%</strong> OR Mounjaro+Zepbound YoY growth cools <strong>&lt; 15%</strong> prior to oral scaling.</li><li>TTM FCF Conversion fails to recover <strong>&gt; 65%</strong> by Q4 2027 OR TTM ROIC drops <strong>&lt; 35.0%</strong>.</li><li>Orforglipron or retatrutide suffers an FDA CRL or black-box safety signal.</li></ul>"
+  },
+  HWM: {
+    name: "Howmet Aerospace Inc.", exchange: "NYSE: HWM", sector: "Aerospace Metallurgy & Industrial Gas Turbines • United States",
+    wt: "7.0%", lt: "7.13% (+0.13% SCHG)", verdict: "APPROVE — BEAT GE", vClass: "pill-green",
+    price: 246.51, pe: "37.0x", peg: "1.11x", roic: "25.2%", om: "28.0%", pctr24: "9.04%",
+    bear: { px: 156, cagr: -13.9 }, base: { px: 316, cagr: 8.7 }, bull: { px: 396, cagr: 17.2 }, ratio: "1.65×",
+    hist: [{ yr: "FY22", rev: 5.7, om: 17.2 }, { yr: "FY23", rev: 6.6, om: 18.5 }, { yr: "FY24", rev: 7.4, om: 22.3 }, { yr: "FY25", rev: 8.3, om: 25.8 }, { yr: "Q3 26 TTM", rev: 9.7, om: 28.0 }],
+    thesis: "<p><strong>1. Organic Single-Crystal Airfoil Bottleneck:</strong> Q3 2026 Engine Products surged +33% YoY to $1,451M (53.7% of sales) at 39.1% Adj. EBITDA margin (+580 bps YoY); aftermarket spares +30%.</p><p><strong>2. AI Data-Center Power Catalyst (IGT):</strong> Industrial Gas Turbine revenue surged +45% YoY with OEM order books extending to 2031–2032.</p><p><strong>3. Beat GE in Phase 5:</strong> Delivered 139.5% incremental ROIC, 94.0% FCF conversion, 1.11x PEG (vs GE's 1.67x), and -1.21y post-24 negative rate duration—without GE's $11.75B (~26x EBITDA) CPP debt-funded acquisition risk.</p>",
+    catalysts: "<ul><li><strong>FY2027:</strong> ~$11.5B initial revenue guidance (+12% YoY) led by Boeing 737 MAX / 787 &amp; Airbus A320neo/A350 rate ramps.</li><li><strong>2027–2028:</strong> LEAP/GEnx/CFM56 shop visits lift high-margin aftermarket spares past 25% of sales.</li><li><strong>2027–2028:</strong> New IGT hot-section casting capacity commissions against 2031–2032 power backlogs.</li><li><strong>FY2027:</strong> Operational integration of CAM &amp; Brunner fastener tuck-ins lifts segment margin &gt;31%.</li></ul>",
+    bearCase: "<div class='callout-bar risk' style='margin:0;'><strong>Activist Short Thesis:</strong> Priced at 37.0x P/E (29.1x EV/EBITDA) at peak 32.5% EBITDA margins while ~79% of sales depend on new-build OEM &amp; cyclical truck schedules. GE Aerospace (11%) + RTX (11%) equal 22% of sales—and GE's $11.75B CPP deal signals long-term OEM vertical insourcing. A Boeing/Airbus production stall compresses valuation toward 22x (-35% to -45%).</div>",
+    kill: "<ul><li>Engine Products Adj. EBITDA margin falls <strong>&lt; 33.0%</strong> OR consolidated GAAP OM drops <strong>&lt; 23.0%</strong> for 2 consecutive quarters.</li><li>Engine spares YoY drops <strong>&lt; 10%</strong> alongside multi-quarter OEM build cuts turning organic growth negative.</li><li>Debt-funded M&amp;A pushes Net Debt/EBITDA <strong>&gt; 2.75x</strong> or drags TTM ROIC <strong>&lt; 18.0%</strong>.</li></ul>"
+  },
+  AMZN: {
+    name: "Amazon.com, Inc.", exchange: "NASDAQ: AMZN", sector: "Cloud Infrastructure & Global Retail • United States",
+    wt: "4.0%", lt: "6.84% (+2.84% SCHG)", verdict: "CONDITIONAL — 4% CAP", vClass: "pill-amber",
+    price: 269.62, pe: "25.2x", peg: "1.15x", roic: "12.7%", om: "12.1%", pctr24: "5.21%",
+    bear: { px: 189, cagr: -11.2 }, base: { px: 370, cagr: 11.1 }, bull: { px: 491, cagr: 22.2 }, ratio: "2.75×",
+    hist: [{ yr: "FY22", rev: 514.0, om: 2.4 }, { yr: "FY23", rev: 574.8, om: 6.4 }, { yr: "FY24", rev: 638.0, om: 10.8 }, { yr: "FY25", rev: 716.9, om: 11.2 }, { yr: "Q3 26 TTM", rev: 777.0, om: 12.1 }],
+    thesis: "<p><strong>1. AWS Acceleration &amp; $578B Backlog:</strong> Q3 2026 AWS accelerated for the 6th straight quarter to +39.3% YoY ($46.0B, $184B run rate; $17.8B EBIT at 38.7% margin), backed by a $578B backlog (&gt;6y WAL).</p><p><strong>2. Retail &amp; Advertising Operating Leverage:</strong> Record $28.1B Q3 EBIT (13.9% margin; NA retail 7.7% + $19.6B high-margin Advertising).</p><p><strong>3. Right-Sized in Phase 5:</strong> Halved from 8% &rarr; 4% (6.84% look-through) to respect the 10% single-stock cap while monitoring Amazon's -$37.6B TTM FCF CapEx cycle; retains 0.0% dividend WHT.</p>",
+    catalysts: "<ul><li><strong>FY2027:</strong> Conversion of $578B AWS RPO + Trainium3 custom silicon deployment defending inference margins.</li><li><strong>2H 2027 / FY2028:</strong> CapEx-to-Revenue peak inflection turning TTM Free Cash Flow positive again.</li><li><strong>2027:</strong> Project Kuiper (Leo) commercial broadband transition from pure R&amp;D drag to revenue.</li><li><strong>FY2027–28:</strong> Fulfillment robotics &amp; Prime Video ads lifting North America retail EBIT margin toward 9%+.</li></ul>",
+    bearCase: "<div class='callout-bar risk' style='margin:0;'><strong>Activist Short Thesis:</strong> FY26 GAAP EPS ($12.80) is inflated by non-operating Anthropic mark-to-market gains (FY27E normalizes to $10.70). Amazon burned -$37.6B TTM FCF on ~$220B FY26E CapEx (2.57x CapEx/D&amp;A), locking in a +$40B–$60B annual depreciation wall by FY28E against $94B TTM EBIT while trailing Azure (+48%) and GCP (+103%).</div>",
+    kill: "<ul><li>AWS YoY revenue growth drops <strong>&lt; 22%</strong> AND AWS operating margin falls <strong>&lt; 32%</strong> for 2 consecutive quarters.</li><li>TTM Free Cash Flow remains negative (<strong>&lt; $0B</strong>) through Q4 2027 OR TTM ROIC drops <strong>&lt; 10.0%</strong>.</li><li>Consolidated GAAP operating margin contracts <strong>&gt;-250 bps YoY</strong> for 2 quarters due to surging D&amp;A.</li></ul>"
+  },
+  MSFT: {
+    name: "Microsoft Corporation", exchange: "NASDAQ: MSFT", sector: "Enterprise Cloud & Agentic Software • United States",
+    wt: "4.0%", lt: "8.17% (+4.17% SCHG)", verdict: "APPROVE — PHASE 5 ADD", vClass: "pill-green",
+    price: 458.76, pe: "18.9x", peg: "1.02x", roic: "33.4%", om: "47.1%", pctr24: "3.85%",
+    bear: { px: 408, cagr: -3.3 }, base: { px: 686, cagr: 14.9 }, bull: { px: 904, cagr: 25.9 }, ratio: "8.77×",
+    hist: [{ yr: "FY23", rev: 211.9, om: 41.8 }, { yr: "FY24", rev: 245.1, om: 44.6 }, { yr: "FY25", rev: 281.7, om: 45.6 }, { yr: "FY26", rev: 331.8, om: 46.8 }, { yr: "Q1 27 TTM", rev: 346.4, om: 47.1 }],
+    thesis: "<p><strong>1. $677B Commercial RPO &amp; Azure +48%:</strong> Q1 FY27 revenue rose +19% YoY to $92.3B (Agents &amp; Infra $76.8B, +25%); Microsoft Cloud hit $63.9B (+30%) with Commercial RPO up +73% YoY to $677B.</p><p><strong>2. Cash-Flow Fortress Under Peak AI CapEx:</strong> Even while spending $135.9B TTM CapEx (39.2% of sales), Microsoft's 47.1% OM generated +$60.0B positive FCF, 33.4% ROIC, and 0.34x Net Debt/EBITDA.</p><p><strong>3. Asymmetric Valuation Reset:</strong> At 18.9x next-FY P/E (14.0x EV/EBITDA), MSFT offers the cleanest floor in the Alpha sleeve (8.77× Bull/Bear ratio) and risk-reducing post-24 PCTR (3.85% for 4.0% weight).</p>",
+    catalysts: "<ul><li><strong>FY2027–28:</strong> ~$200B+ of the $677B Commercial RPO converts into recognized revenue over 12 months.</li><li><strong>FY2027:</strong> Transition from flat per-seat M365 to usage-based Copilot &amp; autonomous agent monetization + E7 upgrades.</li><li><strong>FY2027–28:</strong> Custom Maia 200 silicon scaling protects gross margins (&gt;66%) across Copilot/Teams inference.</li><li><strong>2028:</strong> CapEx moderation from 39% peak toward 22%–25% unlocks $100B+ annual FCF and multiple re-rating.</li></ul>",
+    bearCase: "<div class='callout-bar risk' style='margin:0;'><strong>Activist Short Thesis:</strong> 39.2% CapEx/Revenue (3.23x CapEx/D&amp;A) already compressed ROIC -1,290 bps (46.3% &rarr; 33.4%) and halved FCF conversion (84% &rarr; 42%). Autonomous AI agents could cannibalize white-collar M365 seats by 15%–20%, OpenAI compute migration could slow Azure AI, and server depreciation could erode GM below 64%.</div>",
+    kill: "<ul><li>Azure constant-currency YoY growth slows <strong>&lt; 25%</strong> AND consolidated GM falls <strong>&lt; 64.0%</strong> for 2 quarters.</li><li>TTM FCF Conversion falls <strong>&lt; 35%</strong> through Q4 2027 OR TTM ROIC drops <strong>&lt; 25.0%</strong>.</li><li>Loss of enterprise M365/AI pricing power pushes consolidated Operating Margin <strong>&lt; 40.0%</strong> for 2 quarters.</li></ul>"
+  }
+};
+
+const EXHIBITS = [
+  { num: "Exhibit 1", title: "Unified 10-Asset Wealth, Ledoit-Wolf Risk Budget, Sectors & 7-Factor X-Ray", img: "figures/19_phase6_unified_xray_and_risk.png", src: "Model Portfolio ($30,000 NAV), After-Tax 2018–2026" },
+  { num: "Exhibit 2", title: "5,000-Path Stationary Block Bootstrap, HMM Regimes, Lost Decade & 2027+ Shocks", img: "figures/20_phase6_stress_and_bootstrap.png", src: "Multi-Era Stress Gauntlet (2000–2010 & 2027+ Shocks)" },
+  { num: "Exhibit 3", title: "Concentrated Alpha-5 Quality, Capital Intensity, Valuation Frontier & Revenue Velocity", img: "figures/22_alpha5_valuation_and_quality.png", src: "SEC Form 10-K/10-Q/20-F Filings thru Q3 2026 / Q1 FY27" },
+  { num: "Exhibit 4", title: "Concentrated Alpha-5 Dec 2029E Scenario Ranges & Payoff Asymmetry vs. Risk Budget", img: "figures/23_alpha5_scenario_returns.png", src: "Primary-Source 3-Year Scenario Valuation Models" },
+  { num: "Exhibit 5", title: "Unified Live Governance OS Harmonization, SGOV Cash Rails & Black Swan Protection", img: "figures/21_phase6_live_governance_os.png", src: "Full-System Operating Rules Simulation ($30K Model NAV)" },
+  { num: "Exhibit 6", title: "Alternative Sleeve Crisis Audit: GLDM vs. IBIT Regime Correlations & Tail Drawdowns", img: "figures/07_ibit_vs_gldm_crisis_audit.png", src: "HMM Macro Regimes & Worst-5% SCHG Crash Days (2018–2026)" }
+];
+
+// ============================================================================
+// STATE & HELPERS
+// ============================================================================
+let state = {
+  nav: 30000,
+  chartMode: "pctr",
+  btcVenue: "hkex",
+  era: "full",
+  shockId: "S3",
+  severity: 1.0,
+  alphaTk: "TSM",
+  alphaTab: "thesis"
+};
+
+const fmtUSD = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtUSD0 = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
+
+function cssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
+// ============================================================================
+// MODULE 1: SIZING & CAPITAL-VS-RISK RENDERER
+// ============================================================================
+function renderSizing() {
+  const nav = Math.max(1000, Number(state.nav) || 30000);
+  const tbody = document.querySelector("#blueprintTable tbody");
+  let totalWhtBp = 0;
+  let usSitusUsd = 0;
+  let rowsHtml = "";
+
+  HOLDINGS.forEach(h => {
+    const usd = nav * h.wt / 100;
+    const tkLabel = (h.altTk && state.btcVenue === "us") ? "IBIT" : h.tk;
+    const qtyStr = (h.altTk && state.btcVenue === "hkex") ? "HKEX Lots" : (usd / h.px).toFixed(2) + " sh";
+    const whtContrib = h.whtA * (h.wt / 100);
+    totalWhtBp += whtContrib;
+    const isUs = (h.altTk && state.btcVenue === "us") ? true : h.usSitus;
+    if (isUs) usSitusUsd += usd;
+    rowsHtml += `<tr>
+      <td><span class="ticker-tag">${tkLabel}</span></td>
+      <td style="color:var(--ink-secondary)">${h.sleeve}</td>
+      <td class="num"><strong>${h.wt.toFixed(1)}%</strong></td>
+      <td class="num">${fmtUSD(usd)}</td>
+      <td class="num" style="color:var(--ink-muted)">${qtyStr}</td>
+      <td class="num">${h.pctr24.toFixed(2)}%</td>
+    </tr>`;
+  });
+
+  const erDeltaBp = state.btcVenue === "hkex" ? 1.8 : 0.0;
+  const estWhtUsd = nav * (totalWhtBp / 10000);
+  const erDeltaUsd = nav * (erDeltaBp / 10000);
+  rowsHtml += `<tr class="total-row">
+    <td>TOTAL</td>
+    <td>10 Holdings</td>
+    <td class="num">100.0%</td>
+    <td class="num">${fmtUSD(nav)}</td>
+    <td class="num">100%</td>
+    <td class="num">100.00%</td>
+  </tr>`;
+  tbody.innerHTML = rowsHtml;
+
+  document.getElementById("whtSummarySub").textContent =
+    `Curr. WHT: ${totalWhtBp.toFixed(1)} bp/yr (~${fmtUSD(estWhtUsd)}/yr)` +
+    (erDeltaBp > 0 ? ` + ${erDeltaBp.toFixed(1)} bp HK BTC ER (~${fmtUSD(erDeltaUsd)}/yr)` : "");
+
+  // Non-US $60,000 US-Situs Estate Tax Monitor
+  const pctCap = Math.min(100, (usSitusUsd / 60000) * 100);
+  let gColor = "var(--green)", gStatus = "SAFE — $0 US Estate Exposure";
+  if (usSitusUsd >= 60000) {
+    gColor = "var(--crimson)";
+    gStatus = "BREACH — Exceeds $60,000 Non-US Situs Exemption! Migrate 45% SCHG to Ireland UCITS ETF.";
+  } else if (usSitusUsd >= 50000) {
+    gColor = "var(--amber)";
+    gStatus = "TRIGGER ARMED ($50K+) — Initiate UCITS Migration for 45% SCHG Core (also halves WHT 30% → 15%).";
+  }
+  document.getElementById("estateGaugeBox").innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+      <span><strong>Non-US Estate-Tax Monitor ($60K Exemption):</strong> US-Situs NAV = <strong>${fmtUSD0(usSitusUsd)}</strong> (${(usSitusUsd/nav*100).toFixed(0)}% of model)</span>
+      <span style="font-weight:700;color:${gColor};">${gStatus}</span>
+    </div>
+    <div class="gauge-track"><div class="gauge-fill" style="width:${pctCap}%;background:${gColor};"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted);">
+      <span>$0</span><span>UCITS Trigger: $50,000</span><span>Statutory Ceiling: $60,000</span>
+    </div>`;
+
+  // Render SVG Chart based on selected mode
+  const wrap = document.getElementById("sizingSvgWrap");
+  const cNavy = cssVar("--navy"), cGold = cssVar("--gold"), cMuted = cssVar("--bar-muted"), cGrid = cssVar("--chart-grid"), cInk = cssVar("--ink"), cSub = cssVar("--ink-muted"), cGreen = cssVar("--green"), cRed = cssVar("--crimson");
+
+  if (state.chartMode === "pctr") {
+    document.getElementById("sizingChartTitle").textContent = "Capital Weight (%) vs. Ledoit-Wolf Risk Contribution (PCTR %)";
+    document.getElementById("sizingChartSub").textContent = "ENRB = 3.09 • Post-24 PC1 = 37.7%";
+    const W = 620, H = 310, padL = 62, padR = 46, padT = 24, padB = 18;
+    const rowH = (H - padT - padB) / HOLDINGS.length;
+    const maxV = 60;
+    const x = (v) => padL + (v / maxV) * (W - padL - padR);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+    // Legend
+    svg += `<rect x="${padL}" y="4" width="10" height="8" fill="${cMuted}"/><text x="${padL+14}" y="12" font-size="10" fill="${cSub}">Capital Wt.</text>`;
+    svg += `<rect x="${padL+84}" y="4" width="10" height="8" fill="${cNavy}"/><text x="${padL+98}" y="12" font-size="10" fill="${cSub}">Full PCTR (2018–26)</text>`;
+    svg += `<rect x="${padL+206}" y="4" width="10" height="8" fill="${cGold}"/><text x="${padL+220}" y="12" font-size="10" fill="${cSub}">Post-2024 PCTR</text>`;
+    [0, 15, 30, 45, 60].forEach(t => {
+      svg += `<line x1="${x(t)}" y1="${padT}" x2="${x(t)}" y2="${H-padB}" stroke="${cGrid}" stroke-width="1"/>`;
+      svg += `<text x="${x(t)}" y="${H-4}" font-size="9.5" fill="${cSub}" text-anchor="middle">${t}%</text>`;
+    });
+    HOLDINGS.forEach((h, i) => {
+      const y0 = padT + i * rowH + 3;
+      const bh = 6.2;
+      const lbl = (h.altTk && state.btcVenue === "us") ? "IBIT" : h.tk;
+      svg += `<text x="${padL-6}" y="${y0+13}" font-size="10.5" font-weight="700" fill="${cInk}" text-anchor="end">${lbl}</text>`;
+      svg += `<rect x="${padL}" y="${y0}" width="${Math.max(1, x(h.wt)-padL)}" height="${bh}" fill="${cMuted}"/>`;
+      svg += `<rect x="${padL}" y="${y0+bh+1}" width="${Math.max(1, x(h.pctrF)-padL)}" height="${bh}" fill="${cNavy}"/>`;
+      svg += `<rect x="${padL}" y="${y0+2*(bh+1)}" width="${Math.max(1, x(h.pctr24)-padL)}" height="${bh}" fill="${cGold}"/>`;
+      const ratio = h.wt > 0 ? (h.pctr24 / h.wt).toFixed(2) + "×" : "0.00×";
+      const rx = Math.max(x(h.wt), x(h.pctrF), x(h.pctr24)) + 5;
+      svg += `<text x="${rx}" y="${y0+14}" font-size="9.5" fill="${h.pctr24 < h.wt ? cGreen : cSub}">${h.pctr24.toFixed(1)}% (${ratio})</text>`;
+    });
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+  } else if (state.chartMode === "lookthrough") {
+    document.getElementById("sizingChartTitle").textContent = "Top-10 Look-Through Single-Stock Exposure (Direct + 45% SCHG)";
+    document.getElementById("sizingChartSub").textContent = "Hard IPS Single-Stock Cap ≤ 10.00%";
+    const W = 620, H = 310, padL = 62, padR = 54, padT = 26, padB = 20;
+    const rowH = (H - padT - padB) / LOOKTHROUGH_STOCKS.length;
+    const maxV = 12;
+    const x = (v) => padL + (v / maxV) * (W - padL - padR);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+    svg += `<rect x="${padL}" y="4" width="10" height="8" fill="${cNavy}"/><text x="${padL+14}" y="12" font-size="10" fill="${cSub}">Direct Allocation</text>`;
+    svg += `<rect x="${padL+114}" y="4" width="10" height="8" fill="${cGold}"/><text x="${padL+128}" y="12" font-size="10" fill="${cSub}">Indirect via 45% SCHG</text>`;
+    [0, 2, 4, 6, 8, 10, 12].forEach(t => {
+      svg += `<line x1="${x(t)}" y1="${padT}" x2="${x(t)}" y2="${H-padB}" stroke="${cGrid}" stroke-width="1"/>`;
+      svg += `<text x="${x(t)}" y="${H-4}" font-size="9.5" fill="${cSub}" text-anchor="middle">${t}%</text>`;
+    });
+    svg += `<line x1="${x(10)}" y1="${padT-4}" x2="${x(10)}" y2="${H-padB}" stroke="${cRed}" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+    svg += `<text x="${x(10)+4}" y="${padT+8}" font-size="9.5" font-weight="700" fill="${cRed}">10% Cap</text>`;
+    LOOKTHROUGH_STOCKS.forEach((s, i) => {
+      const y0 = padT + i * rowH + 4;
+      const bh = rowH - 9;
+      const tot = s.direct + s.schg;
+      svg += `<text x="${padL-6}" y="${y0+bh-3}" font-size="10.5" font-weight="700" fill="${cInk}" text-anchor="end">${s.name}</text>`;
+      if (s.direct > 0) svg += `<rect x="${padL}" y="${y0}" width="${x(s.direct)-padL}" height="${bh}" fill="${cNavy}"/>`;
+      if (s.schg > 0) svg += `<rect x="${x(s.direct)}" y="${y0}" width="${x(tot)-x(s.direct)}" height="${bh}" fill="${cGold}"/>`;
+      svg += `<text x="${x(tot)+5}" y="${y0+bh-3}" font-size="10" font-weight="600" fill="${cInk}">${tot.toFixed(2)}%</text>`;
+    });
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+  } else {
+    document.getElementById("sizingChartTitle").textContent = "Look-Through Sector & Asset-Class Allocation";
+    document.getElementById("sizingChartSub").textContent = "Tech bounded at 33.75% • Real/Cash 16.0%";
+    const W = 620, H = 310, padL = 136, padR = 52, padT = 18, padB = 20;
+    const rowH = (H - padT - padB) / LOOKTHROUGH_SECTORS.length;
+    const maxV = 40;
+    const x = (v) => padL + (v / maxV) * (W - padL - padR);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+    [0, 10, 20, 30, 40].forEach(t => {
+      svg += `<line x1="${x(t)}" y1="${padT}" x2="${x(t)}" y2="${H-padB}" stroke="${cGrid}" stroke-width="1"/>`;
+      svg += `<text x="${x(t)}" y="${H-4}" font-size="9.5" fill="${cSub}" text-anchor="middle">${t}%</text>`;
+    });
+    LOOKTHROUGH_SECTORS.forEach((s, i) => {
+      const y0 = padT + i * rowH + 4;
+      const bh = rowH - 9;
+      const col = i === 0 ? cNavy : (i === 2 ? cGreen : (i === 7 ? cGold : cMuted));
+      svg += `<text x="${padL-8}" y="${y0+bh-3}" font-size="10.2" font-weight="600" fill="${cInk}" text-anchor="end">${s.name}</text>`;
+      svg += `<rect x="${padL}" y="${y0}" width="${x(s.wt)-padL}" height="${bh}" fill="${col}"/>`;
+      svg += `<text x="${x(s.wt)+6}" y="${y0+bh-3}" font-size="10" font-weight="700" fill="${cInk}">${s.wt.toFixed(2)}%</text>`;
+    });
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+  }
+}
+
+// ============================================================================
+// MODULE 2: MULTI-ERA & 7-FACTOR X-RAY
+// ============================================================================
+function renderEra() {
+  const e = ERAS[state.era];
+  document.getElementById("eraPanelTitle").textContent = e.title;
+  document.getElementById("eraPanelSub").textContent = e.sub;
+  let html = `<table class="booktabs"><thead><tr>`;
+  e.cols.forEach((c, idx) => { html += `<th class="${idx>0?'num':''}">${c}</th>`; });
+  html += `</tr></thead><tbody>`;
+  e.rows.forEach((r, rIdx) => {
+    html += `<tr class="${rIdx===0?'total-row':''}">`;
+    r.forEach((cell, cIdx) => { html += `<td class="${cIdx>0?'num':''}">${cell}</td>`; });
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById("eraTableWrap").innerHTML = html;
+  document.getElementById("eraInsight").innerHTML = `<strong>Empirical Takeaway:</strong> ${e.insight}`;
+}
+
+function renderFactors() {
+  const wrap = document.getElementById("factorSvgWrap");
+  const cNavy = cssVar("--navy"), cMuted = cssVar("--bar-muted"), cGrid = cssVar("--chart-grid"), cInk = cssVar("--ink"), cSub = cssVar("--ink-muted"), cRed = cssVar("--crimson");
+  const W = 540, H = 265, padL = 148, padR = 48, padT = 26, padB = 22;
+  const rowH = (H - padT - padB) / FACTORS.length;
+  const minV = -0.7, maxV = 1.1;
+  const x = (v) => padL + ((v - minV) / (maxV - minV)) * (W - padL - padR);
+  const x0 = x(0);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  svg += `<rect x="${padL}" y="4" width="10" height="8" fill="${cMuted}"/><text x="${padL+14}" y="12" font-size="10" fill="${cSub}">Phase 1 Baseline</text>`;
+  svg += `<rect x="${padL+110}" y="4" width="10" height="8" fill="${cNavy}"/><text x="${padL+124}" y="12" font-size="10" fill="${cSub}">Final 10-Asset</text>`;
+  [-0.5, 0, 0.5, 1.0].forEach(t => {
+    svg += `<line x1="${x(t)}" y1="${padT}" x2="${x(t)}" y2="${H-padB}" stroke="${t===0?cInk:cGrid}" stroke-width="${t===0?1.2:1}"/>`;
+    svg += `<text x="${x(t)}" y="${H-4}" font-size="9.5" fill="${cSub}" text-anchor="middle">${t.toFixed(1)}</text>`;
+  });
+  FACTORS.forEach((f, i) => {
+    const y0 = padT + i * rowH + 6;
+    const bh = 9;
+    const colF = f.final < -0.3 ? cRed : cNavy;
+    const p1x = f.p1 >= 0 ? x0 : x(f.p1), p1w = Math.abs(x(f.p1) - x0);
+    const fx = f.final >= 0 ? x0 : x(f.final), fw = Math.abs(x(f.final) - x0);
+    svg += `<g class="factor-row" data-idx="${i}" style="cursor:pointer;">`;
+    svg += `<rect x="0" y="${y0-4}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    svg += `<text x="${padL-8}" y="${y0+12}" font-size="10.2" font-weight="600" fill="${cInk}" text-anchor="end">${f.key}</text>`;
+    svg += `<rect x="${p1x}" y="${y0}" width="${Math.max(1.5,p1w)}" height="${bh}" fill="${cMuted}"/>`;
+    svg += `<rect x="${fx}" y="${y0+bh+2}" width="${Math.max(1.5,fw)}" height="${bh}" fill="${colF}"/>`;
+    const lx = f.final >= 0 ? x(f.final) + 5 : x(f.final) - 5;
+    const anch = f.final >= 0 ? "start" : "end";
+    svg += `<text x="${lx}" y="${y0+bh+10}" font-size="9.5" font-weight="700" fill="${colF}" text-anchor="${anch}">${f.final >= 0 ? "+" : ""}${f.final.toFixed(2)}</text>`;
+    svg += `</g>`;
+  });
+  svg += `</svg>`;
+  wrap.innerHTML = svg;
+
+  wrap.querySelectorAll(".factor-row").forEach(el => {
+    const show = () => {
+      const f = FACTORS[Number(el.dataset.idx)];
+      document.getElementById("factorDetail").innerHTML =
+        `<strong>${f.key}:</strong> Final <strong>${f.final >= 0 ? "+" : ""}${f.final.toFixed(2)}</strong> (Newey-West t = <code>${f.t}</code>) vs. Phase 1 <code>${f.p1 >= 0 ? "+" : ""}${f.p1.toFixed(2)}</code>. ${f.note}`;
+    };
+    el.addEventListener("mouseenter", show);
+    el.addEventListener("click", show);
+  });
+}
+
+// ============================================================================
+// MODULE 3: INTERACTIVE 2027+ STRESS-TEST LAB
+// ============================================================================
+function initShockButtons() {
+  const g = document.getElementById("shockBtnGroup");
+  g.innerHTML = `<span class="ctrl-label">Scenario</span>` + SHOCKS.map(s =>
+    `<button class="seg-btn shock-btn ${s.id===state.shockId?'active':''}" data-sid="${s.id}">${s.label}</button>`
+  ).join("");
+  g.querySelectorAll(".shock-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      state.shockId = b.dataset.sid;
+      g.querySelectorAll(".shock-btn").forEach(x => x.classList.toggle("active", x.dataset.sid === state.shockId));
+      renderStress();
+    });
+  });
+}
+
+function renderStress() {
+  const s = SHOCKS.find(x => x.id === state.shockId);
+  const mult = state.severity;
+  const nav = Math.max(1000, Number(state.nav) || 30000);
+  const pnlPct = s.pnl * mult;
+  const p1Pct = s.p1 * mult;
+  const pnlUsd = nav * (pnlPct / 100);
+  const p1Usd = nav * (p1Pct / 100);
+  const diffPct = pnlPct - p1Pct;
+  const diffUsd = pnlUsd - p1Usd;
+
+  document.getElementById("shockNavBadge").textContent = `${fmtUSD0(nav)} Model NAV (${mult.toFixed(1)}×)`;
+  document.getElementById("sevLabel").textContent = `${mult.toFixed(1)}× ${mult < 0.9 ? "Moderate" : mult > 1.1 ? "Extreme Tail" : "Base"}`;
+
+  // Waterfall SVG
+  const items = Object.entries(s.contrib).map(([k, v]) => [k === "IBIT" && state.btcVenue === "hkex" ? "9008.HK" : k, v * mult]);
+  items.sort((a, b) => a[1] - b[1]);
+  const cGrid = cssVar("--chart-grid"), cInk = cssVar("--ink"), cSub = cssVar("--ink-muted"), cRed = cssVar("--crimson"), cGreen = cssVar("--green");
+  const W = 600, H = 290, padL = 64, padR = 54, padT = 16, padB = 20;
+  const rowH = (H - padT - padB) / items.length;
+  const minV = Math.min(-12, Math.floor(items[0][1] - 2));
+  const maxV = Math.max(2, Math.ceil(items[items.length - 1][1] + 1));
+  const x = (v) => padL + ((v - minV) / (maxV - minV)) * (W - padL - padR);
+  const x0 = x(0);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  [minV, Math.round(minV/2), 0, maxV].forEach(t => {
+    svg += `<line x1="${x(t)}" y1="${padT}" x2="${x(t)}" y2="${H-padB}" stroke="${t===0?cInk:cGrid}" stroke-width="${t===0?1.2:1}"/>`;
+    svg += `<text x="${x(t)}" y="${H-4}" font-size="9.5" fill="${cSub}" text-anchor="middle">${t>0?"+":""}${t}%</text>`;
+  });
+  items.forEach(([tk, val], i) => {
+    const y0 = padT + i * rowH + 4;
+    const bh = rowH - 8;
+    const col = val >= 0 ? cGreen : cRed;
+    const bx = val >= 0 ? x0 : x(val);
+    const bw = Math.max(1.5, Math.abs(x(val) - x0));
+    svg += `<text x="${padL-6}" y="${y0+bh-3}" font-size="10.2" font-weight="700" fill="${cInk}" text-anchor="end">${tk}</text>`;
+    svg += `<rect x="${bx}" y="${y0}" width="${bw}" height="${bh}" fill="${col}"/>`;
+    const lx = val >= 0 ? x(val) + 5 : x(val) - 5;
+    svg += `<text x="${lx}" y="${y0+bh-3}" font-size="9.5" font-weight="700" fill="${col}" text-anchor="${val>=0?'start':'end'}">${val>=0?'+':''}${val.toFixed(2)}%</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("shockWaterfallWrap").innerHTML = svg;
+
+  // Summary Panel
+  const savedTone = diffPct >= 0 ? "pill-green" : "pill-amber";
+  document.getElementById("shockSummaryBody").innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div style="padding:12px;background:var(--crimson-soft);border:1px solid var(--border);">
+        <div class="kpi-label">Final 10-Asset Impact</div>
+        <div style="font-size:22px;font-weight:700;color:var(--crimson);">${pnlPct.toFixed(2)}%</div>
+        <div style="font-size:12.5px;color:var(--ink-secondary);">${fmtUSD0(pnlUsd)} on ${fmtUSD0(nav)}</div>
+      </div>
+      <div style="padding:12px;background:var(--surface-alt);border:1px solid var(--border);">
+        <div class="kpi-label">vs. Phase 1 Baseline (Port A)</div>
+        <div style="font-size:22px;font-weight:700;color:var(--ink);">${p1Pct.toFixed(2)}%</div>
+        <div style="font-size:12px;"><span class="pill ${savedTone}">${diffPct>=0?'+':''}${(diffPct*100).toFixed(0)} bp (${diffUsd>=0?'Saved ':'Diff '}${fmtUSD0(diffUsd)})</span></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px 0;"><strong>Macro Mechanism:</strong> ${s.desc}</p>
+    <div style="padding:11px 13px;background:var(--surface-alt);border-left:3px solid var(--navy);font-size:12.4px;">
+      <strong>Automated Governance OS Response:</strong> ${s.cb}
+    </div>
+    <div style="margin-top:12px;font-size:11.8px;color:var(--ink-muted);">
+      Post-shock estimated Model NAV: <strong>${fmtUSD0(nav + pnlUsd)}</strong> (vs. ${fmtUSD0(nav + p1Usd)} under Phase 1 Baseline).
+    </div>`;
+}
+
+// ============================================================================
+// MODULE 4: BUY-SIDE ALPHA RESEARCH DESK
+// ============================================================================
+function initAlphaStrip() {
+  const strip = document.getElementById("alphaStrip");
+  strip.innerHTML = Object.entries(ALPHAS).map(([tk, d]) => `
+    <button class="alpha-card ${tk===state.alphaTk?'active':''}" data-tk="${tk}" type="button">
+      <div><span class="tk">${tk}</span><span class="wt">${d.wt}</span></div>
+      <div class="nm">${d.name}</div>
+      <div class="stat"><span>P/E ${d.pe}</span><span>ROIC ${d.roic}</span><span>${d.ratio}</span></div>
+    </button>`).join("");
+  strip.querySelectorAll(".alpha-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.alphaTk = btn.dataset.tk;
+      strip.querySelectorAll(".alpha-card").forEach(x => x.classList.toggle("active", x.dataset.tk === state.alphaTk));
+      renderAlphaDetail();
+    });
+  });
+}
+
+function renderAlphaDetail() {
+  const d = ALPHAS[state.alphaTk];
+  document.getElementById("aSector").textContent = `${d.exchange} • ${d.sector}`;
+  document.getElementById("aName").textContent = d.name;
+  document.getElementById("aVerdictWrap").innerHTML = `<span class="pill ${d.vClass}">${d.verdict}</span>`;
+  document.getElementById("aPayoffSub").textContent = `Bull / Bear Payoff Ratio: ${d.ratio}`;
+
+  document.getElementById("aMetrics6").innerHTML = [
+    ["Ref. Price", "$" + d.price.toFixed(2)],
+    ["FY+1 P/E", d.pe],
+    ["2Y PEG", d.peg],
+    ["TTM ROIC", d.roic],
+    ["TTM Op. Margin", d.om],
+    ["Look-Thru / PCTR", `${d.lt.split(" ")[0]} / ${d.pctr24}`]
+  ].map(([l, v]) => `<div><div class="m-lbl">${l}</div><div class="m-val">${v}</div></div>`).join("");
+
+  // Scenario Range SVG
+  const cNavy = cssVar("--navy"), cGreen = cssVar("--green"), cRed = cssVar("--crimson"), cInk = cssVar("--ink"), cSub = cssVar("--ink-muted"), cGrid = cssVar("--chart-grid");
+  const W = 500, H = 96, padL = 22, padR = 22;
+  const lo = Math.min(d.bear.px, d.price) * 0.88, hi = d.bull.px * 1.10;
+  const sx = (p) => padL + ((p - lo) / (hi - lo)) * (W - padL - padR);
+  let sSvg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  sSvg += `<line x1="${sx(d.bear.px)}" y1="46" x2="${sx(d.bull.px)}" y2="46" stroke="${cGrid}" stroke-width="6" stroke-linecap="round"/>`;
+  sSvg += `<line x1="${sx(d.price)}" y1="46" x2="${sx(d.bull.px)}" y2="46" stroke="${cGreen}" stroke-width="4" opacity="0.45"/>`;
+  sSvg += `<line x1="${sx(d.bear.px)}" y1="46" x2="${sx(d.price)}" y2="46" stroke="${cRed}" stroke-width="4" opacity="0.45"/>`;
+  // Markers
+  const pts = [
+    { px: d.bear.px, col: cRed, top: `Bear $${d.bear.px}`, bot: `${d.bear.cagr.toFixed(1)}%/yr`, yT: 22, yB: 72 },
+    { px: d.price, col: cInk, top: `Now $${d.price.toFixed(0)}`, bot: "Dec 2026", yT: 34, yB: 86 },
+    { px: d.base.px, col: cNavy, top: `Base $${d.base.px}`, bot: `+${d.base.cagr.toFixed(1)}%/yr`, yT: 22, yB: 72 },
+    { px: d.bull.px, col: cGreen, top: `Bull $${d.bull.px}`, bot: `+${d.bull.cagr.toFixed(1)}%/yr`, yT: 22, yB: 72 }
+  ];
+  pts.forEach(p => {
+    const cx = sx(p.px);
+    sSvg += `<circle cx="${cx}" cy="46" r="${p.col===cInk?5.5:5}" fill="${p.col}"/>`;
+    sSvg += `<text x="${cx}" y="${p.yT}" font-size="10" font-weight="700" fill="${p.col}" text-anchor="middle">${p.top}</text>`;
+    sSvg += `<text x="${cx}" y="${p.yB}" font-size="9.5" fill="${cSub}" text-anchor="middle">${p.bot}</text>`;
+  });
+  sSvg += `</svg>`;
+  document.getElementById("aScenarioSvg").innerHTML = sSvg;
+
+  // Historical Revenue + Operating Margin SVG
+  const hW = 500, hH = 155, hpL = 40, hpR = 40, hpT = 18, hpB = 26;
+  const maxRev = Math.max(...d.hist.map(x => x.rev)) * 1.18;
+  const maxOm = Math.max(...d.hist.map(x => x.om), 20) * 1.18;
+  const stepX = (hW - hpL - hpR) / d.hist.length;
+  const yR = (r) => hpT + (1 - r / maxRev) * (hH - hpT - hpB);
+  const yO = (o) => hpT + (1 - o / maxOm) * (hH - hpT - hpB);
+  const cGold = cssVar("--gold");
+  let hSvg = `<svg viewBox="0 0 ${hW} ${hH}" style="width:100%;height:auto;display:block;">`;
+  let linePts = [];
+  d.hist.forEach((pt, i) => {
+    const cx = hpL + i * stepX + stepX / 2;
+    const bw = stepX * 0.48;
+    const bh = (hH - hpB) - yR(pt.rev);
+    hSvg += `<rect x="${cx - bw/2}" y="${yR(pt.rev)}" width="${bw}" height="${bh}" fill="${cNavy}" opacity="0.82"/>`;
+    hSvg += `<text x="${cx}" y="${yR(pt.rev)-4}" font-size="9.2" font-weight="700" fill="${cInk}" text-anchor="middle">$${pt.rev.toFixed(1)}B</text>`;
+    hSvg += `<text x="${cx}" y="${hH-8}" font-size="9.5" fill="${cSub}" text-anchor="middle">${pt.yr}</text>`;
+    linePts.push([cx, yO(pt.om), pt.om]);
+  });
+  hSvg += `<polyline fill="none" stroke="${cGold}" stroke-width="2.2" points="${linePts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+  linePts.forEach(([cx, cy, om]) => {
+    hSvg += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${cGold}"/>`;
+    hSvg += `<text x="${cx}" y="${cy+12}" font-size="9" font-weight="700" fill="${cGold}" text-anchor="middle">${om.toFixed(1)}% OM</text>`;
+  });
+  hSvg += `</svg>`;
+  document.getElementById("aHistSvg").innerHTML = hSvg;
+
+  // Render active sub-tab text
+  const map = { thesis: d.thesis, catalysts: d.catalysts, bear: d.bearCase, kill: d.kill };
+  document.getElementById("aTabContent").innerHTML = map[state.alphaTab];
+}
+
+// ============================================================================
+// MODULE 5: LIVE GOVERNANCE OS SIMULATOR
+// ============================================================================
+function renderGovernanceSim() {
+  const dd = Number(document.getElementById("simDd").value);
+  const rel = Number(document.getElementById("simRel").value);
+  const sgov = Number(document.getElementById("simSgov").value);
+  const deathX = document.getElementById("simDeathX").checked;
+  const trendOk = document.getElementById("simTrendOk").checked;
+
+  document.getElementById("simDdVal").textContent = `${dd}%`;
+  document.getElementById("simRelVal").textContent = `${rel > 0 ? "+" : ""}${rel}%`;
+  document.getElementById("simSgovVal").textContent = `${sgov.toFixed(1)}%`;
+
+  const cbTriggered = (rel <= -25) || deathX;
+  const dipT2 = dd <= -30;
+  const dipT1 = dd <= -20 && dd > -30;
+  const sweepExcess = sgov > 12.0;
+  const floorBreach = sgov < (dipT1 ? 4.0 : dipT2 ? 0.0 : 8.0);
+
+  let html = "";
+  if (cbTriggered) {
+    html += `<div class="verdict-box" style="border-left-color:var(--crimson);background:var(--crimson-soft);margin-bottom:10px;">
+      <h4 style="color:var(--crimson);">RULE 2 TRIGGERED: ANTI-FALLING-KNIFE CIRCUIT BREAKER HALT</h4>
+      <p style="margin:0;font-size:12.8px;">Automatic buys into this Alpha stock are <strong>HALTED ($0 injected)</strong> because ${rel <= -25 ? `63d relative return (${rel}%) breached the -25% idiosyncratic threshold` : "Price &lt; SMA200 with SMA50 &lt; SMA200 (Death Cross)"}. Route halted buy dollars <strong>50% SGOV / 50% BRK-B</strong> until fundamental Kill Criteria pass AND price reclaims SMA50.</p>
+    </div>`;
+  } else {
+    html += `<div class="verdict-box" style="border-left-color:var(--green);background:var(--green-soft);margin-bottom:10px;">
+      <h4 style="color:var(--green);">RULE 2 CLEAR: ALPHA CIRCUIT BREAKER PASS</h4>
+      <p style="margin:0;font-size:12.8px;">Standard Hybrid Quarterly <strong>&plusmn;25% Relative Drift</strong> rebalancing remains active for this Alpha sleeve (buy only if sleeve weight falls &le; -25% relative; trim winners &ge; +25% relative).</p>
+    </div>`;
+  }
+
+  if (dipT2 || dipT1) {
+    const tr = dipT2 ? "TRANCHE 2 (Final 4% SGOV)" : "TRANCHE 1 (4% SGOV)";
+    if (trendOk) {
+      html += `<div class="verdict-box" style="border-left-color:var(--navy);margin-bottom:10px;">
+        <h4 style="color:var(--navy);">RULE 3 ACTIVE: DEPLOY ${tr} &rarr; 50/50 SCHG &amp; BRK-B</h4>
+        <p style="margin:0;font-size:12.8px;">Portfolio drawdown (${dd}%) crossed threshold WITH trend/VIX confirmation. Deploy <strong>2.0% NAV into SCHG + 2.0% NAV into BRK-B</strong>; lower SGOV floor to ${dipT2 ? "0.0%" : "4.0%"} until DD recovers &gt; -5% and VIX &lt; 20.</p>
+      </div>`;
+    } else {
+      html += `<div class="verdict-box" style="border-left-color:var(--amber);background:var(--amber-soft);margin-bottom:10px;">
+        <h4 style="color:var(--amber);">RULE 3 GATED (HOLD FIRE): WATERFALL CRASH PROTECTION</h4>
+        <p style="margin:0;font-size:12.8px;">Drawdown (${dd}%) hit trigger, <strong>but SCHG &lt; SMA50 and no VIX reversal confirmed</strong>. Preserve SGOV dry powder—avoiding the 2000–2002 / 2008 premature deployment trap!</p>
+      </div>`;
+    }
+  } else if (sweepExcess) {
+    html += `<div class="verdict-box" style="border-left-color:var(--gold);">
+      <h4 style="color:var(--gold);">RULE 1 CASH RAIL: SWEEP EXCESS SGOV (&gt; 12.0%)</h4>
+      <p style="margin:0;font-size:12.8px;">SGOV (${sgov.toFixed(1)}%) exceeded the 12.0% upper cap from winner trims or circuit-breaker halts. Sweep excess <strong>${(sgov - 8.0).toFixed(1)}% NAV</strong> back to 8.0% baseline into BRK-B (if VIX &gt; 20) or 50/50 SCHG/BRK-B (if VIX &le; 20).</p>
+    </div>`;
+  } else if (floorBreach) {
+    html += `<div class="verdict-box" style="border-left-color:var(--amber);background:var(--amber-soft);">
+      <h4 style="color:var(--amber);">RULE 1 CASH RAIL: PROTECT 8.0% SGOV FLOOR</h4>
+      <p style="margin:0;font-size:12.8px;">SGOV (${sgov.toFixed(1)}%) is below active floor. Fund quarter-end sleeve buys strictly from +25% trimmed winners or SCHG—never drain SGOV during normal volatility.</p>
+    </div>`;
+  } else {
+    html += `<div class="verdict-box">
+      <h4 style="color:var(--navy);">RULE 1 &amp; 3 STEADY STATE: HOLD &amp; EARN T-BILL YIELD</h4>
+      <p style="margin:0;font-size:12.8px;">Portfolio drawdown (${dd}%) and SGOV reserve (${sgov.toFixed(1)}%) sit squarely within normal rails. Zero unnecessary orders—earning 0% QII WHT T-bill yield.</p>
+    </div>`;
+  }
+  document.getElementById("simOutput").innerHTML = html;
+}
+
+// ============================================================================
+// MODULE 6: EXHIBITS LIGHTBOX GALLERY
+// ============================================================================
+function initExhibits() {
+  const grid = document.getElementById("exhibitGrid");
+  grid.innerHTML = EXHIBITS.map((ex, i) => `
+    <article class="exhibit-card" data-idx="${i}">
+      <div class="ex-num">${ex.num}</div>
+      <h4>${ex.title}</h4>
+      <img src="${ex.img}" alt="${ex.title}" loading="lazy" />
+      <div class="ex-src">Source: ${ex.src} &bull; Click to inspect full resolution</div>
+    </article>`).join("");
+
+  const lb = document.getElementById("lightbox");
+  grid.querySelectorAll(".exhibit-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const ex = EXHIBITS[Number(card.dataset.idx)];
+      document.getElementById("lbImg").src = ex.img;
+      document.getElementById("lbCap").textContent = `${ex.num}: ${ex.title} — ${ex.src}`;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+}
+
+// ============================================================================
+// EVENT WIRING & BOOT
+// ============================================================================
+function renderAllCharts() {
+  renderSizing();
+  renderFactors();
+  renderStress();
+  renderAlphaDetail();
+}
+
+document.querySelectorAll(".nav-preset").forEach(b => {
+  b.addEventListener("click", () => {
+    state.nav = Number(b.dataset.nav);
+    document.getElementById("navInput").value = state.nav;
+    document.querySelectorAll(".nav-preset").forEach(x => x.classList.toggle("active", Number(x.dataset.nav) === state.nav));
+    renderSizing();
+    renderStress();
+  });
+});
+
+document.getElementById("navInput").addEventListener("input", (e) => {
+  state.nav = Number(e.target.value) || 30000;
+  document.querySelectorAll(".nav-preset").forEach(x => x.classList.toggle("active", Number(x.dataset.nav) === state.nav));
+  renderSizing();
+  renderStress();
+});
+
+document.querySelectorAll(".chart-mode").forEach(b => {
+  b.addEventListener("click", () => {
+    state.chartMode = b.dataset.mode;
+    document.querySelectorAll(".chart-mode").forEach(x => x.classList.toggle("active", x.dataset.mode === state.chartMode));
+    renderSizing();
+  });
+});
+
+document.querySelectorAll(".btc-venue").forEach(b => {
+  b.addEventListener("click", () => {
+    state.btcVenue = b.dataset.venue;
+    document.querySelectorAll(".btc-venue").forEach(x => x.classList.toggle("active", x.dataset.venue === state.btcVenue));
+    renderSizing();
+    renderStress();
+  });
+});
+
+document.querySelectorAll("#eraTabBar .tab-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    state.era = b.dataset.era;
+    document.querySelectorAll("#eraTabBar .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.era === state.era));
+    renderEra();
+  });
+});
+
+document.getElementById("sevSlider").addEventListener("input", (e) => {
+  state.severity = Number(e.target.value);
+  renderStress();
+});
+
+document.querySelectorAll("#alphaSubTabs .tab-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    state.alphaTab = b.dataset.atab;
+    document.querySelectorAll("#alphaSubTabs .tab-btn").forEach(x => x.classList.toggle("active", x.dataset.atab === state.alphaTab));
+    renderAlphaDetail();
+  });
+});
+
+["simDd", "simRel", "simSgov", "simDeathX", "simTrendOk"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderGovernanceSim);
+  document.getElementById(id).addEventListener("change", renderGovernanceSim);
+});
+
+// Boot all 6 modules
+initShockButtons();
+initAlphaStrip();
+initExhibits();
+renderSizing();
+renderEra();
+renderFactors();
+renderStress();
+renderAlphaDetail();
+renderGovernanceSim();
+</script>
+</body>
+</html>

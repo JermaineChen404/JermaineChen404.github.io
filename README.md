@@ -26,10 +26,11 @@ site/
 ├── courses/index.html            English course library (rendered from the catalogue)
 ├── course.html?id=<course>       English course overview (rendered from the catalogue)
 ├── projects/
-│   ├── index.html                Tableau case study + selected work index strip
+│   ├── index.html                Projects hub (Featured Quantamental Barbell + More Selected Work)
+│   ├── cincinnati-payroll/       Tableau case study with embedded live dashboard
 │   └── quantamental-barbell/
 │       ├── index.html            Interactive portfolio dossier (31-page PDF, 6 exhibits)
-│       └── monitor/              Live portfolio monitoring terminal (quotes, macro, news, alerts)
+│       └── monitor/              Live portfolio monitor terminal (10s stream, Entry Planner, alerts)
 ├── about/index.html              About, method, and sources
 ├── zh/                           Complete Chinese mirror of the framework pages
 ├── data/courses.json             Single course catalogue
@@ -47,7 +48,8 @@ site/
 
 .github/workflows/deploy-site.yml          Copies ./site to the gh-pages branch on push to main
 scripts/update_monitor_data.py             Zero-API-key market/macro/news JSON snapshot builder
-scripts/update-monitor-data.workflow.yml   GitHub Actions weekday cron template (enable in .github/workflows/)
+scripts/update-monitor-data.workflow.yml   GitHub Actions weekday cron template (HKEX + US pre/post-market)
+scripts/cf_quote_proxy.js                  Optional Cloudflare Worker for 5-10s multi-asset live polling
 ```
 
 Course workspaces are standalone Chinese-language study sites. Their overview pages are bilingual; the interactive material itself is not duplicated or machine-translated.

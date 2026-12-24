@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从四个视角，读懂辛辛那提的公共薪资 · Chen Hejian</title>
+<meta name="description" content="一份 Tableau 案例分析：观察辛辛那提市公共部门薪资的集中度、岗位结构与人员构成；含四个交互视图、数据说明与主要发现。">
+<meta name="theme-color" content="#fff1e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="从四个视角，读懂辛辛那提的公共薪资 · Chen Hejian">
+<meta property="og:description" content="一份 Tableau 案例分析：观察辛辛那提市公共部门薪资的集中度、岗位结构与人员构成；含四个交互视图、数据说明与主要发现。">
+<meta property="og:site_name" content="Chen Hejian — Academic notebook">
+<meta property="og:url" content="https://jermainechen404.github.io/zh/projects/cincinnati-payroll/">
+<link rel="canonical" href="https://jermainechen404.github.io/zh/projects/cincinnati-payroll/">
+<link rel="alternate" hreflang="en" href="https://jermainechen404.github.io/projects/cincinnati-payroll/">
+<link rel="alternate" hreflang="zh-CN" href="https://jermainechen404.github.io/zh/projects/cincinnati-payroll/">
+<link rel="alternate" hreflang="x-default" href="https://jermainechen404.github.io/projects/cincinnati-payroll/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css?v=4555f9ce84">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224b">
+<script defer src="/assets/site.js?v=4555f9ce84"></script>
+</head>
+<body data-page="projects">
+<a class="skip" href="#main">跳到正文</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>Chen Hejian · 学术笔记</span>
+    <span class="mid"><span data-current-term>2026 年秋季</span> · 第 <span data-current-issue>01</span> 期</span>
+    <span class="links">
+      <a href="https://github.com/JermaineChen404" target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/hejian-chen-b4945a35b/" target="_blank" rel="noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="lang" href="/projects/cincinnati-payroll/" data-lang-switch lang="en" hreflang="en">English</a>
+    </span>
+  </div>
+</div>
+<header>
+  <div class="masthead wrap">
+    <span class="mast-side left">香港</span>
+    <a class="wordmark" href="/zh/">Chen Hejian<span class="alias">Jermaine</span></a>
+    <div class="mast-sub">学术笔记 · 香港科技大学</div>
+    <span class="mast-side right" data-current-term>2026 年秋季</span>
+  </div>
+  <nav class="mainnav" aria-label="主导航">
+    <div class="wrap">
+      <a class="navlink" href="/zh/">首页</a><a class="navlink" href="/zh/courses/">课程汇总</a><a class="navlink" href="/zh/projects/" aria-current="page">项目</a><a class="navlink" href="/zh/about/">关于</a>
+      <span class="nav-edition"><span class="dot" aria-hidden="true"></span><span data-current-term-edition>2026 年秋季版</span></span>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/zh/">首页</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/zh/projects/">精选项目</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">辛辛那提公共薪资</span>
+    </nav>
+    <header class="article-head">
+      <p class="kicker">精选项目 · 数据可视化</p>
+      <div class="page-head-grid" style="align-items: start;">
+        <div>
+          <h1>从四个视角，读懂辛辛那提的公共薪资。</h1>
+          <p class="standfirst">一份 Tableau 案例分析：观察辛辛那提市公共部门薪资的集中度、岗位结构与人员构成。</p>
+          <div class="article-actions">
+            <a class="btn" href="#live-dashboard">打开在线仪表板 <span class="go" aria-hidden="true">↓</span></a>
+            <a class="textlink" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">全屏打开 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="article-head-side">
+          <section class="takeaways-panel" id="takeaways" aria-labelledby="takeaways-title">
+            <p class="kicker">项目收获</p>
+            <h2 id="takeaways-title">从问题到界面。</h2>
+            <h3>展示的能力</h3>
+            <ul><li>把业务问题转化为仪表板可回答的分析视图。</li><li>在 Tableau 中构建交互组件：参数、表计算与聚类。</li><li>在可读性与分析深度之间做视觉取舍。</li><li>面向招聘、薪酬与人力规划场景，清晰传达发现。</li></ul>
+            <p class="footnote-small">数据说明：仪表板输入数据来自辛辛那提市开放数据。所有筛选、计算与汇总均为对该数据集的转换。原始数据与图表截图仅用于学习与作品展示。</p>
+          </section>
+          <dl class="article-meta"><div><dt>项目</dt><dd>Tableau 薪资可视化分析</dd></div><div><dt>工具</dt><dd>Tableau · 计算字段 · 参数 · 聚类</dd></div><div><dt>数据</dt><dd>辛辛那提市开放数据</dd></div><div><dt>形式</dt><dd>交互式仪表板与案例分析</dd></div></dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="article-layout">
+        <article class="article-main">
+          <section class="article-section" id="question">
+            <p class="kicker">01 · 研究问题</p>
+            <h2>钱流向了哪里，岗位又由谁构成？</h2>
+            <p class="lede-large">如何把薪资、岗位结构与多元化指标放在同一套视图里，让决策者快速识别薪资集中度、人口构成与基于司龄的岗位分层？</p>
+          </section>
+
+          <section class="article-section" id="data">
+            <p class="kicker">02 · 数据</p>
+            <h2>把一份公共薪资表，读成一支劳动力队伍。</h2>
+            <p>仪表板使用辛辛那提市开放数据中的员工薪资与劳动力记录，涵盖工作地点、部门、岗位名称、年龄段、性别、种族、年薪与入职日期等字段。</p><p>数据准备包括统一分类标签、为司龄与参数化指标切换建立计算字段，以及筛选出具有足够样本的代表性部门。Tableau 中的筛选、计算与汇总，都是对同一份官方数据的转换。</p>
+            <p>数据来源: <a href="https://data.cincinnati-oh.gov/Efficient-Service-Delivery/City-of-Cincinnati-Employees-w-Salaries/wmj4-ygbf/about_data" target="_blank" rel="noreferrer">City of Cincinnati Employees w Salaries（辛辛那提市开放数据） <span aria-hidden="true">↗</span></a></p>
+          </section>
+
+          <section class="article-section" id="findings">
+            <p class="kicker">03 · 主要发现</p>
+            <h2>四个值得带进仪表板的模式。</h2>
+            <div class="insight-grid"><div class="insight"><span class="n">01</span><p>薪资集中度在不同地点与岗位之间并不均衡。</p></div><div class="insight"><span class="n">02</span><p>按年龄段与性别观察，薪资占比可能明显偏离人数占比，这对公平性审查尤其重要。</p></div><div class="insight"><span class="n">03</span><p>用“平均薪资”还是“员工人数”衡量，多元化图景会不同；因此参数切换至关重要。</p></div><div class="insight"><span class="n">04</span><p>司龄与薪资聚类勾勒出从入门岗位到管理层的劳动力分层。</p></div></div>
+          </section>
+
+          <section class="article-section" id="walkthrough">
+            <p class="kicker">04 · 仪表板逐页解读</p>
+            <h2>四个视图，逐个回答同一个问题。</h2>
+            <div class="view-block" id="view-1"><h3>01 · 矩形树图：主要地区的最高薪岗位 Top 3</h3><p>矩形树图先回答“钱集中在哪里”。按员工人数选出五大工作地点，在每个地点内再按平均年薪选出前三个岗位；矩形面积表示平均薪资，颜色区分工作地点。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-treemap.png" alt="Tableau 矩形树图，展示辛辛那提主要地点中平均薪资最高的岗位，面积表示平均薪资，颜色表示地点。" width="1770" height="1048" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 01 · 矩形树图：主要地区薪资最高岗位</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>按员工人数选出五大工作地点；在每个地点内，再按平均年薪选出前三个岗位。</li><li>矩形面积表示平均薪资，颜色区分工作地点。</li><li>分析价值：快速定位薪酬集中在哪里，以及各主要地点中哪些岗位推高了薪资总额。</li></ul></div><div class="view-block" id="view-2"><h3>02 · 柱状图：按年龄与性别划分的薪资占比与构成</h3><p>柱状图把年度薪资总额按年龄段拆开，并在每个年龄组内并排比较性别。参考线标出各年龄组的平均薪资；柱形标签使用“占总额百分比”表计算。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-bars.png" alt="Tableau 柱状图，按年龄段与性别展示年度薪资总额及各自占比，带平均线。" width="1562" height="838" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 02 · 柱状图：按年龄与性别划分的薪资构成</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>按年龄段汇总年度薪资总额（百万美元）。</li><li>每个年龄段内，用并排柱形比较不同性别；参考线标出各年龄组的平均薪资。</li><li>柱形标签使用“占总额百分比”表计算，显示各分组在全市薪资中的份额。</li><li>分析价值：呈现不同人口群体之间的薪资构成，提示哪些年龄—性别组合占比异常偏高。</li></ul></div><div class="view-block" id="view-3"><h3>03 · 高亮表：高薪部门的人员构成</h3><p>高亮表把部门作为行、种族作为列，用颜色深浅呈现参数化指标。读者可以在平均薪资、薪资中位数与员工人数之间切换，并只查看员工不少于 5 人、且平均薪资最高的五个部门。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-heatmap.png" alt="Tableau 高亮表，按部门和种族展示平均薪资，颜色越深代表数值越高。" width="1780" height="470" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 03 · 高亮表：高薪部门的人员构成</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>行是部门，列是种族，单元格颜色深浅由参数化指标控制。</li><li>可切换指标：平均薪资、薪资中位数、员工人数。</li><li>筛选条件：部门员工人数不少于 5 人，且属于平均薪资最高的五个部门。</li><li>分析价值：让读者即时切换分析视角，评估高薪部门内部的人员构成。</li></ul></div><div class="view-block" id="view-4"><h3>04 · 散点图：司龄与薪资分层（聚类）</h3><p>散点图的每个点代表一个岗位。横轴是由入职日期计算的平均司龄，纵轴是平均年薪；四个聚类分别对应不同的职业阶段与薪资带。</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Tableau 散点图，展示四个司龄与薪资聚类。" width="1810" height="1110" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 04 · 散点图：司龄与薪资聚类</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>每个点代表一个岗位。横轴为平均司龄（由入职日期计算），纵轴为平均年薪。</li><li>四个聚类：1 资深 / 主管；2 入门岗位；3 技能型 / 职业中期；4 高管 / 领导层。</li><li>分析价值：按薪酬与司龄特征划分岗位群组，为针对性的人力规划提供依据。</li></ul></div>
+          </section>
+        </article>
+
+        <aside class="article-aside" aria-label="本页目录">
+          <div class="aside-live">
+            <h2>在大画布上查看</h2>
+            <p>在 Tableau Public 上打开完整仪表板，获得更大的操作空间。</p>
+            <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">在 Tableau Public 打开 <span class="go" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="aside-card">
+            <h2>本页目录</h2>
+            <ol class="aside-nav"><li><a href="#question"><span class="n">01</span><span>研究问题</span></a></li><li><a href="#data"><span class="n">02</span><span>数据</span></a></li><li><a href="#findings"><span class="n">03</span><span>主要发现</span></a></li><li><a href="#walkthrough"><span class="n">04</span><span>逐页解读</span></a></li><li><a href="#live-dashboard"><span class="n">05</span><span>在线仪表板</span></a></li></ol>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="live-dashboard" id="live-dashboard" aria-labelledby="live-title">
+      <p class="kicker">05 · 在线仪表板</p>
+      <div class="live-head-grid">
+        <h2 id="live-title">自己动手读这份薪资数据。</h2>
+        <p class="live-intro">仪表板以 Tableau Public 嵌入本页。用顶部标签切换四个视图，在高亮表中更改指标，并将鼠标悬停在图形上查看细节。</p>
+      </div>
+      <div class="live-stage-frame">
+        <div class="live-stage" id="tableau-stage">
+          <iframe class="tableau-frame" data-tableau src="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes&amp;:tabs=yes" title="Cincinnati Workforce Analytics Dashboard — Tableau 交互式仪表板" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="chart-meta live-meta"><span>交互式 · Tableau Public</span><span class="num">Cincinnati Open Data</span></div>
+      <aside class="live-guide" aria-labelledby="live-guide-title">
+        <div class="live-guide-head">
+          <p class="live-guide-label">如何操作</p>
+          <h3 id="live-guide-title">四个视图，一份数据。</h3>
+        </div>
+        <ol class="live-steps"><li><span class="n">01</span><span>用顶部标签在完整仪表板与矩形树图、柱状图、高亮表、散点图之间切换。</span></li><li><span class="n">02</span><span>在高亮表中点击 Select Metric，在平均薪资、薪资中位数与员工人数之间切换。</span></li><li><span class="n">03</span><span>悬停图形查看数据提示；底部 Tableau 工具栏可撤销、重置、下载或分享。</span></li><li><span class="n">04</span><span>需要更大的画布时，在 Tableau Public 全屏打开。</span></li></ol>
+        <div class="live-guide-actions">
+          <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">在 Tableau Public 全屏打开 <span class="go" aria-hidden="true">↗</span></a>
+          <p class="live-fallback">嵌入的仪表板加载可能需要几秒；如果没有显示，<a href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">在新标签页中打开 Tableau Public <span aria-hidden="true">↗</span></a>。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="work" id="more" aria-labelledby="more-title">
+      <div class="work-label">核心置顶项目</div>
+      <div class="work-grid">
+        <div class="work-copy">
+          <p class="kicker">量化组合工程 · 研究</p>
+          <h2 id="more-title">十资产 Quantamental 哑铃组合。</h2>
+          <p>在 <strong>$30,000</strong> 假设模型组合上，完成税后风险预算、因子分解、5,000 条路径压力测试、五份买方股票研究与机械化熔断治理。</p>
+          <div class="work-links">
+            <a class="textlink" href="/projects/quantamental-barbell/">打开交互研究页（英文）<span aria-hidden="true">→</span></a>
+            <a class="textlink" href="/projects/quantamental-barbell/monitor/">打开实时盯盘面板 <span aria-hidden="true">→</span></a>
+            <a class="textlink textlink--plain" href="/zh/projects/">返回全部项目 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="chart-frame"><img src="/assets/images/quantamental-risk-xray.png" alt="十资产模型组合的四面板风险透视：累计财富、风险贡献、行业暴露与因子载荷。" width="1800" height="1192" loading="lazy" decoding="async"></div>
+          <div class="chart-meta"><span>图 05 · 统一风险透视</span><span class="num">$30,000 模型净值 · 300-DPI 管线</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-wordmark" href="/zh/">Chen Hejian</a>
+        <p>香港科技大学本科生。一学期一整理的学术笔记。</p>
+      </div>
+      <div class="footer-col">
+        <h2>浏览</h2>
+        <a href="/zh/courses/">课程汇总</a><a href="/zh/projects/">项目</a><a href="/zh/about/">关于</a>
+      </div>
+      <div class="footer-col">
+        <h2>站外</h2>
+        <a href="https://github.com/JermaineChen404" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/hejian-chen-b4945a35b/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-col">
+        <h2>版本说明</h2>
+        <p>原生 HTML、CSS 与 JavaScript。字体为 Newsreader 与 Libre Franklin。无第一方统计或追踪；项目页的嵌入式仪表板由 Tableau Public 提供。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Chen Hejian（Jermaine）</span>
+      <span>独立整理的学习资料，不代表香港科技大学官方内容。</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

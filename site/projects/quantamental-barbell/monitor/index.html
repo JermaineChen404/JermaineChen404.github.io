@@ -207,11 +207,11 @@
     transition: border-color .14s, background-color .14s;
   }
   .btn:hover { border-color: var(--teal); background: var(--surface-alt); text-decoration: none; }
+  .btn-ghost { background: var(--surface-tint); }
   .btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
   .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
-  .btn-claret { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .btn-claret { background: var(--crimson); border-color: var(--crimson); color: #fff; transition: none; }
   .btn-claret:hover { background: #7a0b30; border-color: #7a0b30; color: #fff; }
-  .btn-ghost { background: var(--surface-tint); }
 
   /* --- Main Container --- */
   .container {
@@ -314,6 +314,8 @@
     border: 1px solid var(--border-strong);
     padding: 15px 17px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
   .panel-title {
     font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
@@ -326,9 +328,38 @@
     color: var(--ink-muted); font-size: 11.2px;
   }
 
-  .grid-65-35 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .grid-65-35 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+
+  /* Live tick highlight & phased entry wizard styles */
+  @keyframes flashUp { 0% { background: rgba(9,129,92,0.22); } 100% { background: transparent; } }
+  @keyframes flashDn { 0% { background: rgba(153,15,61,0.20); } 100% { background: transparent; } }
+  .tick-up { animation: flashUp 1.1s ease-out; }
+  .tick-dn { animation: flashDn 1.1s ease-out; }
+  .feed-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--bar-muted); }
+  .feed-dot.live { background: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.28); }
+  .entry-shell {
+    background: var(--surface);
+    border: 1.5px solid var(--oxford);
+    border-top: 4px solid var(--oxford);
+    padding: 16px 18px;
+    margin-bottom: 28px;
+  }
+  .entry-progress-track { height: 8px; background: var(--surface-alt); border: 1px solid var(--border-strong); margin: 8px 0 4px; overflow: hidden; }
+  .entry-progress-fill { height: 100%; background: var(--green); transition: width .22s ease; }
+  .entry-wave-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: stretch; }
+  .entry-wave {
+    background: var(--surface-tint); border: 1px solid var(--border-strong); padding: 12px 13px;
+    display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  }
+  .entry-wave.done { background: var(--green-soft); border-color: var(--green); }
+  .entry-radar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-top: 12px; }
+  .radar-card { padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--oxford); font-size: 11.6px; }
+  .radar-card.caution { border-left-color: var(--crimson); background: var(--crimson-soft); }
+  .radar-card.good { border-left-color: var(--green); background: var(--green-soft); }
+  .radar-card.steady { border-left-color: var(--gold); background: var(--gold-soft); }
+  @media (max-width: 1020px) { .entry-wave-grid { grid-template-columns: minmax(0, 1fr); } }
 
   /* --- Control Strip & Segmented Buttons --- */
   .ctrl-bar {
@@ -601,8 +632,9 @@
     </nav>
     <div class="ops-actions">
       <span id="topAlertBadge" class="pill pill-green">0 Alerts</span>
+      <button class="btn btn-ghost" id="toggleEntryBtn" type="button" title="Toggle phased deployment wizard for 100% cash accounts">Entry Planner</button>
+      <button class="btn btn-ghost" id="liveFeedBtn" type="button" title="Configure 5-10s intraday live quote streaming"><span class="feed-dot" id="feedDot"></span> <span id="feedBtnText">Live Feed: EOD</span></button>
       <button class="btn btn-primary" id="editPosBtn" type="button">Edit Positions</button>
-      <button class="btn btn-ghost" id="syncBtcBtn" type="button" title="Fetch real-time BTC-USD spot from Coinbase">Sync BTC</button>
       <a class="btn" href="../Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">PDF &darr;</a>
     </div>
   </div>
@@ -629,6 +661,9 @@
 
   <!-- Top 5 KPI Cards -->
   <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- Optional Lifecycle Module: Phased Initial Deployment Desk (Collapsible & Hideable Once Deployed) -->
+  <section id="entryDesk" class="entry-shell" style="display:none;" aria-label="Phased Initial Deployment Wizard"></section>
 
   <!-- =====================================================================
        SECTION 1: COMMAND CENTER & MECHANICAL ACTION ALERT QUEUE
@@ -742,6 +777,10 @@
         <div class="chart-readout" id="chartReadout">Hover over the chart to inspect exact daily close, moving averages &amp; 63D relative return.</div>
         <div id="nativeChartWrap"></div>
         <div id="tvChartWrap" style="display:none;"></div>
+        <div id="chartDeskFoot" style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);font-size:11.4px;color:var(--ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span>Hover chart for daily OHLC / SMA50 / SMA200 / 63D relative inspection. Switch to <strong>TradingView Live Pro</strong> for real-time candlestick streaming.</span>
+          <span id="chartDeskSource">Source: Daily Snapshot</span>
+        </div>
       </div>
 
       <div class="panel" id="telemetryPanel"></div>
@@ -759,22 +798,22 @@
       </div>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-2" style="margin-bottom:16px;">
       <div class="panel">
         <div class="panel-title">
           <span>US Treasury Yield Curve &amp; Tail-Risk Gauges</span>
           <span class="sub" id="curveSummarySub">3M / 5Y / 10Y / 30Y Live</span>
         </div>
         <div id="yieldCurveSvg"></div>
-        <div id="macroGauges" style="margin-top:14px;display:grid;gap:10px;"></div>
+        <div id="macroGauges" style="margin-top:auto;padding-top:12px;display:grid;gap:10px;"></div>
       </div>
 
       <div class="panel">
         <div class="panel-title">
-          <span>US Economic Indicators &amp; Catalyst Calendar</span>
+          <span>US Official Economic Indicators</span>
           <span class="sub">BLS / BEA / Federal Reserve / FRED</span>
         </div>
-        <div class="table-wrap" style="margin-bottom:14px;">
+        <div class="table-wrap">
           <table class="booktabs" id="econTable">
             <thead>
               <tr>
@@ -786,22 +825,28 @@
             <tbody></tbody>
           </table>
         </div>
-        <div class="panel-title" style="margin-top:6px;">
-          <span>Upcoming Macro &amp; Portfolio Earnings Watchlist</span>
-          <span class="sub">Kill-Criteria Checkpoints</span>
+        <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);font-size:11.6px;color:var(--ink-secondary);">
+          <strong>Duration &amp; Policy Takeaway:</strong> With US 10Y yields hovering near 5% and Core PCE above 3%, the portfolio's short-duration anchor (<code>BRK-B</code> + <code>HWM</code> + <code>GLDM</code>) keeps Post-2024 empirical rate duration slightly negative (<code>-0.48 yrs</code>).
         </div>
-        <div class="table-wrap">
-          <table class="booktabs" id="calTable">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Event</th>
-                <th>Desk Watchpoint</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Upcoming Macro Releases &amp; Portfolio Earnings Watchlist</span>
+        <span class="sub">Quarterly Fundamental Kill-Criteria Checkpoints</span>
+      </div>
+      <div class="table-wrap">
+        <table class="booktabs" id="calTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Event</th>
+              <th>Desk Watchpoint</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -908,12 +953,86 @@
   </div>
 </div>
 
+<!-- Live Intraday Feed Settings Modal (5-10s Real-Time Quotes — 100% Local Browser) -->
+<div class="modal-bg" id="feedModal" role="dialog" aria-modal="true" aria-label="Live Intraday Feed Configuration">
+  <div class="modal" style="width:min(640px,100%);">
+    <div class="modal-head">
+      <h3>Intraday Live Quote Engine (5–15s Refresh)</h3>
+      <button class="btn" id="closeFeedModal" type="button">Close &times;</button>
+    </div>
+    <p style="font-size:12.4px;color:var(--ink-secondary);margin:0 0 12px;">
+      Default data updates automatically at HKEX close, US pre-market, and US post-market. Enable a browser-direct live feed below for <strong>intraday 5–15 second price updates</strong>, real-time NAV/drift recalculation, and instant Buy/Trim/Circuit-Breaker alerts. API keys stay strictly inside your browser's <code>localStorage</code>.
+    </p>
+
+    <div style="display:grid;gap:12px;">
+      <div style="padding:12px 14px;background:var(--surface-tint);border:1px solid var(--border-strong);">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
+          <input type="radio" name="feedMode" value="eod" /> Snapshot Only (Pre/Post-Market Auto-Sync + Zero API Key)
+        </label>
+        <div style="font-size:11.6px;color:var(--ink-muted);margin:3px 0 0 22px;">Uses <code>market_snapshot.json</code> updated via GitHub Actions. Zero external browser polling.</div>
+      </div>
+
+      <div style="padding:12px 14px;background:var(--surface-tint);border:1px solid var(--border-strong);">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
+          <input type="radio" name="feedMode" value="btc10s" /> Zero-Key Live BTC Spot (10s Coinbase Poll)
+        </label>
+        <div style="font-size:11.6px;color:var(--ink-muted);margin:3px 0 0 22px;">Streams 24/7 BTC-USD every 10 seconds directly from Coinbase public CORS API (no sign-up needed).</div>
+      </div>
+
+      <div style="padding:12px 14px;background:var(--green-soft);border:1px solid var(--green);">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
+          <input type="radio" name="feedMode" value="finnhub" /> Recommended: Finnhub Live US Equities (Free Key — WebSocket + 15s REST)
+        </label>
+        <div style="font-size:11.6px;color:var(--ink-secondary);margin:4px 0 8px 22px;">
+          Get a free key in 30s at <a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io/register &nearr;</a> (60 calls/min + real-time US trade WebSocket). Streams all 10 US tickers + SPY/QQQ live during US market hours + 10s BTC spot.
+        </div>
+        <div style="margin-left:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="finnhubKeyInput" type="password" placeholder="Paste Finnhub API token..." style="flex:1;min-width:210px;padding:6px 8px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--border-strong);background:#fff;" />
+          <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
+            <input type="checkbox" id="finnhubWsCheck" checked /> Use WebSocket Push
+          </label>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px;background:var(--surface-tint);border:1px solid var(--border-strong);">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
+          <input type="radio" name="feedMode" value="worker" /> Advanced: Custom Cloudflare Worker Proxy (5–10s All 18 Symbols incl. VIX, 10Y, DXY, 9008.HK)
+        </label>
+        <div style="font-size:11.6px;color:var(--ink-muted);margin:4px 0 8px 22px;">
+          Deploy the 30-line <code>scripts/cf_quote_proxy.js</code> on Cloudflare Workers free tier (100k req/day) and paste your worker URL below:
+        </div>
+        <div style="margin-left:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="workerUrlInput" type="url" placeholder="https://my-quote-proxy.workers.dev" style="flex:1;min-width:220px;padding:6px 8px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--border-strong);background:#fff;" />
+          <select id="pollSecSelect" style="padding:5px 8px;font-size:12px;border:1px solid var(--border-strong);background:#fff;">
+            <option value="5">Every 5s</option>
+            <option value="10" selected>Every 10s</option>
+            <option value="15">Every 15s</option>
+            <option value="30">Every 30s</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="feedTestLog" style="margin-top:10px;font-size:11.6px;font-family:var(--font-mono);color:var(--ink-muted);"></div>
+
+    <div style="margin-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+      <button class="btn" id="pollNowBtn" type="button">Refresh Quotes Now</button>
+      <button class="btn btn-primary" id="saveFeedBtn" type="button">Apply &amp; Start Live Stream</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // ============================================================================
 // QUANTAMENTAL BARBELL LIVE MONITOR ENGINE
 // ============================================================================
 const STORAGE_KEY = "qb_monitor_user_v1";
 const KILL_STORAGE_KEY = "qb_monitor_kill_v1";
+const FEED_STORAGE_KEY = "qb_monitor_feed_v1";
+const ENTRY_STORAGE_KEY = "qb_monitor_entry_v1";
+
+const FINNHUB_MAP = { "BRK-B": "BRK.B" };
+const FINNHUB_REV = { "BRK.B": "BRK-B" };
 
 const KILL_CRITERIA = {
   TSM: [
@@ -953,10 +1072,17 @@ let uiState = {
   simMode: "live",
   newsFilter: "ALL",
   newsQuery: "",
-  liveBtcOverride: null
+  liveQuotes: {},   // { [tk]: { price, chg_1d_pct, dir, ts } }
+  liveMacro: {},    // { [sym]: { price, chg_1d_pct, ts } }
+  lastLiveTick: null
 };
 let userPos = null; // { custom: bool, peakNav: num, shares: {tk: num}, injected12m: {tk: num} }
 let killAudit = {};
+let feedCfg = { mode: "eod", finnhubKey: "", useWs: true, workerUrl: "", pollSec: 10 };
+let entryState = { open: false, deployed: false, seedNav: 30000, pace: "cautious", checked: {} };
+let pollTimer = null;
+let finnhubWs = null;
+let wsRepaintPending = false;
 
 const fmtUSD = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtUSD0 = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
@@ -994,16 +1120,25 @@ function loadLocalState() {
   } catch {
     killAudit = {};
   }
+  try {
+    const fc = JSON.parse(localStorage.getItem(FEED_STORAGE_KEY) || "null");
+    if (fc && fc.mode) feedCfg = { ...feedCfg, ...fc };
+  } catch {}
+  try {
+    const es = JSON.parse(localStorage.getItem(ENTRY_STORAGE_KEY) || "null");
+    if (es) entryState = { ...entryState, ...es };
+  } catch {}
 }
 
-// Apply optional stress-preview overrides WITHOUT touching userPos
+// Apply optional live stream overrides + stress-preview overrides WITHOUT touching userPos
 function getEffectiveSnapshot() {
   const baseHoldings = SNAP.holdings.map(h => {
-    const copy = { ...h, cb_reasons: [...(h.cb_reasons || [])] };
-    if (uiState.liveBtcOverride && copy.tk === "IBIT") {
-      const ratio = uiState.liveBtcOverride.ratio;
-      copy.price = Number((copy.price * ratio).toFixed(2));
-      copy.chg_1d_pct = Number(((copy.chg_1d_pct || 0) + (ratio - 1) * 100).toFixed(2));
+    const copy = { ...h, cb_reasons: [...(h.cb_reasons || [])], tickDir: "" };
+    const lq = uiState.liveQuotes[copy.tk];
+    if (lq && lq.price > 0) {
+      copy.price = lq.price;
+      if (lq.chg_1d_pct != null) copy.chg_1d_pct = lq.chg_1d_pct;
+      copy.tickDir = lq.dir || "";
     }
     return copy;
   });
@@ -1297,9 +1432,10 @@ function renderPulseTape() {
     if (!q) return;
     let px = q.price;
     let chg = q.chg_1d_pct;
-    if (k === "BTC-USD" && uiState.liveBtcOverride) {
-      px = uiState.liveBtcOverride.spot;
-      chg = ((px / q.price - 1) * 100) + (q.chg_1d_pct || 0);
+    const lm = uiState.liveMacro[k];
+    if (lm && lm.price > 0) {
+      px = lm.price;
+      if (lm.chg_1d_pct != null) chg = lm.chg_1d_pct;
     }
     const pxStr = q.unit === "$" ? (px >= 1000 ? "$" + Math.round(px).toLocaleString("en-US") : "$" + px.toFixed(2))
       : (q.unit === "%" ? px.toFixed(2) + "%" : px.toFixed(2));
@@ -1322,14 +1458,21 @@ function renderPulseTape() {
 }
 
 function renderCommandAndKpis(model) {
+  const liveTag = uiState.lastLiveTick
+    ? ` &bull; <span style="color:var(--green);font-weight:700;">Live Tick ${uiState.lastLiveTick}</span>`
+    : "";
   document.getElementById("feedTimestamp").innerHTML =
-    `Market Close: <strong>${SNAP.market_as_of}</strong> &bull; Built ${SNAP.generated_at_utc}` +
-    (uiState.liveBtcOverride ? ` &bull; <span style="color:var(--green);font-weight:700;">BTC Spot Synced ${uiState.liveBtcOverride.time}</span>` : "");
-  document.getElementById("posModeLabel").innerHTML = userPos.custom
-    ? `Mode: <strong style="color:var(--teal);">Custom Private Positions</strong> (Saved locally in browser)`
-    : `Mode: <strong>${fmtUSD0(userPos.peakNav)} Public Model</strong> (<a href="#" id="inlineEditLink">enter your real shares</a>)`;
+    `Market Close: <strong>${SNAP.market_as_of}</strong> &bull; Built ${SNAP.generated_at_utc}${liveTag}`;
+  const entryPrompt = (!entryState.open && !entryState.deployed)
+    ? ` &bull; <a href="#" id="inlineEntryLink" style="color:var(--oxford);font-weight:600;">Building from cash? Open Entry Planner &rarr;</a>`
+    : "";
+  document.getElementById("posModeLabel").innerHTML = (userPos.custom
+    ? `Mode: <strong style="color:var(--teal);">Custom Private Positions</strong> (Browser local)`
+    : `Mode: <strong>${fmtUSD0(userPos.peakNav)} Public Model</strong> (<a href="#" id="inlineEditLink">enter your shares</a>)`) + entryPrompt;
   const inlineEdit = document.getElementById("inlineEditLink");
   if (inlineEdit) inlineEdit.addEventListener("click", (e) => { e.preventDefault(); openPosModal(); });
+  const inlineEntry = document.getElementById("inlineEntryLink");
+  if (inlineEntry) inlineEntry.addEventListener("click", (e) => { e.preventDefault(); toggleEntryDesk(true); });
 
   // Top Alert Badge
   const badge = document.getElementById("topAlertBadge");
@@ -1457,9 +1600,10 @@ function renderHoldingsTable(model) {
         ? `<span class="pill pill-crimson" title="${r.cbReasons.join('; ')}">TRIPPED</span>`
         : `<span class="pill pill-green">CLEAR</span>`;
 
+    const tickCls = r.tickDir === "up" ? "tick-up" : r.tickDir === "dn" ? "tick-dn" : "";
     html += `<tr class="holding-row ${r.tk === uiState.selectedTk ? 'selected' : ''}" data-tk="${r.tk}">
       <td><span class="tk-cell">${dispTk}</span><span class="tk-sub">${subTk}</span></td>
-      <td class="num"><strong>$${r.price.toFixed(2)}</strong><span class="tk-sub">${fmtUSD0(r.value)}</span></td>
+      <td class="num ${tickCls}"><strong>$${r.price.toFixed(2)}</strong><span class="tk-sub">${fmtUSD0(r.value)}</span></td>
       <td class="num ${chgClass(r.chg_1d_pct)}">${fmtPct(r.chg_1d_pct)}</td>
       <td class="num ${r.rel_63d_vs_schg_pct <= -25 ? 'chg-neg' : chgClass(r.rel_63d_vs_schg_pct)}">${r.tk === "SCHG" ? "Bench" : fmtPct(r.rel_63d_vs_schg_pct, 1)}</td>
       <td class="num">
@@ -1596,13 +1740,19 @@ function renderChartDesk(model) {
     </div>
 
     ${h.is_alpha ? `
-      <div style="padding:9px 11px;background:${h.cbActive ? 'var(--crimson-soft)' : 'var(--green-soft)'};border:1px solid var(--border);font-size:11.6px;">
+      <div style="margin-top:auto;padding:9px 11px;background:${h.cbActive ? 'var(--crimson-soft)' : 'var(--green-soft)'};border:1px solid var(--border);font-size:11.6px;">
         <strong>Rule 2 Circuit-Breaker Telemetry:</strong><br/>
         &bull; Trigger A (63D vs SCHG &le; -25%): <strong>${fmtPct(h.rel_63d_vs_schg_pct, 1)}</strong> (${h.rel_63d_vs_schg_pct <= -25 ? "TRIPPED" : "Pass"})<br/>
         &bull; Trigger B (Death Cross): <strong>${h.death_cross ? "TRIPPED" : "Pass"}</strong> (SMA50 $${h.sma50} / SMA200 $${h.sma200})<br/>
         &bull; Trigger C (12m Injected &ge; 2% NAV): <strong>${fmtUSD0(h.injUsd)}</strong> (${h.injUsd >= model.totalNav * 0.02 ? "TRIPPED" : "Pass"})
-      </div>` : ""}
+      </div>` : `<div style="margin-top:auto;padding:9px 11px;background:var(--surface-tint);border:1px solid var(--border);font-size:11.6px;color:var(--ink-secondary);"><strong>Non-Alpha Core / Hedge Role:</strong> Exempt from Rule 2 Alpha Circuit Breakers; governed strictly by &plusmn;25% drift bands &amp; Rule 3 SGOV rails.</div>`}
   `;
+  const srcEl = document.getElementById("chartDeskSource");
+  if (srcEl) {
+    srcEl.textContent = uiState.liveQuotes[h.tk]
+      ? `Live Tick: $${h.price.toFixed(2)} (${uiState.lastLiveTick})`
+      : `Daily Snapshot (${SNAP.market_as_of})`;
+  }
 }
 
 function renderNativeTechnicalChart(h) {
@@ -1929,11 +2079,430 @@ function renderAll() {
   const model = computePortfolioModel();
   renderPulseTape();
   renderCommandAndKpis(model);
+  renderEntryDesk(model);
   renderHoldingsTable(model);
   renderChartDesk(model);
   renderMacroCockpit();
   renderNewsDesk();
   renderKillTracker(model);
+  updateFeedButtonUI();
+}
+
+// ============================================================================
+// OPTIONAL LIFECYCLE MODULE: PHASED INITIAL DEPLOYMENT DESK (100% CASH -> LIVE)
+// ============================================================================
+function toggleEntryDesk(forceOpen) {
+  entryState.open = typeof forceOpen === "boolean" ? forceOpen : !entryState.open;
+  if (entryState.open) entryState.deployed = false;
+  localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
+  renderAll();
+  if (entryState.open) document.getElementById("entryDesk").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function getAlphaEntryAdvice(h) {
+  const ne = (h.fundamentals && h.fundamentals.next_earnings) ? ` (Earn ${h.fundamentals.next_earnings})` : "";
+  if (h.death_cross) {
+    return {
+      cls: "caution", badge: "25% STARTER ONLY", bCls: "pill-crimson",
+      note: `Live Death Cross ($${h.price.toFixed(2)} < SMA50 $${h.sma50} < SMA200 $${h.sma200}). Deploy 25% starter now; hold 75% until earnings verify Kill Criteria${ne} OR Px > $${h.sma50}.`
+    };
+  }
+  if ((h.vs_sma50_pct || 0) < 0 && (h.rsi14 || 50) <= 50) {
+    return {
+      cls: "good", badge: "40% PULLBACK ENTRY", bCls: "pill-green",
+      note: `Constructive dip (${fmtPct(h.vs_sma50_pct, 1)} vs SMA50, RSI ${h.rsi14}). Deploy 40% Tranche 1 now; leg 30% in 2 wks & 30% post-earnings${ne}.`
+    };
+  }
+  if ((h.rsi14 || 50) >= 68) {
+    return {
+      cls: "steady", badge: "30% STAGGERED", bCls: "pill-gold",
+      note: `Extended momentum (RSI ${h.rsi14}, ${fmtPct(h.vs_sma50_pct, 1)} vs SMA50). Start 30% now; wait for pullback toward $${h.sma50} or 2-week spacing for Tranches 2–3${ne}.`
+    };
+  }
+  return {
+    cls: "steady", badge: "40% / 30% / 30%", bCls: "pill-oxford",
+    note: `Healthy uptrend (${fmtPct(h.vs_sma50_pct, 1)} vs SMA50, RSI ${h.rsi14}). Deploy 40% Tranche 1 now; Tranche 2 in 2 weeks; Tranche 3 post-earnings${ne}.`
+  };
+}
+
+function renderEntryDesk(model) {
+  const el = document.getElementById("entryDesk");
+  const toggleBtn = document.getElementById("toggleEntryBtn");
+  toggleBtn.classList.toggle("btn-claret", entryState.open);
+  toggleBtn.classList.toggle("btn-ghost", !entryState.open);
+  toggleBtn.textContent = entryState.open ? "Entry: ON" : "Entry Planner";
+
+  if (!entryState.open) {
+    el.style.display = "none";
+    return;
+  }
+  el.style.display = "block";
+
+  const seed = Math.max(1000, Number(entryState.seedNav) || 30000);
+  const byTk = Object.fromEntries(model.rows.map(r => [r.tk, r]));
+  const btcLbl = uiState.btcVenue === "hkex" ? "9008.HK" : "IBIT";
+  const isCautious = entryState.pace === "cautious";
+
+  // Build 3 actionable deployment waves (sum to 100.0% of seed capital)
+  const waves = isCautious ? [
+    {
+      id: "w1", title: "Wave 1 · Day 1 — Defensive Shield + 40% Equity/BTC Core",
+      timing: "Execute Today (10:00–15:30 ET; HKEX 09:45–15:45 HKT)",
+      note: "10Y yield near 5%: lock 100% of SGOV + BRK-B + GLDM defense immediately, plus initial 40% starter in SCHG, BTC & Alpha-5 (TSM capped at 25% starter due to Death Cross).",
+      allocs: [
+        ["SGOV", 8.0], ["BRK-B", 10.0], ["GLDM", 5.0],
+        ["SCHG", 18.0], ["IBIT", 1.5],
+        ["TSM", 1.75], ["LLY", 2.8], ["HWM", 2.8], ["AMZN", 1.6], ["MSFT", 1.6]
+      ]
+    },
+    {
+      id: "w2", title: "Wave 2 · Weeks 2–3 — Mid-Tranche Pullback / Spacing Add",
+      timing: "Deploy 10–14 trading days after Wave 1 (or on -5% SCHG dip)",
+      note: "Scale SCHG & healthy Alpha-5 names to 70% full weight; add remaining 50% of HKEX BTC; keep TSM second tranche gated on Jan 15 Q4 earnings or SMA50 reclaim.",
+      allocs: [
+        ["SCHG", 13.5], ["IBIT", 1.5],
+        ["TSM", 2.45], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
+      ]
+    },
+    {
+      id: "w3", title: "Wave 3 · Weeks 4–6 — Post-Earnings Final Completion",
+      timing: "After Jan 15–Feb 11 Q4 Earnings & Jan 27 FOMC Confirmation",
+      note: "Complete final 30% of SCHG & Alpha-5 once Q4 earnings verify zero Kill-Criteria breaches (GM/AWS/Azure/IGT) and FOMC rate path is digested.",
+      allocs: [
+        ["SCHG", 13.5],
+        ["TSM", 2.8], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
+      ]
+    }
+  ] : [
+    {
+      id: "w1", title: "Wave 1 · Day 1 — 71% Core Beta, Defense & Alternatives",
+      timing: "Execute Today (Volume IV Institutional Charter)",
+      note: "Eliminate cash drag on structural beta & shields immediately: 100% of SCHG, BRK-B, GLDM, SGOV & BTC, plus 40% Wave-1 starter in Alpha-5 (TSM capped at 25%).",
+      allocs: [
+        ["SCHG", 45.0], ["BRK-B", 10.0], ["GLDM", 5.0], ["IBIT", 3.0], ["SGOV", 8.0],
+        ["TSM", 1.75], ["LLY", 2.8], ["HWM", 2.8], ["AMZN", 1.6], ["MSFT", 1.6]
+      ]
+    },
+    {
+      id: "w2", title: "Wave 2 · Weeks 2–3 — Alpha-5 Mid-Tranche Add",
+      timing: "Deploy in 2 weeks (or earlier on -5% single-stock dip w/o CB)",
+      note: "Bring LLY, HWM, AMZN, MSFT to 70% target weight; add TSM tranche after Jan 15 Q4 earnings verify GM > 53% or price reclaims SMA50.",
+      allocs: [
+        ["TSM", 2.45], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
+      ]
+    },
+    {
+      id: "w3", title: "Wave 3 · Weeks 4–6 — Alpha-5 Final 30% Completion",
+      timing: "Post-Earnings Confirmation (Early Feb 2027)",
+      note: "Complete final 30% of Alpha-5 sleeve after Q4 earnings reports confirm all fundamental Kill Criteria remain PASS.",
+      allocs: [
+        ["TSM", 2.8], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
+      ]
+    }
+  ];
+
+  let pctDone = 0;
+  waves.forEach(w => {
+    w.totalPct = w.allocs.reduce((a, b) => a + b[1], 0);
+    if (entryState.checked[w.id]) pctDone += w.totalPct;
+  });
+
+  const alphas = model.rows.filter(r => r.is_alpha);
+  const radarHtml = alphas.map(a => {
+    const adv = getAlphaEntryAdvice(a);
+    return `<div class="radar-card ${adv.cls}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong style="font-family:var(--font-mono);font-size:13px;">${a.tk} ($${a.price.toFixed(2)})</strong>
+        <span class="pill ${adv.bCls}">${adv.badge}</span>
+      </div>
+      <div style="color:var(--ink-secondary);line-height:1.42;">${adv.note}</div>
+    </div>`;
+  }).join("");
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+      <div>
+        <div class="kicker" style="color:var(--oxford);margin-bottom:3px;">Lifecycle Mode &bull; Empty Cash &rarr; Full Deployment (Hideable Once Complete)</div>
+        <h2 style="font-family:var(--font-serif);font-size:21px;margin:0 0 4px;">Phased Initial Entry Planner (空仓分批建仓向导)</h2>
+        <div style="font-size:12.4px;color:var(--ink-secondary);">
+          Live technical sizing for deploying fresh cash into the 10-asset barbell. Check off waves as fills execute, sync directly into your Live Positions, and hide this module once 100% invested.
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label style="font-size:11.5px;font-weight:700;">Seed Capital ($):
+          <input class="pos-input" id="entrySeedInput" type="number" step="500" min="1000" value="${seed}" />
+        </label>
+        <button class="seg ${isCautious ? 'active' : ''}" id="paceCautiousBtn" type="button">10Y≥5% Cautious (3-Wave)</button>
+        <button class="seg ${!isCautious ? 'active' : ''}" id="paceCharterBtn" type="button">Charter (71% Day 1)</button>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
+      <span><strong>Deployment Progress:</strong> ${pctDone.toFixed(1)}% deployed (${fmtUSD0(seed * pctDone / 100)} of ${fmtUSD0(seed)})</span>
+      <div class="ctrl-group">
+        <button class="btn btn-primary" id="syncWavesToPosBtn" type="button">Sync Checked Waves &rarr; My Live Positions</button>
+        <button class="btn" id="finishDeployBtn" type="button">Mark Fully Deployed &amp; Hide</button>
+      </div>
+    </div>
+    <div class="entry-progress-track"><div class="entry-progress-fill" style="width:${Math.min(100, pctDone)}%;"></div></div>
+
+    <div style="margin-top:12px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);">Live Alpha-5 Entry Timing Radar (Driven by Today's SMA50 / SMA200 / RSI / Earnings)</div>
+    <div class="entry-radar-grid">${radarHtml}</div>
+
+    <div class="entry-wave-grid">
+      ${waves.map(w => {
+        const done = !!entryState.checked[w.id];
+        const waveUsd = seed * w.totalPct / 100;
+        const lines = w.allocs.map(([tk, pct]) => {
+          const r = byTk[tk];
+          const usd = seed * pct / 100;
+          const sh = r && r.price > 0 ? (usd / r.price) : 0;
+          const lbl = tk === "IBIT" ? btcLbl : tk;
+          return `<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;padding:2px 0;border-bottom:1px dashed var(--border);">
+            <span><strong>${lbl}</strong> (${pct.toFixed(2).replace(/\.00$/, "")}%)</span>
+            <span>${fmtUSD0(usd)} · ${tk === "IBIT" && uiState.btcVenue === "hkex" ? "HKEX lots" : sh.toFixed(2) + " sh"}</span>
+          </div>`;
+        }).join("");
+        return `<div class="entry-wave ${done ? 'done' : ''}">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+              <strong style="font-size:12.5px;color:var(--ink);">${w.title}</strong>
+              <span class="pill ${done ? 'pill-green' : 'pill-oxford'}">${w.totalPct.toFixed(1)}% · ${fmtUSD0(waveUsd)}</span>
+            </div>
+            <div style="font-size:11px;font-weight:600;color:var(--teal-dark);margin-bottom:4px;">${w.timing}</div>
+            <div style="font-size:11.3px;color:var(--ink-secondary);margin-bottom:8px;line-height:1.42;">${w.note}</div>
+            <div style="margin-bottom:10px;">${lines}</div>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.8px;font-weight:700;cursor:pointer;padding-top:6px;border-top:1px solid var(--border);">
+            <input type="checkbox" class="wave-chk" data-wid="${w.id}" ${done ? "checked" : ""} /> ${done ? "Executed ✓" : "Mark Wave Executed"}
+          </label>
+        </div>`;
+      }).join("")}
+    </div>
+  `;
+
+  document.getElementById("entrySeedInput").addEventListener("change", (e) => {
+    entryState.seedNav = Math.max(1000, Number(e.target.value) || 30000);
+    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
+    renderEntryDesk(model);
+  });
+  document.getElementById("paceCautiousBtn").addEventListener("click", () => {
+    entryState.pace = "cautious";
+    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
+    renderEntryDesk(model);
+  });
+  document.getElementById("paceCharterBtn").addEventListener("click", () => {
+    entryState.pace = "charter";
+    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
+    renderEntryDesk(model);
+  });
+  el.querySelectorAll(".wave-chk").forEach(chk => {
+    chk.addEventListener("change", () => {
+      entryState.checked[chk.dataset.wid] = chk.checked;
+      localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
+      renderEntryDesk(model);
+    });
+  });
+  document.getElementById("syncWavesToPosBtn").addEventListener("click", () => {
+    const shares = {};
+    const injected12m = {};
+    let deployedUsd = 0;
+    SNAP.holdings.forEach(h => { shares[h.tk] = 0; injected12m[h.tk] = 0; });
+    waves.forEach(w => {
+      if (!entryState.checked[w.id]) return;
+      w.allocs.forEach(([tk, pct]) => {
+        const r = byTk[tk];
+        const usd = seed * pct / 100;
+        if (r && r.price > 0) shares[tk] = Number((shares[tk] + usd / r.price).toFixed(4));
+        deployedUsd += usd;
+      });
+    });
+    // Park undeployed cash temporarily in SGOV so total NAV equals seed capital cleanly
+    const remainingCash = Math.max(0, seed - deployedUsd);
+    const sgovPx = byTk["SGOV"] ? byTk["SGOV"].price : 100.3;
+    shares["SGOV"] = Number((shares["SGOV"] + remainingCash / sgovPx).toFixed(4));
+    userPos = { custom: true, peakNav: seed, shares, injected12m };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
+    renderAll();
+  });
+  document.getElementById("finishDeployBtn").addEventListener("click", () => {
+    entryState.open = false;
+    entryState.deployed = true;
+    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
+    renderAll();
+  });
+}
+
+// ============================================================================
+// REAL-TIME 5-15 SECOND INTRADAY QUOTE ENGINE (COINBASE / FINNHUB / CF WORKER)
+// ============================================================================
+function updateFeedButtonUI() {
+  const dot = document.getElementById("feedDot");
+  const txt = document.getElementById("feedBtnText");
+  if (!dot || !txt) return;
+  if (feedCfg.mode === "eod") {
+    dot.classList.remove("live");
+    txt.textContent = "Live Feed: EOD";
+  } else if (feedCfg.mode === "btc10s") {
+    dot.classList.add("live");
+    txt.textContent = "LIVE: BTC 10s";
+  } else if (feedCfg.mode === "finnhub") {
+    dot.classList.add("live");
+    txt.textContent = feedCfg.useWs ? "LIVE: Finnhub WS" : "LIVE: Finnhub 15s";
+  } else if (feedCfg.mode === "worker") {
+    dot.classList.add("live");
+    txt.textContent = `LIVE: Proxy ${feedCfg.pollSec}s`;
+  }
+}
+
+function recordQuoteTick(tk, newPx, chg1d) {
+  if (!newPx || isNaN(newPx) || newPx <= 0) return;
+  const baseH = SNAP.holdings.find(x => x.tk === tk);
+  const oldPx = (uiState.liveQuotes[tk] && uiState.liveQuotes[tk].price) || (baseH ? baseH.price : newPx);
+  const dir = newPx > oldPx + 0.0001 ? "up" : newPx < oldPx - 0.0001 ? "dn" : "";
+  const prevClose = baseH && baseH.prev_close ? baseH.prev_close : oldPx;
+  const computedChg = chg1d != null ? chg1d : (prevClose > 0 ? ((newPx / prevClose) - 1) * 100 : null);
+  uiState.liveQuotes[tk] = { price: Number(newPx.toFixed(2)), chg_1d_pct: computedChg != null ? Number(computedChg.toFixed(2)) : null, dir };
+  uiState.lastLiveTick = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+async function pollCoinbaseBtc() {
+  try {
+    const r = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot", { cache: "no-store" });
+    const j = await r.json();
+    const spot = Number(j.data.amount);
+    const baseBtc = SNAP.macro_quotes["BTC-USD"] && SNAP.macro_quotes["BTC-USD"].price;
+    const baseIbit = SNAP.holdings.find(x => x.tk === "IBIT");
+    if (spot > 0 && baseBtc > 0) {
+      const ratio = spot / baseBtc;
+      uiState.liveMacro["BTC-USD"] = { price: spot, chg_1d_pct: Number(((ratio - 1) * 100 + (SNAP.macro_quotes["BTC-USD"].chg_1d_pct || 0)).toFixed(2)) };
+      if (baseIbit) recordQuoteTick("IBIT", baseIbit.price * ratio, null);
+      return `BTC $${Math.round(spot).toLocaleString()}`;
+    }
+  } catch (e) {
+    return `BTC error: ${e.message}`;
+  }
+  return null;
+}
+
+async function pollFinnhubOnce() {
+  const key = (feedCfg.finnhubKey || "").trim();
+  if (!key) return "Missing Finnhub API key.";
+  const syms = [...SNAP.holdings.map(h => h.tk), "SPY", "QQQ"];
+  let okCount = 0;
+  await Promise.all(syms.map(async (tk) => {
+    const fhSym = FINNHUB_MAP[tk] || tk;
+    try {
+      const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(fhSym)}&token=${encodeURIComponent(key)}`, { cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d && d.c > 0) {
+        okCount++;
+        if (tk === "SPY" || tk === "QQQ") {
+          uiState.liveMacro[tk] = { price: Number(d.c.toFixed(2)), chg_1d_pct: d.dp != null ? Number(d.dp.toFixed(2)) : null };
+        } else {
+          recordQuoteTick(tk, Number(d.c), d.dp != null ? Number(d.dp) : null);
+        }
+      }
+    } catch {}
+  }));
+  await pollCoinbaseBtc();
+  return `Finnhub synced ${okCount}/${syms.length} symbols at ${uiState.lastLiveTick || "now"}`;
+}
+
+async function pollWorkerOnce() {
+  const baseUrl = (feedCfg.workerUrl || "").trim().replace(/\/$/, "");
+  if (!baseUrl) return "Missing Cloudflare Worker URL.";
+  try {
+    const r = await fetch(baseUrl, { cache: "no-store" });
+    if (!r.ok) return `Worker HTTP ${r.status}`;
+    const data = await r.json();
+    const quotes = data.quotes || {};
+    let n = 0;
+    Object.entries(quotes).forEach(([sym, q]) => {
+      if (!q || !q.price) return;
+      n++;
+      if (SNAP.holdings.some(h => h.tk === sym)) {
+        recordQuoteTick(sym, Number(q.price), q.chg_1d_pct != null ? Number(q.chg_1d_pct) : null);
+      }
+      if (SNAP.macro_quotes && SNAP.macro_quotes[sym]) {
+        uiState.liveMacro[sym] = { price: Number(q.price), chg_1d_pct: q.chg_1d_pct };
+      }
+    });
+    return `Worker synced ${n} symbols at ${uiState.lastLiveTick || "now"}`;
+  } catch (e) {
+    return `Worker error: ${e.message}`;
+  }
+}
+
+function stopLiveFeeds() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  if (finnhubWs) { try { finnhubWs.close(); } catch {} finnhubWs = null; }
+}
+
+function startLiveFeeds() {
+  stopLiveFeeds();
+  updateFeedButtonUI();
+  if (feedCfg.mode === "eod") return;
+
+  if (feedCfg.mode === "btc10s") {
+    pollCoinbaseBtc().then(() => renderAll());
+    pollTimer = setInterval(async () => {
+      await pollCoinbaseBtc();
+      renderAll();
+    }, 10000);
+  } else if (feedCfg.mode === "finnhub" && feedCfg.finnhubKey) {
+    pollFinnhubOnce().then(() => renderAll());
+    if (feedCfg.useWs) {
+      try {
+        finnhubWs = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(feedCfg.finnhubKey.trim())}`);
+        finnhubWs.addEventListener("open", () => {
+          [...SNAP.holdings.map(h => h.tk), "SPY", "QQQ"].forEach(tk => {
+            finnhubWs.send(JSON.stringify({ type: "subscribe", symbol: FINNHUB_MAP[tk] || tk }));
+          });
+        });
+        finnhubWs.addEventListener("message", (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === "trade" && Array.isArray(msg.data)) {
+              msg.data.forEach(tr => {
+                const tk = FINNHUB_REV[tr.s] || tr.s;
+                if (tk === "SPY" || tk === "QQQ") {
+                  const base = SNAP.macro_quotes[tk];
+                  const prev = base ? base.price / (1 + (base.chg_1d_pct || 0) / 100) : tr.p;
+                  uiState.liveMacro[tk] = { price: Number(tr.p.toFixed(2)), chg_1d_pct: Number(((tr.p / prev - 1) * 100).toFixed(2)) };
+                } else if (SNAP.holdings.some(h => h.tk === tk)) {
+                  recordQuoteTick(tk, Number(tr.p), null);
+                }
+              });
+              if (!wsRepaintPending) {
+                wsRepaintPending = true;
+                setTimeout(() => { wsRepaintPending = false; renderAll(); }, 2000);
+              }
+            }
+          } catch {}
+        });
+      } catch {}
+      // Keep BTC fresh every 10s alongside WebSocket
+      pollTimer = setInterval(async () => { await pollCoinbaseBtc(); renderAll(); }, 10000);
+    } else {
+      pollTimer = setInterval(async () => { await pollFinnhubOnce(); renderAll(); }, 15000);
+    }
+  } else if (feedCfg.mode === "worker" && feedCfg.workerUrl) {
+    pollWorkerOnce().then(() => renderAll());
+    const ms = Math.max(5, Number(feedCfg.pollSec) || 10) * 1000;
+    pollTimer = setInterval(async () => { await pollWorkerOnce(); renderAll(); }, ms);
+  }
+}
+
+function openFeedModal() {
+  document.querySelectorAll('input[name="feedMode"]').forEach(r => { r.checked = (r.value === feedCfg.mode); });
+  document.getElementById("finnhubKeyInput").value = feedCfg.finnhubKey || "";
+  document.getElementById("finnhubWsCheck").checked = feedCfg.useWs !== false;
+  document.getElementById("workerUrlInput").value = feedCfg.workerUrl || "";
+  document.getElementById("pollSecSelect").value = String(feedCfg.pollSec || 10);
+  document.getElementById("feedTestLog").textContent = uiState.lastLiveTick ? `Last live update: ${uiState.lastLiveTick}` : "";
+  document.getElementById("feedModal").classList.add("open");
 }
 
 // ============================================================================
@@ -1987,28 +2556,39 @@ document.getElementById("newsSearch").addEventListener("input", (e) => {
   renderNewsDesk();
 });
 
-// Live Coinbase 24/7 BTC Spot Sync
-document.getElementById("syncBtcBtn").addEventListener("click", async () => {
-  const btn = document.getElementById("syncBtcBtn");
-  btn.textContent = "Syncing...";
-  try {
-    const r = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot");
-    const j = await r.json();
-    const spot = Number(j.data.amount);
-    const baseBtc = SNAP.macro_quotes["BTC-USD"].price;
-    if (spot > 0 && baseBtc > 0) {
-      uiState.liveBtcOverride = {
-        spot,
-        ratio: spot / baseBtc,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-      renderAll();
-      btn.textContent = `BTC $${Math.round(spot).toLocaleString()}`;
-    }
-  } catch {
-    btn.textContent = "BTC Sync N/A";
-    setTimeout(() => { btn.textContent = "Sync BTC"; }, 2200);
-  }
+// Entry Planner & Live Feed modal wiring
+document.getElementById("toggleEntryBtn").addEventListener("click", () => toggleEntryDesk());
+document.getElementById("liveFeedBtn").addEventListener("click", openFeedModal);
+document.getElementById("closeFeedModal").addEventListener("click", () => document.getElementById("feedModal").classList.remove("open"));
+document.getElementById("feedModal").addEventListener("click", (e) => {
+  if (e.target.id === "feedModal") document.getElementById("feedModal").classList.remove("open");
+});
+document.getElementById("saveFeedBtn").addEventListener("click", () => {
+  const sel = document.querySelector('input[name="feedMode"]:checked');
+  feedCfg = {
+    mode: sel ? sel.value : "eod",
+    finnhubKey: document.getElementById("finnhubKeyInput").value.trim(),
+    useWs: document.getElementById("finnhubWsCheck").checked,
+    workerUrl: document.getElementById("workerUrlInput").value.trim(),
+    pollSec: Number(document.getElementById("pollSecSelect").value) || 10
+  };
+  localStorage.setItem(FEED_STORAGE_KEY, JSON.stringify(feedCfg));
+  document.getElementById("feedModal").classList.remove("open");
+  startLiveFeeds();
+});
+document.getElementById("pollNowBtn").addEventListener("click", async () => {
+  const log = document.getElementById("feedTestLog");
+  const sel = document.querySelector('input[name="feedMode"]:checked');
+  const m = sel ? sel.value : "btc10s";
+  feedCfg.finnhubKey = document.getElementById("finnhubKeyInput").value.trim();
+  feedCfg.workerUrl = document.getElementById("workerUrlInput").value.trim();
+  log.textContent = "Polling live quotes...";
+  let msg = "";
+  if (m === "finnhub") msg = await pollFinnhubOnce();
+  else if (m === "worker") msg = await pollWorkerOnce();
+  else msg = (await pollCoinbaseBtc()) || "Snapshot active";
+  log.textContent = msg;
+  renderAll();
 });
 
 // Modal wiring
@@ -2094,7 +2674,9 @@ async function boot() {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     SNAP = await resp.json();
     loadLocalState();
+    if (new URLSearchParams(window.location.search).get("entry") === "1") entryState.open = true;
     renderAll();
+    startLiveFeeds();
   } catch (err) {
     const b = document.getElementById("loadErrorBanner");
     b.style.display = "block";

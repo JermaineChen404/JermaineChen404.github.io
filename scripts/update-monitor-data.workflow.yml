@@ -2,9 +2,10 @@ name: Update portfolio monitor data
 
 on:
   schedule:
-    # Weekdays after US market close (21:45 UTC) and after HKEX close (09:15 UTC)
-    - cron: '45 21 * * 1-5'
+    # Weekdays: HKEX Close (09:15 UTC / 17:15 HKT), US Pre-Market (13:30 UTC / 08:30 ET), US Post-Market (21:45 UTC / 16:45 ET)
     - cron: '15 9 * * 1-5'
+    - cron: '30 13 * * 1-5'
+    - cron: '45 21 * * 1-5'
   workflow_dispatch:
 
 permissions:

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Cincinnati’s payroll, read in four views · Chen Hejian</title>
-<meta name="description" content="A Tableau case study of pay concentration, role structure, and representation in the City of Cincinnati’s public workforce, with four interactive views, data notes, and findings.">
+<title>Selected work · Chen Hejian</title>
+<meta name="description" content="Selected projects by Chen Hejian (Jermaine): The 10-Asset Quantamental Barbell portfolio engineering dossier, live monitoring terminal, and Tableau workforce analytics case study.">
 <meta name="theme-color" content="#fff1e5">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cincinnati’s payroll, read in four views · Chen Hejian">
-<meta property="og:description" content="A Tableau case study of pay concentration, role structure, and representation in the City of Cincinnati’s public workforce, with four interactive views, data notes, and findings.">
+<meta property="og:title" content="Selected work · Chen Hejian">
+<meta property="og:description" content="Lead quantitative portfolio research, live monitoring terminal, and visual analytics case studies.">
 <meta property="og:site_name" content="Chen Hejian — Academic notebook">
 <meta property="og:url" content="https://jermainechen404.github.io/projects/">
 <link rel="canonical" href="https://jermainechen404.github.io/projects/">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://jermainechen404.github.io/projects/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css?v=4555f9ce84">
-<link rel="stylesheet" href="/assets/styles.css?v=20261224">
+<link rel="stylesheet" href="/assets/styles.css?v=20261224b">
 <script defer src="/assets/site.js?v=4555f9ce84"></script>
 </head>
 <body data-page="projects">
@@ -48,140 +48,120 @@
     </div>
   </nav>
 </header>
+
 <main id="main">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="sep" aria-hidden="true">/</span>
-      <span aria-current="page">Selected work</span>
+      <span aria-current="page">Projects</span>
     </nav>
-    <nav class="project-index-strip" aria-label="Selected work directory">
-      <a class="project-index-card" href="/projects/" aria-current="page">
-        <span class="project-index-kicker">01 · Data visualisation</span>
-        <span class="project-index-title">Cincinnati’s payroll in four views</span>
-        <span class="project-index-meta">On this page · Tableau Public</span>
-      </a>
-      <a class="project-index-card" href="/projects/quantamental-barbell/">
-        <span class="project-index-kicker">02 · Research dossier</span>
-        <span class="project-index-title">The 10-asset quantamental barbell</span>
-        <span class="project-index-meta">Interactive dossier &amp; 31-page PDF →</span>
-      </a>
-      <a class="project-index-card" href="/projects/quantamental-barbell/monitor/">
-        <span class="project-index-kicker">03 · Operations terminal</span>
-        <span class="project-index-title">Live portfolio monitor &amp; alerts</span>
-        <span class="project-index-meta">Quotes, macro, news &amp; rebalance signals →</span>
-      </a>
-    </nav>
-    <header class="article-head">
-      <p class="kicker">Selected work · Data visualisation</p>
-      <div class="page-head-grid" style="align-items: start;">
+
+    <header class="page-head">
+      <p class="kicker">Selected work · Projects index</p>
+      <div class="page-head-grid">
         <div>
-          <h1>Cincinnati’s payroll, read in four views.</h1>
-          <p class="standfirst">A Tableau case study of pay concentration, role structure, and representation in the City of Cincinnati’s public workforce.</p>
-          <div class="article-actions">
-            <a class="btn" href="#live-dashboard">Try the live dashboard <span class="go" aria-hidden="true">↓</span></a>
-            <a class="textlink" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open full screen <span aria-hidden="true">↗</span></a>
-          </div>
+          <h1>Selected work.</h1>
+          <p class="standfirst">Independent projects across quantitative portfolio engineering, primary-source equity research, and visual data analytics. Lead work sits first; companion tools and earlier studies follow below.</p>
         </div>
-        <div class="article-head-side">
-          <section class="takeaways-panel" id="takeaways" aria-labelledby="takeaways-title">
-            <p class="kicker">What I took from it</p>
-            <h2 id="takeaways-title">From question to interface.</h2>
-            <h3>Skills demonstrated</h3>
-            <ul><li>Turning business questions into dashboard-ready analytical views.</li><li>Building interactive Tableau components: parameters, table calculations, and clustering.</li><li>Designing visuals that balance readability with analytical depth.</li><li>Communicating findings for hiring, compensation, and workforce planning decisions.</li></ul>
-            <p class="footnote-small">Data note: dashboard inputs come from the City of Cincinnati Open Data portal. All filters, calculations, and aggregations are transformations of that dataset. Source data and chart snapshots are used for study and portfolio presentation.</p>
-          </section>
-          <dl class="article-meta"><div><dt>Project</dt><dd>Tableau Payroll Visual Analytics</dd></div><div><dt>Tools</dt><dd>Tableau · calculated fields · parameters · clustering</dd></div><div><dt>Data</dt><dd>City of Cincinnati Open Data</dd></div><div><dt>Format</dt><dd>Interactive dashboard &amp; written case study</dd></div></dl>
-        </div>
+        <dl class="article-meta" style="margin:0;">
+          <div><dt>Lead focus</dt><dd>Quantamental portfolio engineering &amp; risk architecture</dd></div>
+          <div><dt>Published</dt><dd>2 core projects · 1 live operations terminal</dd></div>
+          <div><dt>Stack</dt><dd>Python · XeLaTeX · Static Web · Tableau Public</dd></div>
+        </dl>
       </div>
     </header>
 
-    <div class="article-body">
-      <div class="article-layout">
-        <article class="article-main">
-          <section class="article-section" id="question">
-            <p class="kicker">01 · The question</p>
-            <h2>Where does the money go, and who does the work?</h2>
-            <p class="lede-large">How can payroll, role structure, and diversity metrics be visualised so leaders can quickly identify pay concentration, demographic composition, and tenure-based role segmentation?</p>
-          </section>
-
-          <section class="article-section" id="data">
-            <p class="kicker">02 · The data</p>
-            <h2>A public payroll, read as a workforce.</h2>
-            <p>The dashboard uses the City of Cincinnati’s open payroll data: employee pay and workforce records covering location, department, job title, age range, gender, race, annual salary, and hire date.</p><p>Preparation included standardising category labels, building calculated fields for tenure and parameter-driven metric selection, and filtering to departments with enough representation for analysis. Every filter, calculation, and aggregation in Tableau is a transformation of that one official dataset.</p>
-            <p>Data source: <a href="https://data.cincinnati-oh.gov/Efficient-Service-Delivery/City-of-Cincinnati-Employees-w-Salaries/wmj4-ygbf/about_data" target="_blank" rel="noreferrer">City of Cincinnati Employees w Salaries <span aria-hidden="true">↗</span></a></p>
-          </section>
-
-          <section class="article-section" id="findings">
-            <p class="kicker">03 · What stands out</p>
-            <h2>Four patterns to carry into the dashboard.</h2>
-            <div class="insight-grid"><div class="insight"><span class="n">01</span><p>Compensation concentration is not evenly distributed across locations and roles.</p></div><div class="insight"><span class="n">02</span><p>Payroll share by age and gender can diverge from headcount distribution, which is useful for equity review.</p></div><div class="insight"><span class="n">03</span><p>The diversity picture changes depending on whether the lens is pay level or employee count, so parameter switching is essential.</p></div><div class="insight"><span class="n">04</span><p>Tenure and salary clusters provide a compact view of workforce strata from entry-level roles to leadership.</p></div></div>
-          </section>
-
-          <section class="article-section" id="walkthrough">
-            <p class="kicker">04 · Dashboard walkthrough</p>
-            <h2>Four views, one question at a time.</h2>
-            <div class="view-block" id="view-1"><h3>01 · Treemap: top-paying roles by location</h3><p>The treemap answers where pay is concentrated. The top five city locations are chosen by employee count; within each location, the three job titles with the highest average annual salary are shown. Box size encodes average salary and colour distinguishes location.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-treemap.png" alt="Tableau treemap of the highest-paid jobs in major Cincinnati locations, with box area showing average salary and colour showing location." width="1770" height="1048" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 01 · Treemap: highest-paid jobs by location</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Top five city locations by employee count; within each location, the three job titles with the highest average annual salary.</li><li>Box size encodes average salary; colour distinguishes location.</li><li>Decision support: quickly identifies where compensation is concentrated and which roles drive high payroll in each major location.</li></ul></div><div class="view-block" id="view-2"><h3>02 · Bar chart: payroll share and composition by age &amp; gender</h3><p>The bar chart splits total annual payroll by age range and sets gender side by side within each group. A reference line marks average payroll per age group, and labels use a percent-of-total table calculation.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-bars.png" alt="Tableau bar chart of annual payroll by age range and gender, with a reference line for average payroll." width="1562" height="838" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 02 · Bar chart: payroll composition by age and gender</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Total annual payroll, in millions, by age range.</li><li>Side-by-side bars split by gender; a reference line marks average payroll per age group.</li><li>Labels use a percent-of-total table calculation to show each bar’s share of total city payroll.</li><li>Decision support: reveals payroll composition across demographics and flags age-gender segments with outsized payroll share.</li></ul></div><div class="view-block" id="view-3"><h3>03 · Highlight table: representation in high-paying departments</h3><p>The highlight table crosses department with race, with cell colour driven by a parameterised metric. Readers can switch between average salary, median salary, and employee count, and restrict the view to departments with at least five employees among the five highest-paying departments.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-heatmap.png" alt="Tableau highlight table of average salary by department and race, with darker cells representing higher values." width="1780" height="470" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 03 · Highlight table: representation in high-paying departments</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Heatmap crossing department and race, with cell colour controlled by a parameterised metric.</li><li>Parameter options: average salary, median salary, employee count.</li><li>Filters keep departments with at least five employees and restrict the view to the top five departments by average salary.</li><li>Decision support: lets users switch analytical lens instantly and assess representation in high-paying departments.</li></ul></div><div class="view-block" id="view-4"><h3>04 · Scatter plot: tenure and salary segmentation</h3><p>Each point in the scatter plot is a job title. The x-axis is average years of service, calculated from hire date; the y-axis is average annual salary. Four clusters mark different career stages and pay bands.</p><figure class="figure"><div class="chart-frame"><img src="/assets/images/tableau-scatter.png" alt="Tableau scatter plot showing four tenure and salary clusters." width="1810" height="1110" loading="lazy" decoding="async"></div><figcaption><span class="fig-label">Fig. 04 · Scatter plot: tenure and salary segmentation</span><span>Cincinnati Open Data · Tableau Public</span></figcaption></figure><ul><li>Each point represents a job title. X-axis: average years of service, calculated from hire date. Y-axis: average annual salary.</li><li>Clusters: 1 Senior / Supervisory; 2 Entry-Level Roles; 3 Skilled / Mid-Career; 4 Executive / Leadership.</li><li>Decision support: segments workforce roles by compensation and tenure profile for targeted workforce planning.</li></ul></div>
-          </section>
-
-        </article>
-
-        <aside class="article-aside" aria-label="On this page">
-          <div class="aside-live">
-            <h2>Open the full dashboard</h2>
-            <p>View the complete dashboard on Tableau Public for a larger canvas.</p>
-            <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open on Tableau Public <span class="go" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="aside-card">
-            <h2>On this page</h2>
-            <ol class="aside-nav"><li><a href="#question"><span class="n">01</span><span>The question</span></a></li><li><a href="#data"><span class="n">02</span><span>The data</span></a></li><li><a href="#findings"><span class="n">03</span><span>What stands out</span></a></li><li><a href="#walkthrough"><span class="n">04</span><span>Walkthrough</span></a></li><li><a href="#live-dashboard"><span class="n">05</span><span>Live dashboard</span></a></li></ol>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <section class="live-dashboard" id="live-dashboard" aria-labelledby="live-title">
-      <p class="kicker">05 · Live dashboard</p>
-      <div class="live-head-grid">
-        <h2 id="live-title">Read the payroll yourself.</h2>
-        <p class="live-intro">The dashboard is embedded from Tableau Public. Use the tabs to move between the four views, change the metric in the highlight table, and hover marks for details.</p>
-      </div>
-      <div class="live-stage-frame">
-        <div class="live-stage" id="tableau-stage">
-          <iframe class="tableau-frame" data-tableau src="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes&amp;:tabs=yes" title="Cincinnati Workforce Analytics Dashboard — interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </div>
-      <div class="chart-meta live-meta"><span>Interactive · Tableau Public</span><span class="num">Cincinnati Open Data</span></div>
-      <aside class="live-guide" aria-labelledby="live-guide-title">
-        <div class="live-guide-head">
-          <p class="live-guide-label">How to interact</p>
-          <h3 id="live-guide-title">Four views, one dataset.</h3>
-        </div>
-        <ol class="live-steps"><li><span class="n">01</span><span>Use the tabs at the top to switch from the full dashboard to the treemap, bar chart, highlight table or scatter plot.</span></li><li><span class="n">02</span><span>In the highlight table, open Select Metric to switch between average salary, median salary and employee count.</span></li><li><span class="n">03</span><span>Hover marks for tooltips; the Tableau bar at the bottom provides undo, revert, download and share controls.</span></li><li><span class="n">04</span><span>For a larger canvas, open the full dashboard on Tableau Public.</span></li></ol>
-        <div class="live-guide-actions">
-          <a class="btn" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open full screen on Tableau Public <span class="go" aria-hidden="true">↗</span></a>
-          <p class="live-fallback">The embedded dashboard may take a few seconds to load; if it does not appear, <a href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">open it on Tableau Public in a new tab <span aria-hidden="true">↗</span></a>.</p>
-        </div>
-      </aside>
-    </section>
-
-    <section class="work" id="more" aria-labelledby="more-title">
-      <div class="work-label">More selected work</div>
-      <div class="work-grid">
-        <div class="work-copy">
-          <p class="kicker">Portfolio engineering · Research</p>
-          <h2 id="more-title">The 10-asset quantamental barbell.</h2>
-          <p>After-tax risk budgeting, factor decomposition, 5,000-path stress tests, five buy-side equity initiations and mechanical circuit-breaker governance, modelled on a <strong>$30,000</strong> hypothetical portfolio.</p>
-          <div class="work-links">
-            <a class="textlink" href="/projects/quantamental-barbell/">Open the research dossier <span aria-hidden="true">→</span></a>
-            <a class="textlink" href="/projects/quantamental-barbell/monitor/">Open live monitor <span aria-hidden="true">→</span></a>
-            <a class="textlink textlink--plain" href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+    <!-- Featured Lead Project -->
+    <section class="hub-lead" id="featured" aria-labelledby="featured-title">
+      <div class="hub-lead-grid">
+        <div class="hub-lead-copy">
+          <p class="kicker">Featured project · Quantamental portfolio engineering</p>
+          <h2 id="featured-title">The 10-asset quantamental barbell.</h2>
+          <p class="hub-dek">
+            A six-phase quantitative risk engineering and primary-source buy-side equity research case study—combining non-US dividend withholding optimization, Ledoit-Wolf shrinkage risk budgeting, Hidden Markov macro regimes, 5,000-path block bootstraps, five standalone equity initiations (<code>TSM</code>, <code>LLY</code>, <code>HWM</code>, <code>AMZN</code>, <code>MSFT</code>), and mechanical circuit-breaker governance on a standardized <strong>$30,000</strong> hypothetical model portfolio.
+          </p>
+          <dl class="hub-metrics">
+            <div class="hub-metric"><dt>After-tax CAGR</dt><dd>21.15%</dd></div>
+            <div class="hub-metric"><dt>Max drawdown</dt><dd>-27.66%</dd></div>
+            <div class="hub-metric"><dt>2022 bear saved</dt><dd>+1,060 bp</dd></div>
+            <div class="hub-metric"><dt>Monograph</dt><dd>31-p PDF</dd></div>
+          </dl>
+          <div class="hub-actions">
+            <a class="btn" href="/projects/quantamental-barbell/">Open research dossier <span class="go" aria-hidden="true">→</span></a>
+            <a class="btn btn--quiet" href="/projects/quantamental-barbell/monitor/">Open live monitor <span class="go" aria-hidden="true">→</span></a>
+            <a class="textlink" href="/projects/quantamental-barbell/Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">31-page PDF <span aria-hidden="true">↓</span></a>
+            <a class="textlink textlink--plain" href="https://github.com/JermaineChen404/quantamental-barbell-portfolio" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div>
-          <div class="chart-frame"><img src="/assets/images/quantamental-risk-xray.png" alt="Four-panel risk x-ray of the ten-asset model portfolio: cumulative wealth, risk contribution, sector exposure and factor loadings." width="1800" height="1192" loading="lazy" decoding="async"></div>
-          <div class="chart-meta"><span>Fig. 05 · Unified risk x-ray</span><span class="num">$30,000 model NAV · 300-DPI pipeline</span></div>
+          <div class="chart-frame">
+            <a href="/projects/quantamental-barbell/">
+              <img src="/assets/images/quantamental-risk-xray.png" alt="Four-panel risk x-ray of the ten-asset model portfolio: cumulative wealth, risk contribution, sector exposure and factor loadings." width="1800" height="1192">
+            </a>
+          </div>
+          <div class="chart-meta"><span>Fig. 01 · Unified 10-asset risk x-ray</span><span class="num">$30,000 model NAV · 300-DPI pipeline</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- Scalable More Selected Work Grid -->
+    <section class="projects-archive" id="more" aria-labelledby="archive-title">
+      <div class="work-label" id="archive-title">More selected work</div>
+      <div class="projects-archive-grid">
+
+        <article class="project-card">
+          <div>
+            <div class="project-card-top">
+              <span class="kicker" style="margin:0;">Data visualisation · Tableau Public</span>
+              <span class="project-card-num">02</span>
+            </div>
+            <h3>Cincinnati’s payroll, read in four views.</h3>
+            <p>Pay concentration, role structure, and demographic representation in the City of Cincinnati’s public workforce, explored through a four-view interactive Tableau dashboard and written case study.</p>
+            <div class="project-card-thumb">
+              <a href="/projects/cincinnati-payroll/">
+                <img src="/assets/images/tableau-scatter.png" alt="Scatter plot of average annual salary against average years of service across four workforce clusters." width="1810" height="1110" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <div class="project-card-tags">
+              <span class="project-tag">Tableau</span>
+              <span class="project-tag">Clustering</span>
+              <span class="project-tag">Public Payroll</span>
+              <span class="project-tag">Interactive Embed</span>
+            </div>
+          </div>
+          <div class="project-card-foot">
+            <a class="textlink" href="/projects/cincinnati-payroll/">Read the case study <span aria-hidden="true">→</span></a>
+            <a class="textlink textlink--plain" href="https://public.tableau.com/views/isom3330_project_2/CincinnatiWorkforceAnalyticsDashboard?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noreferrer">Open on Tableau Public <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-card-top">
+              <span class="kicker" style="margin:0;">Portfolio operations · Live web terminal</span>
+              <span class="project-card-num">01B</span>
+            </div>
+            <h3>Live portfolio monitor &amp; rebalance desk.</h3>
+            <p>Companion daily execution terminal for the 10-asset barbell: live quotes with optional 10-second intraday streaming, SMA50/SMA200 &amp; 63D relative charts, US yield curve, FRED macro prints, RSS news, mechanical Buy/Trim/Circuit-Breaker alerts, and an optional Phased Entry Wizard.</p>
+            <div class="project-card-thumb">
+              <a href="/projects/quantamental-barbell/monitor/">
+                <img src="/projects/quantamental-barbell/figures/21_phase6_live_governance_os.png" alt="Unified live governance operating system showing drift bands, circuit-breaker protection and cash rails." decoding="async">
+              </a>
+            </div>
+            <div class="project-card-tags">
+              <span class="project-tag">10s Intraday Feed</span>
+              <span class="project-tag">Rebalance Alerts</span>
+              <span class="project-tag">Yield Curve &amp; News</span>
+              <span class="project-tag">Local Positions</span>
+            </div>
+          </div>
+          <div class="project-card-foot">
+            <a class="textlink" href="/projects/quantamental-barbell/monitor/">Open live monitor <span aria-hidden="true">→</span></a>
+            <a class="textlink textlink--plain" href="/projects/quantamental-barbell/">Research methodology <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
       </div>
     </section>
   </div>
@@ -205,7 +185,7 @@
       </div>
       <div class="footer-col">
         <h2>Colophon</h2>
-        <p>Static HTML, CSS and JavaScript. Set in Newsreader and Libre Franklin. No first-party analytics or trackers; the embedded Tableau view is served by Tableau Public.</p>
+        <p>Static HTML, CSS and JavaScript. Set in Newsreader and Libre Franklin. No first-party analytics or trackers; embedded Tableau and on-demand TradingView views load only on their respective pages.</p>
       </div>
     </div>
     <div class="footer-bottom">

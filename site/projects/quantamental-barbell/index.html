@@ -351,13 +351,13 @@
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     gap: 18px;
-    align-items: start;
+    align-items: stretch;
   }
   .grid-equal {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
-    align-items: start;
+    align-items: stretch;
   }
   .panel {
     background: var(--surface);
@@ -365,6 +365,8 @@
     padding: 18px 20px;
     min-width: 0;
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
   }
   .grid-2 > *, .grid-equal > *, .kpi-cell, .exhibit-card, .alpha-card { min-width: 0; }
   .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
@@ -441,7 +443,7 @@
 
   /* --- Estate Tax Bar --- */
   .gauge-box {
-    margin-top: 14px;
+    margin-top: auto;
     padding: 12px 14px;
     background: var(--surface-alt);
     border: 1px solid var(--border);
@@ -931,7 +933,7 @@
           <span class="sub" id="eraPanelSub">30% US / 21% TW WHT + 5 bp TC</span>
         </h3>
         <div id="eraTableWrap" class="table-wrap"></div>
-        <div id="eraInsight" style="margin-top:12px;font-size:12.6px;color:var(--ink-secondary);"></div>
+        <div id="eraInsight" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);font-size:12.6px;color:var(--ink-secondary);"></div>
       </div>
 
       <div class="panel">
@@ -940,7 +942,7 @@
           <span class="sub">Final 10-Asset vs. Phase 1 Baseline</span>
         </h3>
         <div id="factorSvgWrap"></div>
-        <div id="factorDetail" style="margin-top:10px;padding:10px 12px;background:var(--surface-alt);border:1px solid var(--border);font-size:12.3px;color:var(--ink-secondary);">
+        <div id="factorDetail" style="margin-top:auto;padding:10px 12px;background:var(--surface-alt);border:1px solid var(--border);font-size:12.3px;color:var(--ink-secondary);">
           Hover or click any factor bar above to inspect Newey-West t-statistics and CRO risk commentary.
         </div>
       </div>
@@ -1029,7 +1031,7 @@
           <div id="aHistSvg"></div>
         </div>
 
-        <div>
+        <div style="display:flex;flex-direction:column;">
           <div class="tab-bar" id="alphaSubTabs">
             <button class="tab-btn active" data-atab="thesis">Thesis &amp; Variant</button>
             <button class="tab-btn" data-atab="catalysts">Catalysts</button>
@@ -1037,6 +1039,7 @@
             <button class="tab-btn" data-atab="kill">Kill Criteria</button>
           </div>
           <div id="aTabContent" style="font-size:13.2px;color:var(--ink-secondary);line-height:1.6;"></div>
+          <div id="aSizingFoot" style="margin-top:auto;padding:11px 13px;background:var(--surface-alt);border:1px solid var(--border);font-size:11.8px;color:var(--ink-secondary);"></div>
         </div>
       </div>
     </div>
@@ -1082,12 +1085,15 @@
             <input id="simTrendOk" type="checkbox" checked /> Trend Confirmation Active (SCHG &gt; SMA50 or VIX &minus;20% from &gt;30 Peak)
           </label>
         </div>
+        <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);font-size:11.8px;color:var(--ink-muted);">
+          <strong>Hard Mechanical Rails:</strong> Drift bands <code>&plusmn;25% rel.</code> &bull; Alpha CB <code>63d &le; -25%</code> or Death Cross &bull; SGOV floor <code>8% / 4%</code>, sweep cap <code>12%</code> &bull; Dip triggers <code>-20% / -30%</code>.
+        </div>
       </div>
 
       <div class="panel">
         <h3 class="panel-title"><span>Mechanical OS Order Routing Decision</span><span class="sub">Zero discretion</span></h3>
         <div id="simOutput"></div>
-        <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:10px;">
+        <div style="margin-top:auto;font-size:12px;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:10px;">
           <strong>Phase 6 Harmonization Audit ($30K Model):</strong> Plain quarterly rebalancing = <code>30.2</code> orders/yr (<code>$87.94</code> 9-yr TC). Unified Live OS = <strong><code>9.6</code> orders/yr</strong> (<code>$41.33</code> 9-yr TC), outperforms during <code>2000–2010</code> Lost Decade (<code>+2.99%</code> vs <code>+2.74%</code> CAGR; <code>-41.31%</code> vs <code>-42.32%</code> MDD), and blocks <code>$1,529–$2,231</code> of falling-knife injections on synthetic <code>-40%/-60%</code> shocks.
         </div>
       </div>
@@ -1709,36 +1715,55 @@ function renderAlphaDetail() {
   sSvg += `</svg>`;
   document.getElementById("aScenarioSvg").innerHTML = sSvg;
 
-  // Historical Revenue + Operating Margin SVG
-  const hW = 500, hH = 155, hpL = 40, hpR = 40, hpT = 18, hpB = 26;
-  const maxRev = Math.max(...d.hist.map(x => x.rev)) * 1.18;
-  const maxOm = Math.max(...d.hist.map(x => x.om), 20) * 1.18;
+  // Historical Revenue + Operating Margin SVG (Clean Stacked Dual-Band — Zero Label Overlap)
+  const hW = 500, hH = 216, hpL = 18, hpR = 18;
   const stepX = (hW - hpL - hpR) / d.hist.length;
-  const yR = (r) => hpT + (1 - r / maxRev) * (hH - hpT - hpB);
-  const yO = (o) => hpT + (1 - o / maxOm) * (hH - hpT - hpB);
   const cGold = cssVar("--gold");
+  const omVals = d.hist.map(x => x.om);
+  const omMin = Math.max(0, Math.floor(Math.min(...omVals) - 6));
+  const omMax = Math.ceil(Math.max(...omVals) + 6);
+  const omTop = 30, omBot = 82;
+  const yO = (o) => omTop + (1 - (o - omMin) / Math.max(4, omMax - omMin)) * (omBot - omTop);
+
+  const maxRev = Math.max(...d.hist.map(x => x.rev)) * 1.18;
+  const revTop = 122, revBot = 192;
+  const yR = (r) => revTop + (1 - r / maxRev) * (revBot - revTop);
+
   let hSvg = `<svg viewBox="0 0 ${hW} ${hH}" style="width:100%;height:auto;display:block;">`;
+  // Upper Band: Operating Margin (%)
+  hSvg += `<text x="${hpL}" y="13" font-size="9" font-weight="700" letter-spacing="0.06em" fill="${cGold}">OPERATING MARGIN (%)</text>`;
+  hSvg += `<line x1="${hpL}" y1="${omBot + 6}" x2="${hW - hpR}" y2="${omBot + 6}" stroke="${cGrid}" stroke-width="1"/>`;
   let linePts = [];
   d.hist.forEach((pt, i) => {
     const cx = hpL + i * stepX + stepX / 2;
-    const bw = stepX * 0.48;
-    const bh = (hH - hpB) - yR(pt.rev);
-    hSvg += `<rect x="${cx - bw/2}" y="${yR(pt.rev)}" width="${bw}" height="${bh}" fill="${cNavy}" opacity="0.82"/>`;
-    hSvg += `<text x="${cx}" y="${yR(pt.rev)-4}" font-size="9.2" font-weight="700" fill="${cInk}" text-anchor="middle">$${pt.rev.toFixed(1)}B</text>`;
-    hSvg += `<text x="${cx}" y="${hH-8}" font-size="9.5" fill="${cSub}" text-anchor="middle">${pt.yr}</text>`;
     linePts.push([cx, yO(pt.om), pt.om]);
   });
-  hSvg += `<polyline fill="none" stroke="${cGold}" stroke-width="2.2" points="${linePts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+  hSvg += `<polyline fill="none" stroke="${cGold}" stroke-width="2.2" points="${linePts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
   linePts.forEach(([cx, cy, om]) => {
-    hSvg += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${cGold}"/>`;
-    hSvg += `<text x="${cx}" y="${cy+12}" font-size="9" font-weight="700" fill="${cGold}" text-anchor="middle">${om.toFixed(1)}% OM</text>`;
+    hSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.8" fill="${cGold}" stroke="#ffffff" stroke-width="1.4"/>`;
+    hSvg += `<text x="${cx.toFixed(1)}" y="${(cy - 8).toFixed(1)}" font-size="9.5" font-weight="700" fill="${cGold}" text-anchor="middle">${om.toFixed(1)}%</text>`;
+  });
+
+  // Lower Band: Revenue ($B)
+  hSvg += `<text x="${hpL}" y="106" font-size="9" font-weight="700" letter-spacing="0.06em" fill="${cNavy}">REVENUE ($B)</text>`;
+  hSvg += `<line x1="${hpL}" y1="${revBot}" x2="${hW - hpR}" y2="${revBot}" stroke="${cGrid}" stroke-width="1"/>`;
+  d.hist.forEach((pt, i) => {
+    const cx = hpL + i * stepX + stepX / 2;
+    const bw = stepX * 0.46;
+    const barY = yR(pt.rev);
+    const bh = Math.max(3, revBot - barY);
+    hSvg += `<rect x="${(cx - bw/2).toFixed(1)}" y="${barY.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${cNavy}" opacity="0.86"/>`;
+    hSvg += `<text x="${cx.toFixed(1)}" y="${(barY - 5).toFixed(1)}" font-size="9.5" font-weight="700" fill="${cInk}" text-anchor="middle">$${pt.rev.toFixed(1)}B</text>`;
+    hSvg += `<text x="${cx.toFixed(1)}" y="${hH - 6}" font-size="9.5" font-weight="600" fill="${cSub}" text-anchor="middle">${pt.yr}</text>`;
   });
   hSvg += `</svg>`;
   document.getElementById("aHistSvg").innerHTML = hSvg;
 
-  // Render active sub-tab text
+  // Render active sub-tab text + persistent balanced footer strip
   const map = { thesis: d.thesis, catalysts: d.catalysts, bear: d.bearCase, kill: d.kill };
   document.getElementById("aTabContent").innerHTML = map[state.alphaTab];
+  document.getElementById("aSizingFoot").innerHTML =
+    `<strong>Position Governance Summary:</strong> Target <strong>${d.wt}</strong> &bull; Look-Through <strong>${d.lt}</strong> &bull; Post-24 PCTR <strong>${d.pctr24}</strong> &bull; 3Y Scenario CAGR <strong>${d.bear.cagr.toFixed(1)}% / +${d.base.cagr.toFixed(1)}% / +${d.bull.cagr.toFixed(1)}%</strong> &bull; <a href="monitor/#charts">Inspect live chart &rarr;</a>`;
 }
 
 // ============================================================================

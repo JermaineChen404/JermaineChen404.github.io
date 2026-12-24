@@ -1086,7 +1086,7 @@
           </label>
         </div>
         <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);font-size:11.8px;color:var(--ink-muted);">
-          <strong>Hard Mechanical Rails:</strong> Drift bands <code>&plusmn;25% rel.</code> &bull; Alpha CB <code>63d &le; -25%</code> or Death Cross &bull; SGOV floor <code>8% / 4%</code>, sweep cap <code>12%</code> &bull; Dip triggers <code>-20% / -30%</code>.
+          <strong>Hard Mechanical Rails (v2):</strong> Drift bands <code>&plusmn;25% rel.</code> &bull; Alpha CB <code>63d &le; -25%</code> (Hard Halt) / Death Cross (<code>50%</code> Soft Cap) &bull; SGOV floor <code>8% / 4%</code>, sweep cap <code>12%</code> &bull; Dip triggers <code>-20% / -30%</code>.
         </div>
       </div>
 
@@ -1313,9 +1313,9 @@ const ALPHAS = {
     name: "Microsoft Corporation", exchange: "NASDAQ: MSFT", sector: "Enterprise Cloud & Agentic Software • United States",
     wt: "4.0%", lt: "8.17% (+4.17% SCHG)", verdict: "APPROVE — PHASE 5 ADD", vClass: "pill-green",
     price: 458.76, pe: "18.9x", peg: "1.02x", roic: "33.4%", om: "47.1%", pctr24: "3.85%",
-    bear: { px: 408, cagr: -3.3 }, base: { px: 686, cagr: 14.9 }, bull: { px: 904, cagr: 25.9 }, ratio: "8.77×",
+    bear: { px: 323, cagr: -10.5 }, base: { px: 686, cagr: 14.9 }, bull: { px: 904, cagr: 25.9 }, ratio: "3.27×",
     hist: [{ yr: "FY23", rev: 211.9, om: 41.8 }, { yr: "FY24", rev: 245.1, om: 44.6 }, { yr: "FY25", rev: 281.7, om: 45.6 }, { yr: "FY26", rev: 331.8, om: 46.8 }, { yr: "Q1 27 TTM", rev: 346.4, om: 47.1 }],
-    thesis: "<p><strong>1. $677B Commercial RPO &amp; Azure +48%:</strong> Q1 FY27 revenue rose +19% YoY to $92.3B (Agents &amp; Infra $76.8B, +25%); Microsoft Cloud hit $63.9B (+30%) with Commercial RPO up +73% YoY to $677B.</p><p><strong>2. Cash-Flow Fortress Under Peak AI CapEx:</strong> Even while spending $135.9B TTM CapEx (39.2% of sales), Microsoft's 47.1% OM generated +$60.0B positive FCF, 33.4% ROIC, and 0.34x Net Debt/EBITDA.</p><p><strong>3. Asymmetric Valuation Reset:</strong> At 18.9x next-FY P/E (14.0x EV/EBITDA), MSFT offers the cleanest floor in the Alpha sleeve (8.77× Bull/Bear ratio) and risk-reducing post-24 PCTR (3.85% for 4.0% weight).</p>",
+    thesis: "<p><strong>1. $677B Commercial RPO &amp; Azure +48%:</strong> Q1 FY27 revenue rose +19% YoY to $92.3B (Agents &amp; Infra $76.8B, +25%); Microsoft Cloud hit $63.9B (+30%) with Commercial RPO up +73% YoY to $677B.</p><p><strong>2. Cash-Flow Fortress Under Peak AI CapEx:</strong> Even while spending $135.9B TTM CapEx (39.2% of sales), Microsoft's 47.1% OM generated +$60.0B positive FCF, 33.4% ROIC, and 0.34x Net Debt/EBITDA.</p><p><strong>3. Asymmetric Valuation Reset:</strong> At 18.9x next-FY P/E (14.0x EV/EBITDA), MSFT still delivers the cleanest risk-adjusted payoff in the Alpha sleeve (3.27× Bull/Bear ratio against a full -29.7% stress Bear Case) and risk-reducing post-24 PCTR (3.85% for 4.0% weight).</p>",
     catalysts: "<ul><li><strong>FY2027–28:</strong> ~$200B+ of the $677B Commercial RPO converts into recognized revenue over 12 months.</li><li><strong>FY2027:</strong> Transition from flat per-seat M365 to usage-based Copilot &amp; autonomous agent monetization + E7 upgrades.</li><li><strong>FY2027–28:</strong> Custom Maia 200 silicon scaling protects gross margins (&gt;66%) across Copilot/Teams inference.</li><li><strong>2028:</strong> CapEx moderation from 39% peak toward 22%–25% unlocks $100B+ annual FCF and multiple re-rating.</li></ul>",
     bearCase: "<div class='callout-bar risk' style='margin:0;'><strong>Activist Short Thesis:</strong> 39.2% CapEx/Revenue (3.23x CapEx/D&amp;A) already compressed ROIC -1,290 bps (46.3% &rarr; 33.4%) and halved FCF conversion (84% &rarr; 42%). Autonomous AI agents could cannibalize white-collar M365 seats by 15%–20%, OpenAI compute migration could slow Azure AI, and server depreciation could erode GM below 64%.</div>",
     kill: "<ul><li>Azure constant-currency YoY growth slows <strong>&lt; 25%</strong> AND consolidated GM falls <strong>&lt; 64.0%</strong> for 2 quarters.</li><li>TTM FCF Conversion falls <strong>&lt; 35%</strong> through Q4 2027 OR TTM ROIC drops <strong>&lt; 25.0%</strong>.</li><li>Loss of enterprise M365/AI pricing power pushes consolidated Operating Margin <strong>&lt; 40.0%</strong> for 2 quarters.</li></ul>"
@@ -1780,17 +1780,23 @@ function renderGovernanceSim() {
   document.getElementById("simRelVal").textContent = `${rel > 0 ? "+" : ""}${rel}%`;
   document.getElementById("simSgovVal").textContent = `${sgov.toFixed(1)}%`;
 
-  const cbTriggered = (rel <= -25) || deathX;
+  const hardCbTriggered = (rel <= -25);
+  const softDeathWarn = (!hardCbTriggered) && deathX;
   const dipT2 = dd <= -30;
   const dipT1 = dd <= -20 && dd > -30;
   const sweepExcess = sgov > 12.0;
   const floorBreach = sgov < (dipT1 ? 4.0 : dipT2 ? 0.0 : 8.0);
 
   let html = "";
-  if (cbTriggered) {
+  if (hardCbTriggered) {
     html += `<div class="verdict-box" style="border-left-color:var(--crimson);background:var(--crimson-soft);margin-bottom:10px;">
-      <h4 style="color:var(--crimson);">RULE 2 TRIGGERED: ANTI-FALLING-KNIFE CIRCUIT BREAKER HALT</h4>
-      <p style="margin:0;font-size:12.8px;">Automatic buys into this Alpha stock are <strong>HALTED ($0 injected)</strong> because ${rel <= -25 ? `63d relative return (${rel}%) breached the -25% idiosyncratic threshold` : "Price &lt; SMA200 with SMA50 &lt; SMA200 (Death Cross)"}. Route halted buy dollars <strong>50% SGOV / 50% BRK-B</strong> until fundamental Kill Criteria pass AND price reclaims SMA50.</p>
+      <h4 style="color:var(--crimson);">RULE 2 HARD HALT: ANTI-FALLING-KNIFE CIRCUIT BREAKER ($0)</h4>
+      <p style="margin:0;font-size:12.8px;">Automatic buys into this Alpha stock are <strong>HALTED ($0 injected)</strong> because 63d relative return (${rel}%) breached the &le;-25% idiosyncratic shock threshold. Route halted buy dollars <strong>50% SGOV / 50% BRK-B</strong> until fundamental Kill Criteria pass AND price reclaims SMA50.</p>
+    </div>`;
+  } else if (softDeathWarn) {
+    html += `<div class="verdict-box" style="border-left-color:var(--amber);background:var(--amber-soft);margin-bottom:10px;">
+      <h4 style="color:var(--amber);">RULE 2 SOFT GUARD (v2): DEATH CROSS 50% BUY CAP</h4>
+      <p style="margin:0;font-size:12.8px;">Price &lt; SMA200 with SMA50 &lt; SMA200 triggers a <strong>50% buy size cap</strong> (routing the other 50% to SGOV/BRK-B) rather than a hard $0 halt — empirically eliminating 50 false-alarm blocks (-50 bps/yr drag) observed in 2018&ndash;2026 ablation testing.</p>
     </div>`;
   } else {
     html += `<div class="verdict-box" style="border-left-color:var(--green);background:var(--green-soft);margin-bottom:10px;">

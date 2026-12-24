@@ -981,34 +981,34 @@
 
       <div style="padding:12px 14px;background:var(--green-soft);border:1px solid var(--green);">
         <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
-          <input type="radio" name="feedMode" value="finnhub" /> Recommended: Finnhub Live US Equities (Free Key — WebSocket + 15s REST)
+          <input type="radio" name="feedMode" value="worker" /> Active Default: Cloudflare Worker Proxy (5–10s All 18 Symbols incl. VIX, 10Y, DXY, 9008.HK)
         </label>
         <div style="font-size:11.6px;color:var(--ink-secondary);margin:4px 0 8px 22px;">
-          Get a free key in 30s at <a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io/register &nearr;</a> (60 calls/min + real-time US trade WebSocket). Streams all 10 US tickers + SPY/QQQ live during US market hours + 10s BTC spot.
+          Pre-wired to your deployed Cloudflare Worker (4s edge cache, zero API key, auto-pauses when tab is hidden):
         </div>
         <div style="margin-left:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <input id="finnhubKeyInput" type="password" placeholder="Paste Finnhub API token..." style="flex:1;min-width:210px;padding:6px 8px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--border-strong);background:#fff;" />
-          <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
-            <input type="checkbox" id="finnhubWsCheck" checked /> Use WebSocket Push
-          </label>
-        </div>
-      </div>
-
-      <div style="padding:12px 14px;background:var(--surface-tint);border:1px solid var(--border-strong);">
-        <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
-          <input type="radio" name="feedMode" value="worker" /> Advanced: Custom Cloudflare Worker Proxy (5–10s All 18 Symbols incl. VIX, 10Y, DXY, 9008.HK)
-        </label>
-        <div style="font-size:11.6px;color:var(--ink-muted);margin:4px 0 8px 22px;">
-          Deploy the 30-line <code>scripts/cf_quote_proxy.js</code> on Cloudflare Workers free tier (100k req/day) and paste your worker URL below:
-        </div>
-        <div style="margin-left:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <input id="workerUrlInput" type="url" placeholder="https://my-quote-proxy.workers.dev" style="flex:1;min-width:220px;padding:6px 8px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--border-strong);background:#fff;" />
+          <input id="workerUrlInput" type="url" placeholder="https://quantamental-quote-proxy.jermainechen404.workers.dev" style="flex:1;min-width:220px;padding:6px 8px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--border-strong);background:#fff;" />
           <select id="pollSecSelect" style="padding:5px 8px;font-size:12px;border:1px solid var(--border-strong);background:#fff;">
             <option value="5">Every 5s</option>
             <option value="10" selected>Every 10s</option>
             <option value="15">Every 15s</option>
             <option value="30">Every 30s</option>
           </select>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px;background:var(--surface-tint);border:1px solid var(--border-strong);">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.8px;cursor:pointer;">
+          <input type="radio" name="feedMode" value="finnhub" /> Alternative: Finnhub Live US Equities (Free Key — WebSocket + 15s REST)
+        </label>
+        <div style="font-size:11.6px;color:var(--ink-muted);margin:4px 0 8px 22px;">
+          Optional real-time US trade push via <a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io/register &nearr;</a> (key stays strictly in localStorage).
+        </div>
+        <div style="margin-left:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="finnhubKeyInput" type="password" placeholder="Paste Finnhub API token..." style="flex:1;min-width:210px;padding:6px 8px;font-family:var(--font-mono);font-size:12px;border:1px solid var(--border-strong);background:#fff;" />
+          <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
+            <input type="checkbox" id="finnhubWsCheck" checked /> Use WebSocket Push
+          </label>
         </div>
       </div>
     </div>
@@ -1028,8 +1028,9 @@
 // ============================================================================
 const STORAGE_KEY = "qb_monitor_user_v1";
 const KILL_STORAGE_KEY = "qb_monitor_kill_v1";
-const FEED_STORAGE_KEY = "qb_monitor_feed_v1";
+const FEED_STORAGE_KEY = "qb_monitor_feed_v2";
 const ENTRY_STORAGE_KEY = "qb_monitor_entry_v1";
+const DEFAULT_WORKER_URL = "https://quantamental-quote-proxy.jermainechen404.workers.dev";
 
 const FINNHUB_MAP = { "BRK-B": "BRK.B" };
 const FINNHUB_REV = { "BRK.B": "BRK-B" };
@@ -1078,7 +1079,7 @@ let uiState = {
 };
 let userPos = null; // { custom: bool, peakNav: num, shares: {tk: num}, injected12m: {tk: num} }
 let killAudit = {};
-let feedCfg = { mode: "eod", finnhubKey: "", useWs: true, workerUrl: "", pollSec: 10 };
+let feedCfg = { mode: "worker", finnhubKey: "", useWs: true, workerUrl: DEFAULT_WORKER_URL, pollSec: 10 };
 let entryState = { open: false, deployed: false, seedNav: 30000, pace: "cautious", checked: {} };
 let pollTimer = null;
 let finnhubWs = null;
@@ -2411,7 +2412,7 @@ async function pollFinnhubOnce() {
 }
 
 async function pollWorkerOnce() {
-  const baseUrl = (feedCfg.workerUrl || "").trim().replace(/\/$/, "");
+  const baseUrl = (feedCfg.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/$/, "");
   if (!baseUrl) return "Missing Cloudflare Worker URL.";
   try {
     const r = await fetch(baseUrl, { cache: "no-store" });
@@ -2422,11 +2423,29 @@ async function pollWorkerOnce() {
     Object.entries(quotes).forEach(([sym, q]) => {
       if (!q || !q.price) return;
       n++;
+      const px = Number(q.price);
+      const chg = q.chg_1d_pct != null ? Number(q.chg_1d_pct) : null;
       if (SNAP.holdings.some(h => h.tk === sym)) {
-        recordQuoteTick(sym, Number(q.price), q.chg_1d_pct != null ? Number(q.chg_1d_pct) : null);
+        recordQuoteTick(sym, px, chg);
       }
       if (SNAP.macro_quotes && SNAP.macro_quotes[sym]) {
-        uiState.liveMacro[sym] = { price: Number(q.price), chg_1d_pct: q.chg_1d_pct };
+        uiState.liveMacro[sym] = { price: px, chg_1d_pct: chg };
+      }
+      if (sym === "9008.HK") {
+        const ibit = SNAP.holdings.find(h => h.tk === "IBIT");
+        if (ibit && ibit.hkex_quote) {
+          ibit.hkex_quote.price_usd = px;
+          if (chg != null) ibit.hkex_quote.chg_1d_pct = chg;
+        }
+      }
+      if (sym === "^VIX" && SNAP.rule3_gate) {
+        SNAP.rule3_gate.vix_now = px;
+      }
+      if (sym === "^TNX" && SNAP.yield_curve && SNAP.yield_curve.points && SNAP.yield_curve.points[2]) {
+        SNAP.yield_curve.points[2].yield = px;
+      }
+      if (sym === "DX-Y.NYB" && SNAP.dxy_stress) {
+        SNAP.dxy_stress.level = px;
       }
     });
     return `Worker synced ${n} symbols at ${uiState.lastLiveTick || "now"}`;
@@ -2448,6 +2467,7 @@ function startLiveFeeds() {
   if (feedCfg.mode === "btc10s") {
     pollCoinbaseBtc().then(() => renderAll());
     pollTimer = setInterval(async () => {
+      if (document.visibilityState === "hidden") return;
       await pollCoinbaseBtc();
       renderAll();
     }, 10000);
@@ -2483,17 +2503,34 @@ function startLiveFeeds() {
           } catch {}
         });
       } catch {}
-      // Keep BTC fresh every 10s alongside WebSocket
-      pollTimer = setInterval(async () => { await pollCoinbaseBtc(); renderAll(); }, 10000);
+      pollTimer = setInterval(async () => {
+        if (document.visibilityState === "hidden") return;
+        await pollCoinbaseBtc();
+        renderAll();
+      }, 10000);
     } else {
-      pollTimer = setInterval(async () => { await pollFinnhubOnce(); renderAll(); }, 15000);
+      pollTimer = setInterval(async () => {
+        if (document.visibilityState === "hidden") return;
+        await pollFinnhubOnce();
+        renderAll();
+      }, 15000);
     }
-  } else if (feedCfg.mode === "worker" && feedCfg.workerUrl) {
+  } else if (feedCfg.mode === "worker" && (feedCfg.workerUrl || DEFAULT_WORKER_URL)) {
     pollWorkerOnce().then(() => renderAll());
     const ms = Math.max(5, Number(feedCfg.pollSec) || 10) * 1000;
-    pollTimer = setInterval(async () => { await pollWorkerOnce(); renderAll(); }, ms);
+    pollTimer = setInterval(async () => {
+      if (document.visibilityState === "hidden") return;
+      await pollWorkerOnce();
+      renderAll();
+    }, ms);
   }
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && SNAP && feedCfg.mode === "worker") {
+    pollWorkerOnce().then(() => renderAll());
+  }
+});
 
 function openFeedModal() {
   document.querySelectorAll('input[name="feedMode"]').forEach(r => { r.checked = (r.value === feedCfg.mode); });

@@ -449,13 +449,13 @@ def build_snapshot() -> Dict[str, Any]:
         chg_63d = pct_chg(close, 63)
         rel_63d = safe_round((chg_63d - schg_63d), 2) if (chg_63d is not None and tk != "SCHG") else 0.0
 
-        # Exact Phase 6 Rule 2 Anti-Falling-Knife Triggers (A & B; C tracked per user NAV in browser)
+        # v2 Ablation-Verified Rule 2 Circuit Breaker:
+        # Hard CB ($0 halt) = Trigger A (63d vs SCHG <= -25%) OR Trigger C (12m >= 2% NAV in browser)
+        # Death Cross alone is tracked as soft guard (50% cap in Rebalance / 25% starter in Entry)
         cb_reasons: List[str] = []
         if meta["is_alpha"]:
             if rel_63d is not None and rel_63d <= -25.0:
                 cb_reasons.append(f"Trigger A: 63d vs SCHG ({rel_63d:+.1f}%) <= -25%")
-            if death_cross:
-                cb_reasons.append("Trigger B: Death Cross (Px < SMA200 & SMA50 < SMA200)")
         cb_tripped = len(cb_reasons) > 0
 
         tail_252 = close.iloc[-252:]

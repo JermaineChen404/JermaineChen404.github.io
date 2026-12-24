@@ -1199,7 +1199,7 @@ let uiState = {
 let userPos = null; // { custom: bool, peakNav: num, shares: {tk: num}, injected12m: {tk: num} }
 let killAudit = {};
 let feedCfg = { mode: "worker", finnhubKey: "", useWs: true, workerUrl: DEFAULT_WORKER_URL, pollSec: 10 };
-let entryState = { mode: "rebalance", seedNav: 30000, startDate: "", pace: "hybrid", filledUsd: {} };
+let entryState = { mode: "rebalance", seedNav: 30000, startDate: "", pace: "hybrid", filledUsd: {}, lastFillDate: {} };
 let pollTimer = null;
 let clockTimer = null;
 let finnhubWs = null;
@@ -1275,7 +1275,7 @@ function loadLocalState() {
   try {
     const es = JSON.parse(localStorage.getItem(ENTRY_STORAGE_KEY) || "null");
     if (es) {
-      entryState = { ...entryState, ...es, filledUsd: es.filledUsd || {} };
+      entryState = { ...entryState, ...es, filledUsd: es.filledUsd || {}, lastFillDate: es.lastFillDate || {} };
     } else {
       // Carry forward seedNav from legacy v1 if user set one
       const old = JSON.parse(localStorage.getItem("qb_monitor_entry_v1") || "null");
@@ -1406,13 +1406,19 @@ function computePortfolioModel() {
     const hi20 = Math.max(...closes20, r.price);
     const dd20Pct = hi20 > 0 ? ((r.price / hi20) - 1) * 100 : 0;
 
-    // Trigger C check for Alpha-5 (rolling 12m injections >= 2% NAV)
+    // v2 Ablation-Verified Rule 2 Circuit Breaker:
+    // Hard Halt ($0 buy) = Trigger A (63d vs SCHG <= -25%) OR Trigger C (12m injections >= 2% NAV)
+    // Soft Guard (50% half-size buy cap) = Death Cross alone (eliminates 8x false alarms vs hard halt)
     const injUsd = Number((userPos.injected12m && userPos.injected12m[r.tk]) || 0);
-    const cbReasons = [...(r.cb_reasons || [])];
+    const cbReasons = [];
+    if (r.is_alpha && r.rel_63d_vs_schg_pct != null && r.rel_63d_vs_schg_pct <= -25.0) {
+      cbReasons.push(`Trigger A: 63d vs SCHG (${r.rel_63d_vs_schg_pct.toFixed(1)}%) <= -25%`);
+    }
     if (r.is_alpha && !isEmptyAccount && injUsd >= totalNav * 0.02) {
       cbReasons.push(`Trigger C: 12m injections (${fmtUSD0(injUsd)}) >= 2% NAV`);
     }
     const cbActive = r.is_alpha && cbReasons.length > 0;
+    const dcSoftWarn = r.is_alpha && !cbActive && !!r.death_cross;
     const killBreached = r.is_alpha && killAudit[r.tk] === "breach";
 
     // Exact closed-form Trim (+25% rel) & Buy (-25% rel) trigger prices
@@ -1500,6 +1506,25 @@ function computePortfolioModel() {
         });
         orders.push({ side: "BUY", badge: "改道防御", badgeClass: "pill-oxford", tk: "SGOV", usd: half, reason: `${r.tk} 熔断改道 50% 资金 → 短债避险` });
         orders.push({ side: "BUY", badge: "改道防御", badgeClass: "pill-oxford", tk: "BRK-B", usd: half, reason: `${r.tk} 熔断改道 50% 资金 → 短久期锚` });
+      } else if (dcSoftWarn) {
+        const halfBuy = deltaUsd / 2;
+        const quarter = deltaUsd / 4;
+        signal = "BUY 50% (DC)";
+        signalTone = "pill-gold";
+        signalNote = `Death Cross cap: Buy ${fmtUSD0(halfBuy)} (50%)`;
+        alerts.push({
+          type: "buy", badge: "RULE 1+2 半仓补仓 (死叉降级)", badgeClass: "pill-gold",
+          title: `${r.tk} Hit -25% Band Under Soft Death-Cross Guard (Hard CB Clear)`,
+          body: `63d relative strength (${fmtPct(r.rel_63d_vs_schg_pct, 1)}) is above -25% Hard CB, so allow 50% half-size buy and park remaining 50% in SGOV/BRK-B until Px > SMA50 ($${r.sma50}).`,
+          ticket: `BUY 50% ${r.tk} (${fmtUSD(halfBuy)}) + ${fmtUSD(quarter)} SGOV + ${fmtUSD(quarter)} BRK-B`
+        });
+        orders.push({
+          side: "BUY", badge: "半仓补仓 (死叉保护)", badgeClass: "pill-gold",
+          tk: r.tk, usd: halfBuy,
+          reason: `触发 -25% 下轨且硬熔断正常，但处于死叉 → 仅补 50% 仓位，站上 SMA50 ($${r.sma50}) 再补余下`
+        });
+        orders.push({ side: "BUY", badge: "死叉分流", badgeClass: "pill-oxford", tk: "SGOV", usd: quarter, reason: `${r.tk} 死叉半仓分流 25% → 短债避险` });
+        orders.push({ side: "BUY", badge: "死叉分流", badgeClass: "pill-oxford", tk: "BRK-B", usd: quarter, reason: `${r.tk} 死叉半仓分流 25% → 短久期锚` });
       } else {
         signal = "BUY";
         signalTone = "pill-green";
@@ -1507,7 +1532,7 @@ function computePortfolioModel() {
         alerts.push({
           type: "buy", badge: "RULE 1 BUY (补仓)", badgeClass: "pill-green",
           title: `${r.tk} Breached -25% Lower Drift Band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%)`,
-          body: `All 3 Anti-Falling-Knife triggers CLEAR. Rebalance back to ${r.target_wt.toFixed(1)}% target.`,
+          body: `All Anti-Falling-Knife triggers CLEAR. Rebalance back to ${r.target_wt.toFixed(1)}% target.`,
           ticket: `BUY ${r.tk}: ${deltaSh.toFixed(2)} sh (~${fmtUSD(deltaUsd)})`
         });
         orders.push({
@@ -1518,19 +1543,29 @@ function computePortfolioModel() {
       }
     } else if (cbActive) {
       signal = "CB WATCH";
+      signalTone = "pill-crimson";
+      signalNote = "Hard CB armed (buys locked)";
+      warnings.push({
+        tone: "danger",
+        badge: "硬熔断预锁（仅锁买不卖出）",
+        title: `${r.tk} 触发硬熔断预锁 — 现持仓不动，若破下轨自动锁死 $0 禁买`,
+        detail: `${cbReasons.join("；")}。当前未破 -25% 偏离线，无需卖出；但若跌破 ${buyPx ? fmtUSD(buyPx) : "下轨"} 自动禁买，直至 63d > -25% 且站上 SMA50 ($${r.sma50})。`
+      });
+    } else if (dcSoftWarn) {
+      signal = "DC WARN";
       signalTone = "pill-gold";
-      signalNote = "CB armed (within drift band)";
+      signalNote = "Soft DC guard (50% buy cap)";
       warnings.push({
         tone: "warn",
-        badge: "熔断警戒（仅锁买不卖出）",
-        title: `${r.tk} 处于死叉警戒 — 现有仓位正常持有，自动补仓已预锁 $0`,
-        detail: `${cbReasons.join("；")}。当前未破 -25% 偏离线，无需卖出；但若跌破 ${buyPx ? fmtUSD(buyPx) : "下轨"} 自动禁买，直至季报通过且重返 SMA50 ($${r.sma50})。`
+        badge: "死叉黄灯（半仓保护）",
+        title: `${r.tk} 处于死叉黄灯区 — 正常持有，若破 -25% 偏离线补仓减半`,
+        detail: `63日相对表现 ${fmtPct(r.rel_63d_vs_schg_pct, 1)}（未触及 -25% 硬熔断），仅处于滞后死叉。实证消融表明死叉硬锁误报率高，故降级为「补仓上限 50%」，站上 SMA50 ($${r.sma50}) 自动解除。`
       });
     }
 
     return {
       ...r, currWt, absDrift, relDrift, targetUsd, deltaUsd, deltaSh, dd20Pct,
-      cbActive, cbReasons, trimPx, buyPx, signal, signalTone, signalNote, injUsd
+      cbActive, dcSoftWarn, cbReasons, trimPx, buyPx, signal, signalTone, signalNote, injUsd
     };
   });
 
@@ -1822,8 +1857,10 @@ function renderHoldingsTable(model) {
     const cbHtml = !r.is_alpha
       ? `<span class="pill pill-muted">N/A</span>`
       : r.cbActive
-        ? `<span class="pill pill-crimson" title="${r.cbReasons.join('; ')}">TRIPPED</span>`
-        : `<span class="pill pill-green">CLEAR</span>`;
+        ? `<span class="pill pill-crimson" title="${r.cbReasons.join('; ')}">HARD CB</span>`
+        : r.dcSoftWarn
+          ? `<span class="pill pill-gold" title="Death Cross Soft Guard: 50% buy cap until Px > SMA50">DC WARN</span>`
+          : `<span class="pill pill-green">CLEAR</span>`;
 
     const tickCls = r.tickDir === "up" ? "tick-up" : r.tickDir === "dn" ? "tick-dn" : "";
     html += `<tr class="holding-row ${r.tk === uiState.selectedTk ? 'selected' : ''}" data-tk="${r.tk}">
@@ -1859,7 +1896,7 @@ function renderHoldingsTable(model) {
       <td class="num">—</td>
       <td class="num">100.00%</td>
       <td>SGOV ${model.sgovWt.toFixed(1)}%</td>
-      <td>${model.rows.filter(r => r.cbActive).length} Tripped</td>
+      <td>${model.rows.filter(r => r.cbActive).length} Hard / ${model.rows.filter(r => r.dcSoftWarn).length} DC</td>
       <td class="num">${model.alerts.length} Alerts</td>
     </tr>`;
   }
@@ -1965,11 +2002,11 @@ function renderChartDesk(model) {
     </div>
 
     ${h.is_alpha ? `
-      <div style="margin-top:auto;padding:9px 11px;background:${h.cbActive ? 'var(--crimson-soft)' : 'var(--green-soft)'};border:1px solid var(--border);font-size:11.6px;">
-        <strong>Rule 2 Circuit-Breaker Telemetry:</strong><br/>
-        &bull; Trigger A (63D vs SCHG &le; -25%): <strong>${fmtPct(h.rel_63d_vs_schg_pct, 1)}</strong> (${h.rel_63d_vs_schg_pct <= -25 ? "TRIPPED" : "Pass"})<br/>
-        &bull; Trigger B (Death Cross): <strong>${h.death_cross ? "TRIPPED" : "Pass"}</strong> (SMA50 $${h.sma50} / SMA200 $${h.sma200})<br/>
-        &bull; Trigger C (12m Injected &ge; 2% NAV): <strong>${fmtUSD0(h.injUsd)}</strong> (${h.injUsd >= model.totalNav * 0.02 ? "TRIPPED" : "Pass"})
+      <div style="margin-top:auto;padding:9px 11px;background:${h.cbActive ? 'var(--crimson-soft)' : h.dcSoftWarn ? 'var(--gold-soft)' : 'var(--green-soft)'};border:1px solid var(--border);font-size:11.6px;">
+        <strong>Rule 2 Circuit-Breaker Telemetry (v2 Ablation-Verified):</strong><br/>
+        &bull; Hard Trigger A (63D vs SCHG &le; -25%): <strong>${fmtPct(h.rel_63d_vs_schg_pct, 1)}</strong> (${h.rel_63d_vs_schg_pct <= -25 ? "HARD HALT $0" : "Pass"})<br/>
+        &bull; Hard Trigger C (12m Injected &ge; 2% NAV): <strong>${fmtUSD0(h.injUsd)}</strong> (${h.injUsd >= model.totalNav * 0.02 ? "HARD HALT $0" : "Pass"})<br/>
+        &bull; Soft Guard B (Death Cross): <strong>${h.death_cross ? "WARN (50% Cap)" : "Pass"}</strong> (SMA50 $${h.sma50} / SMA200 $${h.sma200})
       </div>` : `<div style="margin-top:auto;padding:9px 11px;background:var(--surface-tint);border:1px solid var(--border);font-size:11.6px;color:var(--ink-secondary);"><strong>Non-Alpha Core / Hedge Role:</strong> Exempt from Rule 2 Alpha Circuit Breakers; governed strictly by &plusmn;25% drift bands &amp; Rule 3 SGOV rails.</div>`}
   `;
   const srcEl = document.getElementById("chartDeskSource");
@@ -2243,7 +2280,7 @@ function renderKillTracker(model) {
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-family:var(--font-mono);font-size:15px;color:var(--oxford);">${a.tk}</strong>
-          <span class="pill ${a.cbActive ? 'pill-crimson' : 'pill-green'}">${a.cbActive ? 'CB TRIP' : 'CB OK'}</span>
+          <span class="pill ${a.cbActive ? 'pill-crimson' : a.dcSoftWarn ? 'pill-gold' : 'pill-green'}">${a.cbActive ? 'HARD CB' : a.dcSoftWarn ? 'DC WARN' : 'CB OK'}</span>
         </div>
         <div style="font-size:11.2px;color:var(--ink-muted);margin-bottom:6px;">
           Now <strong>$${a.price.toFixed(2)}</strong> &rarr; Base <strong>$${a.base_px}</strong> (<span class="${chgClass(up)}">${fmtPct(up, 1)}</span>)
@@ -2374,11 +2411,17 @@ function computeEntryPlan(model) {
 
     const isDef = DEFENSE_TKS.has(h.tk);
     const isBtc = h.tk === "IBIT";
-    const pullback = ((h.rsi14 != null && h.rsi14 < 40) || (h.dd20Pct <= -5.0));
+    // v2 Ablation-Verified: Calendar-first (1/15/30d) + ONLY genuine deep washout (-8% AND RSI<35)
+    // with strict >= 5 trading-day cooldown since lastFillDate[tk] (prevents Day-3 premature rush & back-to-back double fire)
+    const lastFillISO = (entryState.lastFillDate && entryState.lastFillDate[h.tk]) || entryState.startDate;
+    const daysSinceFill = countBusinessDays(lastFillISO);
+    const cooldownOk = daysSinceFill >= 5;
+    const deepWashout = (h.dd20Pct <= -8.0) && (h.rsi14 != null && h.rsi14 < 35.0);
+    const hardCbLock = h.is_alpha && ((h.rel_63d_vs_schg_pct != null && h.rel_63d_vs_schg_pct <= -25.0) || killAudit[h.tk] === "breach");
     const ne = (h.fundamentals && h.fundamentals.next_earnings) ? h.fundamentals.next_earnings : null;
-    const dipPx = (h.history && h.history.close && h.history.close.length)
-      ? Math.max(...h.history.close.slice(-20), h.price) * 0.95
-      : h.price * 0.95;
+    const deepDipPx = (h.history && h.history.close && h.history.close.length)
+      ? Math.max(...h.history.close.slice(-20), h.price) * 0.92
+      : h.price * 0.92;
 
     let authFrac = 1.0;
     let buyReason = "";
@@ -2396,88 +2439,90 @@ function computeEntryPlan(model) {
         if (filledFrac < 0.48) {
           authFrac = 0.50;
           buyReason = "10Y≥4.75% 分2波 · 第1波先建 50% 仓位";
-          waitCond = `第2波 (余50%): 满3交易日且回调(RSI<40/-5%)提前补齐，或最晚第 15 交易日`;
-        } else if (elapsedDays >= 15 || (elapsedDays >= 3 && pullback)) {
+          waitCond = `第2波 (余50%): 固定第 15 交易日补齐（或满5日冷却且深度超卖 ≤-8% & RSI<35 提前）`;
+        } else if (elapsedDays >= 15 || (cooldownOk && deepWashout)) {
           authFrac = 1.0;
-          buyReason = elapsedDays >= 15 ? `已满第 ${elapsedDays} 交易日最晚期限 · 补齐第2波` : `回调触发 (${h.dd20Pct.toFixed(1)}%) · 提前补齐第2波`;
+          buyReason = elapsedDays >= 15 ? `已满第 ${elapsedDays} 交易日计划日 · 补齐第2波` : `深度超卖 (${h.dd20Pct.toFixed(1)}%, RSI ${h.rsi14}) 且满5日冷却 · 提前补齐`;
         } else {
           authFrac = 0.50;
-          waitCond = `第2波 (余50%): 满3交易日且仍在回调，或还剩 ${Math.max(1, 15 - elapsedDays)} 个交易日到最晚期限`;
+          waitCond = `第2波 (余50%): 还剩 ${Math.max(1, 15 - elapsedDays)} 交易日到期（或满5日冷却后深度超卖 ≤-8% & RSI<35 提前）`;
         }
       } else {
-        // SCHG 45% core: 3-wave adaptive (40% / 30% / 30%)
+        // SCHG 45% core: Calendar-first 3-wave (40% / 30% / 30%, Day 1 / 15 / 30)
         if (filledFrac < 0.38) {
           authFrac = 0.40;
           buyReason = `10Y=${tnxNow.toFixed(2)}% 高利率防御 · 第1波先建 40%`;
-          waitCond = `第2–3波 (余60%): 回踩 ≤ $${dipPx.toFixed(2)} (-5%) 或 RSI<40 提前加仓，最晚第 15 / 30 交易日`;
+          waitCond = `第2–3波 (余60%): 固定第 15 / 30 交易日分批（仅深度超卖 ≤ $${deepDipPx.toFixed(2)} [-8%] 且 RSI<35 并满5日冷却才提前）`;
         } else if (filledFrac < 0.68) {
-          if (elapsedDays >= 15 || (elapsedDays >= 3 && pullback)) {
+          if (elapsedDays >= 15 || (cooldownOk && deepWashout)) {
             authFrac = 0.70;
-            buyReason = elapsedDays >= 15 ? `满第 ${elapsedDays} 交易日 · 推进第2波至 70%` : `触及 -5%/RSI<40 回调区 · 提前加第2波至 70%`;
-            waitCond = `第3波 (余30%): 满5日再回调或最晚第 30 交易日补齐`;
+            buyReason = elapsedDays >= 15 ? `满第 ${elapsedDays} 交易日计划日 · 推进第2波至 70%` : `深度超卖 (${h.dd20Pct.toFixed(1)}%, RSI ${h.rsi14}) · 提前推进第2波`;
+            waitCond = `第3波 (余30%): 第 30 交易日补齐（或距本波满5日且深度超卖提前）`;
           } else {
             authFrac = 0.40;
-            waitCond = `第2波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 15 - elapsedDays)} 交易日`;
+            waitCond = `第2波 (+30%): 还剩 ${Math.max(1, 15 - elapsedDays)} 交易日到期（或满5日冷却且 ≤ $${deepDipPx.toFixed(2)} & RSI<35 提前）`;
           }
         } else if (filledFrac < 0.98) {
-          if (elapsedDays >= 30 || (elapsedDays >= 8 && pullback)) {
+          if (elapsedDays >= 30 || (cooldownOk && deepWashout)) {
             authFrac = 1.0;
-            buyReason = elapsedDays >= 30 ? `满第 ${elapsedDays} 交易日最晚期限 · 建齐 100%` : `回调触发 · 提前建齐最后 30%`;
+            buyReason = elapsedDays >= 30 ? `满第 ${elapsedDays} 交易日计划日 · 建齐 100%` : `深度超卖且满5日冷却 · 提前补齐最后 30%`;
           } else {
             authFrac = 0.70;
-            waitCond = `第3波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日`;
+            waitCond = `第3波 (+30%): 还剩 ${Math.max(1, 30 - elapsedDays)} 交易日到期（或满5日冷却且 ≤ $${deepDipPx.toFixed(2)} & RSI<35 提前）`;
           }
         }
       }
     } else {
-      // Alpha-5 stocks: Death Cross Gate (25/40/35) vs Healthy 3-Wave Adaptive (40/30/30)
-      if (h.death_cross) {
+      // Alpha-5: Hard CB / Kill Interlock FIRST (never force-buy a collapsing stock past Day 30/45!)
+      if (hardCbLock) {
+        authFrac = filledFrac;
+        waitCond = `硬熔断 / Kill 锁仓中（63d ${fmtPct(h.rel_63d_vs_schg_pct, 1)}）— 严禁到期强买，等待 63d > -25% 且站上 SMA50 ($${h.sma50})`;
+      } else if (h.death_cross) {
+        // Death Cross Entry Guard (25% starter -> empirically saves +202 bp 60d MDD!)
         if (filledFrac < 0.23) {
           authFrac = 0.25;
           buyReason = `死叉防接飞刀 · 仅建 25% 观察底仓（实证省 202bp 回撤）`;
-          waitCond = `死叉保护中 (余75%): 等${ne ? ` ${ne} 财报验证 +` : ""} 站上 SMA50 ($${h.sma50}) 再加第2–3波（最晚第 30/45 交易日）`;
+          waitCond = `死叉保护中 (余75%): 等${ne ? ` ${ne} 财报验证 +` : ""} 站上 SMA50 ($${h.sma50}) 再加第2–3波（硬熔断正常时最晚第 30/45 交易日）`;
         } else if (filledFrac < 0.63) {
-          if (h.price > h.sma50 || elapsedDays >= 30) {
+          if ((cooldownOk && h.price > h.sma50) || elapsedDays >= 30) {
             authFrac = 0.65;
-            buyReason = h.price > h.sma50 ? `已重返 SMA50 ($${h.sma50}) · 解除死叉加至 65%` : `满第 ${elapsedDays} 交易日上限 · 推进第2波至 65%`;
-            waitCond = `第3波 (余35%): 稳守 SMA50 或最晚第 45 交易日补齐`;
+            buyReason = h.price > h.sma50 ? `重返 SMA50 ($${h.sma50}) 且满5日冷却 · 推进第2波至 65%` : `满第 ${elapsedDays} 交易日且硬熔断正常 · 推进第2波至 65%`;
+            waitCond = `第3波 (余35%): 稳守 SMA50 且满5日冷却，或第 45 交易日补齐`;
           } else {
             authFrac = 0.25;
-            waitCond = `死叉锁仓 (余75%): 需重返 SMA50 ($${h.sma50})${ne ? ` / ${ne} 财报确认` : ""}，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日`;
+            waitCond = `死叉观察 (余75%): 需重返 SMA50 ($${h.sma50})${ne ? ` / ${ne} 财报确认` : ""}，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日`;
           }
         } else if (filledFrac < 0.98) {
-          if (h.price > h.sma50 || elapsedDays >= 45) {
+          if ((cooldownOk && h.price > h.sma50) || elapsedDays >= 45) {
             authFrac = 1.0;
-            buyReason = h.price > h.sma50 ? `站稳 SMA50 · 补齐最后 35%` : `满第 45 交易日上限 · 补齐 100%`;
+            buyReason = h.price > h.sma50 ? `站稳 SMA50 且满5日冷却 · 补齐最后 35%` : `满第 45 交易日且硬熔断正常 · 补齐 100%`;
           } else {
             authFrac = 0.65;
             waitCond = `第3波 (+35%): 重返 SMA50 ($${h.sma50}) 或还剩 ${Math.max(1, 45 - elapsedDays)} 交易日`;
           }
         }
       } else {
-        // Healthy Alpha-5
+        // Healthy Alpha-5: Calendar-First 3-Wave (40% / 30% / 30%, Day 1 / 15 / 30; deep washout -8% & RSI<35 only)
         if (filledFrac < 0.38) {
           authFrac = 0.40;
-          buyReason = pullback ? `处于回调区 (${h.dd20Pct.toFixed(1)}%, RSI ${h.rsi14}) · 第1波建 40%` : `趋势健康 (RSI ${h.rsi14}) · 第1波建 40%`;
-          waitCond = pullback
-            ? `第2–3波 (余60%): 第1波满3日仍在回调即触发第2波，最晚第 15/30 交易日${ne ? ` (财报 ${ne})` : ""}`
-            : `第2–3波 (余60%): 回踩 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40 提前加仓，最晚第 15/30 交易日${ne ? ` (财报 ${ne})` : ""}`;
+          buyReason = `趋势健康 (RSI ${h.rsi14}) · 第1波建 40%（稳健高原）`;
+          waitCond = `第2–3波 (余60%): 固定第 15 / 30 交易日分批（仅深度超卖 ≤ $${deepDipPx.toFixed(2)} [-8%] 且 RSI<35 满5日冷却才提前${ne ? ` · 财报 ${ne}` : ""}）`;
         } else if (filledFrac < 0.68) {
-          if (elapsedDays >= 15 || (elapsedDays >= 3 && pullback)) {
+          if (elapsedDays >= 15 || (cooldownOk && deepWashout)) {
             authFrac = 0.70;
-            buyReason = elapsedDays >= 15 ? `满第 ${elapsedDays} 交易日 · 推进第2波至 70%` : `回调触发 (${h.dd20Pct.toFixed(1)}%) · 提前加第2波至 70%`;
-            waitCond = `第3波 (余30%): 满5日再回调${ne ? `或 ${ne} 财报后` : ""}，最晚第 30 交易日`;
+            buyReason = elapsedDays >= 15 ? `满第 ${elapsedDays} 交易日计划日 · 推进第2波至 70%` : `深度超卖 (${h.dd20Pct.toFixed(1)}%, RSI ${h.rsi14}) · 提前加第2波至 70%`;
+            waitCond = `第3波 (余30%): 第 30 交易日补齐（或距本波满5日且深度超卖提前${ne ? ` · 财报 ${ne}` : ""}）`;
           } else {
             authFrac = 0.40;
-            waitCond = `第2波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 15 - elapsedDays)} 交易日`;
+            waitCond = `第2波 (+30%): 还剩 ${Math.max(1, 15 - elapsedDays)} 交易日到期（或满5日冷却且 ≤ $${deepDipPx.toFixed(2)} & RSI<35 提前${ne ? ` · 财报 ${ne}` : ""}）`;
           }
         } else if (filledFrac < 0.98) {
-          if (elapsedDays >= 30 || (elapsedDays >= 8 && pullback)) {
+          if (elapsedDays >= 30 || (cooldownOk && deepWashout)) {
             authFrac = 1.0;
-            buyReason = elapsedDays >= 30 ? `满第 ${elapsedDays} 交易日最晚期限 · 建齐 100%` : `回调触发 · 提前补齐最后 30%`;
+            buyReason = elapsedDays >= 30 ? `满第 ${elapsedDays} 交易日计划日 · 建齐 100%` : `深度超卖且满5日冷却 · 提前补齐最后 30%`;
           } else {
             authFrac = 0.70;
-            waitCond = `第3波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日${ne ? ` (财报 ${ne})` : ""}`;
+            waitCond = `第3波 (+30%): 还剩 ${Math.max(1, 30 - elapsedDays)} 交易日到期（或满5日冷却且 ≤ $${deepDipPx.toFixed(2)} & RSI<35 提前${ne ? ` · 财报 ${ne}` : ""}）`;
           }
         }
       }
@@ -2676,13 +2721,14 @@ function renderActionCommandCard(model) {
       ` : ""}
 
       <details class="audit-proof">
-        <summary>▸ 为什么这套建仓规则是实证最优？（点击查看 2000–2026 滚动回测审计证据）</summary>
+        <summary>▸ 建仓与调仓规则 v2 消融实证说明（点击查看 2000–2026 回测依据）</summary>
         <div style="line-height:1.58;">
-          基于 <strong>2018–2025（360 个滚动1年起点）</strong>、<strong>高利率/压力期（10Y≥4% 或 VIX≥20，237 个起点）</strong>、<strong>3 次大跌前夜（2020 COVID / 2022 熊市 / 2025 关税冲击）</strong> 及 <strong>2000–2010 失落十年（242 个起点）</strong> 严控零前视偏差回测：
+          基于 <strong>2018–2025（360 滚动窗口）</strong>、<strong>高利率期（10Y≥4% 或 VIX≥20，237 窗口）</strong> 与 <strong>2000–2010 失落十年（242 窗口）</strong> 全参数消融检验：
           <ul style="margin:6px 0 0;padding-left:18px;">
-            <li><strong>Regime-Hybrid Adaptive（本页默认）</strong>在高利率期拿下全场最高夏普（<code>1.395</code> vs 梭哈 <code>1.392</code> / 纯定投 <code>1.391</code>），将 5% 尾部最差收益改善 <code>+67 bp</code>，而在三次崩盘前夜建仓全部跑赢梭哈（2020-02 省 <code>280 bp</code> 回撤且多赚 <code>+4.3%</code>；2025-02 省 <code>240 bp</code> 回撤且多赚 <code>+3.0%</code>）。</li>
-            <li><strong>为何必须带 15/30 日最晚期限？</strong>纯等技术面回调不设期限（S6）平均需 <code>63.3</code> 个交易日才能建完，大牛市拖累高达 <code>-171 bp</code>；设 15/30 日上限既捕获回调又杜绝长期踏空。</li>
-            <li><strong>为何 TSM 死叉只建 25% 底仓？</strong>检验历史上 <code>N=346</code> 次 Alpha-5 死叉建仓，25% 观察仓 + SMA50 门控使 60 日平均最大回撤从 <code>-15.35%</code> 降至 <code>-13.33%</code>（立省 <code>202 bp</code> 防接飞刀保护）。</li>
+            <li><strong>40/30/30 位于稳健高原：</strong><code>50/25/25</code>、<code>40/30/30</code> 与 <code>33/33/34</code> 的夏普差小于 <code>0.002</code>，非过拟合“魔法数”。</li>
+            <li><strong>为何改用「日历优先 + 深度超卖 (<code>≤-8% &amp; RSI&lt;35</code>)」？</strong>消融证明仅 <code>-5%</code> 就提前买第2波会使 60 日平均回撤加深 <code>52 bp</code>（<code>-6.77%</code> vs 日历优先 <code>-6.25%</code>）；收严至深度超卖并强制单股 <strong>5 个交易日冷却</strong>，杜绝下跌初期过早打光子弹。</li>
+            <li><strong>死叉建仓首仓 25% + 熔断联锁：</strong>历史 <code>N=346</code> 次死叉建仓中 25% 首仓省 <code>202 bp</code> 60日回撤；若期间触发硬熔断（<code>63d≤-25%</code>）或 Kill 破位，到期亦禁止强买。</li>
+            <li><strong>调仓规则 2 升级：</strong>死叉单指标在正常市场 8 年误报 <code>50</code> 次拖累 <code>-50 bp/年</code>，故降级为「黄色半仓保护」；硬熔断 <code>$0</code> 禁买聚焦精准的 <code>63d≤-25%</code>（8年仅 6 次触发，TSM -60% 暴雷省 <code>+463 bp</code> 回撤）+ <code>12m 2%</code> 上限。</li>
           </ul>
         </div>
       </details>
@@ -2711,6 +2757,7 @@ function renderActionCommandCard(model) {
     });
     document.getElementById("resetEmptyEntryBtn").addEventListener("click", () => {
       entryState.filledUsd = {};
+      entryState.lastFillDate = {};
       entryState.startDate = todayLocalISO();
       saveEntryState();
       const emptySh = {};
@@ -2736,6 +2783,8 @@ function renderActionCommandCard(model) {
         const tk = btn.dataset.tk;
         const add = Number(btn.dataset.usd) || 0;
         entryState.filledUsd[tk] = (Number(entryState.filledUsd[tk]) || 0) + add;
+        if (!entryState.lastFillDate) entryState.lastFillDate = {};
+        entryState.lastFillDate[tk] = todayLocalISO();
         saveEntryState();
         syncEntryFillsToUserPos(model);
         renderAll();
@@ -2744,8 +2793,11 @@ function renderActionCommandCard(model) {
     const markAll = document.getElementById("markAllFilledBtn");
     if (markAll) {
       markAll.addEventListener("click", () => {
+        const today = todayLocalISO();
+        if (!entryState.lastFillDate) entryState.lastFillDate = {};
         plan.buyToday.forEach(item => {
           entryState.filledUsd[item.tk] = (Number(entryState.filledUsd[item.tk]) || 0) + item.usd;
+          entryState.lastFillDate[item.tk] = today;
         });
         saveEntryState();
         syncEntryFillsToUserPos(model);
@@ -2755,8 +2807,11 @@ function renderActionCommandCard(model) {
     const markUs = document.getElementById("markUsFilledBtn");
     if (markUs) {
       markUs.addEventListener("click", () => {
+        const today = todayLocalISO();
+        if (!entryState.lastFillDate) entryState.lastFillDate = {};
         plan.buyToday.filter(x => x.micro.venue === "US").forEach(item => {
           entryState.filledUsd[item.tk] = (Number(entryState.filledUsd[item.tk]) || 0) + item.usd;
+          entryState.lastFillDate[item.tk] = today;
         });
         saveEntryState();
         syncEntryFillsToUserPos(model);
@@ -2836,7 +2891,8 @@ function renderActionCommandCard(model) {
   } else {
     const nonCash = model.rows.filter(r => r.tk !== "SGOV");
     const closest = [...nonCash].sort((a, b) => Math.abs(b.relDrift) - Math.abs(a.relDrift) || (b.vol20_ann_pct || 0) - (a.vol20_ann_pct || 0))[0];
-    const cbNames = model.rows.filter(r => r.cbActive);
+    const hardCbNames = model.rows.filter(r => r.cbActive);
+    const dcWarnNames = model.rows.filter(r => r.dcSoftWarn);
     const hasDangerWarn = model.warnings.some(w => w.tone === "danger");
 
     bodyHtml = `
@@ -2856,19 +2912,21 @@ function renderActionCommandCard(model) {
           止盈减仓价 <strong style="color:var(--crimson);">${closest.trimPx ? fmtUSD(closest.trimPx) : "—"}</strong> &nbsp;|&nbsp;
           低吸补仓价 <strong style="color:var(--green);">${closest.buyPx ? fmtUSD(closest.buyPx) : "—"}</strong>
         </div>
-        <div class="watch-box ${cbNames.length ? 'warn' : ''}">
-          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:3px;">Alpha-5 防接飞刀熔断监控（仅锁买，不触发卖出）</div>
-          ${cbNames.length
-            ? cbNames.map(c => `<strong>${c.tk} 死叉警戒</strong>：现持仓不动，若跌破 ${c.buyPx ? fmtUSD(c.buyPx) : "下轨"} 自动锁死 $0 禁买，直至重返 SMA50 ($${c.sma50})`).join("；")
-            : `全部 5 只核心个股熔断指标正常 (CLEAR)，无死叉或跑输 -25% 告警。`}
+        <div class="watch-box ${(hardCbNames.length || dcWarnNames.length) ? 'warn' : ''}">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:3px;">Alpha-5 规则 2 熔断与死叉保护监控（v2）</div>
+          ${hardCbNames.length
+            ? hardCbNames.map(c => `<strong style="color:var(--crimson);">${c.tk} 硬熔断预锁</strong>：${c.cbReasons[0]}，跌破下轨自动锁死 $0 禁买`).join("；")
+            : dcWarnNames.length
+              ? dcWarnNames.map(c => `<strong>${c.tk} 死叉黄灯（半仓保护）</strong>：63d 相对表现 ${fmtPct(c.rel_63d_vs_schg_pct, 1)} 未触及 -25% 硬熔断；正常持有，若跌破 ${c.buyPx ? fmtUSD(c.buyPx) : "下轨"} 补仓上限减半，站上 SMA50 ($${c.sma50}) 自动解除`).join("；")
+              : `全部 5 只核心个股硬熔断 (63d≤-25%) 与死叉均正常 (CLEAR)。`}
         </div>
       </div>` : ""}
     `;
   }
 
-  const warnHtml = model.warnings.length > 0 && (hasOrders || model.warnings.some(w => w.tone === "danger" || !w.badge.includes("熔断警戒")))
+  const warnHtml = model.warnings.length > 0 && (hasOrders || model.warnings.some(w => w.tone === "danger" || (!w.badge.includes("熔断") && !w.badge.includes("死叉黄灯"))))
     ? `<div style="margin-top:10px;display:grid;gap:8px;">
-        ${model.warnings.filter(w => hasOrders || w.tone === "danger" || !w.badge.includes("熔断警戒")).map(w => `
+        ${model.warnings.filter(w => hasOrders || w.tone === "danger" || (!w.badge.includes("熔断") && !w.badge.includes("死叉黄灯"))).map(w => `
           <div style="padding:9px 12px;border:1px solid var(--border-strong);border-left:3.5px solid ${w.tone === 'danger' ? 'var(--crimson)' : 'var(--gold)'};background:${w.tone === 'danger' ? 'var(--crimson-soft)' : 'var(--gold-soft)'};font-size:12px;">
             <span class="pill ${w.tone === 'danger' ? 'pill-crimson' : 'pill-gold'}" style="margin-right:6px;">${w.badge}</span>
             <strong>${w.title}</strong> — <span style="color:var(--ink-secondary);">${w.detail}</span>

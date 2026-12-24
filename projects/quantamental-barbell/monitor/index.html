@@ -190,14 +190,22 @@
   .crumb-sep, .crumb-cur { color: var(--ink-muted); }
 
   .sec-nav {
-    display: flex; align-items: center; gap: 14px;
-    font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 11px;
+    font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
     white-space: nowrap;
   }
   .sec-nav a { color: var(--ink-secondary); }
   .sec-nav a:hover { color: var(--teal); text-decoration: none; }
 
-  .ops-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .ops-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .st-dot {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    margin-right: 6px; vertical-align: middle; flex-shrink: 0;
+  }
+  .st-dot.green { background: var(--green); }
+  .st-dot.oxford { background: var(--oxford); }
+  .st-dot.gold { background: var(--gold); }
+  .st-dot.crimson { background: var(--crimson); }
   .btn {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 5px 10px; font-size: 11.5px; font-weight: 600;
@@ -332,34 +340,146 @@
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 
-  /* Live tick highlight & phased entry wizard styles */
+  /* Live tick highlight & Unified Action Ticket (Entry / Rebalance) styles */
   @keyframes flashUp { 0% { background: rgba(9,129,92,0.22); } 100% { background: transparent; } }
   @keyframes flashDn { 0% { background: rgba(153,15,61,0.20); } 100% { background: transparent; } }
   .tick-up { animation: flashUp 1.1s ease-out; }
   .tick-dn { animation: flashDn 1.1s ease-out; }
   .feed-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--bar-muted); }
   .feed-dot.live { background: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.28); }
-  .entry-shell {
+
+  /* --- Unified Action Command Desk (Desk 01) --- */
+  .cmd-shell {
     background: var(--surface);
-    border: 1.5px solid var(--oxford);
-    border-top: 4px solid var(--oxford);
-    padding: 16px 18px;
-    margin-bottom: 28px;
+    border: 1px solid var(--border-strong);
+    border-top: 3.5px solid var(--slate);
+    padding: 16px 18px 18px;
   }
-  .entry-progress-track { height: 8px; background: var(--surface-alt); border: 1px solid var(--border-strong); margin: 8px 0 4px; overflow: hidden; }
+  .cmd-shell.mode-entry { border-top-color: var(--oxford); }
+  .cmd-shell.mode-rebal-action { border-top-color: var(--crimson); }
+  .cmd-shell.mode-rebal-clear { border-top-color: var(--green); }
+
+  .mode-tabs {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-tint);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .mode-tab {
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mode-tab + .mode-tab { border-left: 1px solid var(--border-strong); }
+  .mode-tab:hover { background: var(--surface-alt); color: var(--ink); }
+  .mode-tab.active-entry { background: var(--oxford); color: #fff; }
+  .mode-tab.active-rebal { background: var(--slate); color: #fff; }
+
+  .exec-clock-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 9px 12px;
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    margin: 12px 0 14px;
+    font-size: 11.8px;
+  }
+  .clock-item { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .clock-time { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+
+  .verdict-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 13px 15px;
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--green);
+    background: var(--green-soft);
+    margin-bottom: 12px;
+  }
+  .verdict-box.warn { border-left-color: var(--gold); background: var(--gold-soft); }
+  .verdict-box.danger { border-left-color: var(--crimson); background: var(--crimson-soft); }
+  .verdict-box.oxford { border-left-color: var(--oxford); background: var(--oxford-soft); }
+  .verdict-title { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--ink); margin: 0 0 2px; line-height: 1.2; }
+  .verdict-sub { font-size: 12.2px; color: var(--ink-secondary); margin: 0; }
+
+  .watch-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .watch-box {
+    padding: 10px 12px;
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    min-width: 0;
+  }
+  .watch-box.warn { background: var(--gold-soft); border-color: #dec293; }
+
+  .ticket-section-lbl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .ticket-foot {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .entry-progress-track { height: 8px; background: var(--surface-alt); border: 1px solid var(--border-strong); margin: 6px 0 10px; overflow: hidden; }
   .entry-progress-fill { height: 100%; background: var(--green); transition: width .22s ease; }
-  .entry-wave-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: stretch; }
-  .entry-wave {
-    background: var(--surface-tint); border: 1px solid var(--border-strong); padding: 12px 13px;
-    display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+
+  details.audit-proof {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 9px;
+    font-size: 11.8px;
+    color: var(--ink-secondary);
   }
-  .entry-wave.done { background: var(--green-soft); border-color: var(--green); }
-  .entry-radar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-top: 12px; }
-  .radar-card { padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--oxford); font-size: 11.6px; }
-  .radar-card.caution { border-left-color: var(--crimson); background: var(--crimson-soft); }
-  .radar-card.good { border-left-color: var(--green); background: var(--green-soft); }
-  .radar-card.steady { border-left-color: var(--gold); background: var(--gold-soft); }
-  @media (max-width: 1020px) { .entry-wave-grid { grid-template-columns: minmax(0, 1fr); } }
+  details.audit-proof summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--oxford);
+    list-style: none;
+  }
+  details.audit-proof summary::-webkit-details-marker { display: none; }
+  details.audit-proof[open] summary { margin-bottom: 8px; }
+  .lmt-tag { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+  .ord-tag {
+    display: inline-block; padding: 2px 6px; font-family: var(--font-mono); font-size: 10.5px;
+    font-weight: 600; background: var(--surface-alt); color: var(--ink); border-radius: 2px; white-space: nowrap;
+  }
+  @media (max-width: 860px) { .watch-strip { grid-template-columns: minmax(0, 1fr); } }
 
   /* --- Control Strip & Segmented Buttons --- */
   .ctrl-bar {
@@ -560,7 +680,7 @@
     .ops-inner { flex-wrap: wrap; gap: 7px; padding: 8px 0; }
     .crumb { white-space: normal; }
     .crumb-sep, .crumb-cur { display: none; }
-    .ops-actions { gap: 5px; }
+    .ops-actions { gap: 5px; flex-wrap: wrap; }
     .btn { padding: 5px 8px; font-size: 11px; }
     .container { padding: 18px 0 52px; }
     .head-status-box { text-align: left; }
@@ -572,6 +692,9 @@
     .panel { padding: 13px 11px; }
     .term-sub, .alert-body, .news-title { overflow-wrap: anywhere; }
     .search-input { width: 100%; min-width: 0; }
+    .mode-tabs { width: 100%; }
+    .mode-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 11px; }
+    .cmd-shell { padding: 13px 11px 14px; }
   }
 </style>
 </head>
@@ -623,18 +746,18 @@
       <span class="crumb-cur">Live Portfolio Monitor</span>
     </div>
     <nav class="sec-nav" aria-label="Terminal Sections">
-      <a href="#command">Alerts</a>
+      <a href="#command">Ticket</a>
       <a href="#holdings">Holdings</a>
-      <a href="#charts">Chart Desk</a>
-      <a href="#macro">Macro &amp; Econ</a>
+      <a href="#charts">Charts</a>
+      <a href="#macro">Macro</a>
       <a href="#news">News</a>
-      <a href="#kill">Kill Criteria</a>
+      <a href="#kill">Kill</a>
     </nav>
     <div class="ops-actions">
-      <span id="topAlertBadge" class="pill pill-green">0 Alerts</span>
-      <button class="btn btn-ghost" id="toggleEntryBtn" type="button" title="Toggle phased deployment wizard for 100% cash accounts">Entry Planner</button>
+      <span id="topAlertBadge" class="pill pill-green">0 Actions</span>
+      <button class="btn btn-ghost" id="toggleEntryBtn" type="button" title="Switch between Entry Mode (100% cash) and Rebalance Mode (steady state)">调仓模式</button>
       <button class="btn btn-ghost" id="liveFeedBtn" type="button" title="Configure 5-10s intraday live quote streaming"><span class="feed-dot" id="feedDot"></span> <span id="feedBtnText">Live Feed: EOD</span></button>
-      <button class="btn btn-primary" id="editPosBtn" type="button">Edit Positions</button>
+      <button class="btn btn-primary" id="editPosBtn" type="button">Positions</button>
       <a class="btn" href="../Master_Portfolio_Investment_Book.pdf" target="_blank" rel="noopener">PDF &darr;</a>
     </div>
   </div>
@@ -662,29 +785,22 @@
   <!-- Top 5 KPI Cards -->
   <div class="kpi-grid" id="kpiGrid"></div>
 
-  <!-- Optional Lifecycle Module: Phased Initial Deployment Desk (Collapsible & Hideable Once Deployed) -->
-  <section id="entryDesk" class="entry-shell" style="display:none;" aria-label="Phased Initial Deployment Wizard"></section>
-
   <!-- =====================================================================
-       SECTION 1: COMMAND CENTER & MECHANICAL ACTION ALERT QUEUE
+       SECTION 1: UNIFIED ACTION TICKET (ENTRY MODE <-> REBALANCE MODE)
        ===================================================================== -->
   <section class="block" id="command">
     <div class="sec-head">
       <div>
-        <span class="sec-num">Desk 01 &bull; Automated Trade Signal &amp; Risk Gate Engine</span>
-        <h2>Rebalance &amp; Risk Alert Queue</h2>
+        <span class="sec-num">Desk 01 &bull; Simplified Daily Execution Ticket &amp; Intraday Microstructure</span>
+        <h2>Today's Action Ticket (今日极简操作指令单)</h2>
       </div>
-      <div class="ctrl-group">
-        <span class="ctrl-lbl">Alert Preview</span>
-        <button class="seg sim-btn active" data-sim="live" type="button">Live Market</button>
-        <button class="seg sim-btn" data-sim="tsm_crash" type="button">Sim: TSM -32% (CB Halt)</button>
-        <button class="seg sim-btn" data-sim="lly_surge" type="button">Sim: LLY +38% (Trim)</button>
-        <button class="seg sim-btn" data-sim="bear_reclaim" type="button">Sim: -22% Dip Deploy</button>
-        <button class="seg sim-btn" data-sim="waterfall" type="button">Sim: -24% Waterfall Gate</button>
+      <div class="mode-tabs" role="tablist" aria-label="Operating Mode">
+        <button class="mode-tab" id="tabEntryBtn" role="tab" type="button">建仓模式 &middot; Entry (空仓分批)</button>
+        <button class="mode-tab" id="tabRebalBtn" role="tab" type="button">调仓模式 &middot; Rebalance (日常盯盘)</button>
       </div>
     </div>
-    <div id="simNotice" style="display:none;margin-bottom:12px;padding:9px 13px;background:var(--crimson-soft);border-left:3px solid var(--crimson);font-size:12.3px;"></div>
-    <div class="alert-grid" id="alertQueue"></div>
+
+    <div id="actionCommandCard" class="cmd-shell"></div>
   </section>
 
   <!-- =====================================================================
@@ -914,6 +1030,7 @@
     <div class="ctrl-bar" style="margin-bottom:12px;">
       <div class="ctrl-group">
         <span class="ctrl-lbl">Auto-Size Model</span>
+        <button class="seg preset-size" data-usd="0" type="button" style="border-color:var(--oxford);color:var(--oxford);">Empty ($0 Cash)</button>
         <button class="seg preset-size" data-usd="10000" type="button">$10K</button>
         <button class="seg preset-size" data-usd="30000" type="button">$30K Model</button>
         <button class="seg preset-size" data-usd="50000" type="button">$50K UCITS</button>
@@ -1029,8 +1146,10 @@
 const STORAGE_KEY = "qb_monitor_user_v1";
 const KILL_STORAGE_KEY = "qb_monitor_kill_v1";
 const FEED_STORAGE_KEY = "qb_monitor_feed_v2";
-const ENTRY_STORAGE_KEY = "qb_monitor_entry_v1";
+const ENTRY_STORAGE_KEY = "qb_monitor_entry_v2";
 const DEFAULT_WORKER_URL = "https://quantamental-quote-proxy.jermainechen404.workers.dev";
+const DEFENSE_TKS = new Set(["SGOV", "BRK-B", "GLDM"]);
+const ETF_WHOLE_TKS = new Set(["SCHG", "GLDM", "SGOV"]);
 
 const FINNHUB_MAP = { "BRK-B": "BRK.B" };
 const FINNHUB_REV = { "BRK.B": "BRK-B" };
@@ -1080,10 +1199,38 @@ let uiState = {
 let userPos = null; // { custom: bool, peakNav: num, shares: {tk: num}, injected12m: {tk: num} }
 let killAudit = {};
 let feedCfg = { mode: "worker", finnhubKey: "", useWs: true, workerUrl: DEFAULT_WORKER_URL, pollSec: 10 };
-let entryState = { open: false, deployed: false, seedNav: 30000, pace: "cautious", checked: {} };
+let entryState = { mode: "rebalance", seedNav: 30000, startDate: "", pace: "hybrid", filledUsd: {} };
 let pollTimer = null;
+let clockTimer = null;
 let finnhubWs = null;
 let wsRepaintPending = false;
+
+function todayLocalISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function countBusinessDays(startISO) {
+  if (!startISO) return 0;
+  const parts = startISO.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return 0;
+  const s = new Date(parts[0], parts[1] - 1, parts[2]);
+  const now = new Date();
+  const e = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (e <= s) return 0;
+  let days = 0;
+  const cur = new Date(s);
+  cur.setDate(cur.getDate() + 1);
+  while (cur <= e && days < 500) {
+    const wd = cur.getDay();
+    if (wd !== 0 && wd !== 6) days++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return days;
+}
 
 const fmtUSD = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtUSD0 = (v) => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
@@ -1127,8 +1274,15 @@ function loadLocalState() {
   } catch {}
   try {
     const es = JSON.parse(localStorage.getItem(ENTRY_STORAGE_KEY) || "null");
-    if (es) entryState = { ...entryState, ...es };
+    if (es) {
+      entryState = { ...entryState, ...es, filledUsd: es.filledUsd || {} };
+    } else {
+      // Carry forward seedNav from legacy v1 if user set one
+      const old = JSON.parse(localStorage.getItem("qb_monitor_entry_v1") || "null");
+      if (old && old.seedNav) entryState.seedNav = old.seedNav;
+    }
   } catch {}
+  if (!entryState.startDate) entryState.startDate = todayLocalISO();
 }
 
 // Apply optional live stream overrides + stress-preview overrides WITHOUT touching userPos
@@ -1224,30 +1378,38 @@ function computePortfolioModel() {
     return { ...h, shares: sh, value: val, prevValue: prevVal, isUsSitus };
   });
 
+  const isEmptyAccount = totalNav < 10;
   if (totalNav <= 0) totalNav = 1;
-  const effPeak = Math.max(eff.peakNav || totalNav, uiState.simMode === "live" ? totalNav : eff.peakNav);
-  const ddPct = ((totalNav / effPeak) - 1) * 100;
-  const dayPnlUsd = totalNav - totalPrevNav;
-  const dayPnlPct = totalPrevNav > 0 ? (dayPnlUsd / totalPrevNav) * 100 : 0;
+  const effPeak = isEmptyAccount ? (entryState.seedNav || 30000) : Math.max(eff.peakNav || totalNav, uiState.simMode === "live" ? totalNav : eff.peakNav);
+  const ddPct = isEmptyAccount ? 0 : ((totalNav / effPeak) - 1) * 100;
+  const dayPnlUsd = isEmptyAccount ? 0 : (totalNav - totalPrevNav);
+  const dayPnlPct = (!isEmptyAccount && totalPrevNav > 0) ? (dayPnlUsd / totalPrevNav) * 100 : 0;
 
   const sgovRow = rows.find(r => r.tk === "SGOV");
-  const sgovWt = sgovRow ? (sgovRow.value / totalNav) * 100 : 0;
+  const sgovWt = isEmptyAccount ? 100.0 : (sgovRow ? (sgovRow.value / totalNav) * 100 : 0);
   const vixNow = eff.gate.vix_now || 16;
 
   // Evaluate each holding
   const alerts = [];
+  const orders = [];     // Actionable executable orders for Rebalance Mode
+  const warnings = [];   // Non-order watches / governance blocks
   const enriched = rows.map(r => {
-    const currWt = (r.value / totalNav) * 100;
+    const currWt = isEmptyAccount ? 0 : (r.value / totalNav) * 100;
     const absDrift = currWt - r.target_wt;
-    const relDrift = r.target_wt > 0 ? ((currWt - r.target_wt) / r.target_wt) * 100 : 0;
+    const relDrift = (isEmptyAccount || r.target_wt <= 0) ? 0 : ((currWt - r.target_wt) / r.target_wt) * 100;
     const targetUsd = totalNav * (r.target_wt / 100);
     const deltaUsd = targetUsd - r.value; // + means buy, - means sell
     const deltaSh = r.price > 0 ? deltaUsd / r.price : 0;
 
+    // 20-day drawdown off recent high (for Entry Mode pullback detection)
+    const closes20 = (r.history && r.history.close) ? r.history.close.slice(-20) : [r.price];
+    const hi20 = Math.max(...closes20, r.price);
+    const dd20Pct = hi20 > 0 ? ((r.price / hi20) - 1) * 100 : 0;
+
     // Trigger C check for Alpha-5 (rolling 12m injections >= 2% NAV)
     const injUsd = Number((userPos.injected12m && userPos.injected12m[r.tk]) || 0);
     const cbReasons = [...(r.cb_reasons || [])];
-    if (r.is_alpha && injUsd >= totalNav * 0.02) {
+    if (r.is_alpha && !isEmptyAccount && injUsd >= totalNav * 0.02) {
       cbReasons.push(`Trigger C: 12m injections (${fmtUSD0(injUsd)}) >= 2% NAV`);
     }
     const cbActive = r.is_alpha && cbReasons.length > 0;
@@ -1262,21 +1424,24 @@ function computePortfolioModel() {
 
     let signal = "HOLD";
     let signalTone = "pill-muted";
-    let signalNote = "Within ±25% band";
+    let signalNote = isEmptyAccount ? "Pending Entry" : "Within ±25% band";
 
-    if (killBreached) {
+    if (!isEmptyAccount && killBreached) {
       signal = "EXIT (KILL)";
       signalTone = "pill-crimson";
       signalNote = "Quarterly Kill Criterion marked BREACH";
       alerts.push({
-        type: "halt",
-        badge: "FUNDAMENTAL EXIT",
-        badgeClass: "pill-crimson",
+        type: "halt", badge: "FUNDAMENTAL EXIT", badgeClass: "pill-crimson",
         title: `${r.tk} — Quarterly Kill Criterion Breached`,
-        body: `You flagged ${r.tk} as BREACH in Desk 06. Per IPS Volume IV, exit the position systematically and park proceeds in SGOV / BRK-B until IC replacement review.`,
+        body: `Desk 06 flagged ${r.tk} as BREACH. Exit 100% systematically and park proceeds in SGOV / BRK-B.`,
         ticket: `SELL 100% ${r.tk}: ${r.shares.toFixed(2)} sh (~${fmtUSD(r.value)})`
       });
-    } else if (r.tk === "SGOV") {
+      orders.push({
+        side: "SELL", badge: "清仓退出 (KILL)", badgeClass: "pill-crimson",
+        tk: r.tk, usd: r.value,
+        reason: "季报基本面触及 Kill 红线，清仓并暂泊 SGOV/BRK-B"
+      });
+    } else if (!isEmptyAccount && r.tk === "SGOV") {
       if (sgovWt > 12.0) {
         signal = "SWEEP";
         signalTone = "pill-gold";
@@ -1284,79 +1449,93 @@ function computePortfolioModel() {
         const dest = vixNow > 20 ? "100% BRK-B (VIX > 20)" : "50% SCHG / 50% BRK-B (VIX ≤ 20)";
         signalNote = `Sweep excess ${fmtUSD0(excessUsd)} → ${dest}`;
         alerts.push({
-          type: "sweep",
-          badge: "RULE 1 CASH SWEEP",
-          badgeClass: "pill-gold",
+          type: "sweep", badge: "RULE 1 CASH SWEEP", badgeClass: "pill-gold",
           title: `SGOV (${sgovWt.toFixed(1)}%) Exceeded 12.0% Upper Rail`,
-          body: `Cash accumulated above the 12% sweep ceiling. Redeploy excess down to 8.0% baseline into ${dest}.`,
+          body: `Redeploy excess above 8.0% baseline into ${dest}.`,
           ticket: `SELL ${fmtUSD(excessUsd)} SGOV → BUY ${dest}`
         });
+        orders.push({ side: "SELL", badge: "现金清扫", badgeClass: "pill-gold", tk: "SGOV", usd: excessUsd, reason: `SGOV (${sgovWt.toFixed(1)}%) 超 12% 上限，释放超额现金回 8%` });
+        if (vixNow > 20) {
+          orders.push({ side: "BUY", badge: "清扫买入", badgeClass: "pill-green", tk: "BRK-B", usd: excessUsd, reason: "VIX > 20，超额现金 100% 转入防御锚 BRK-B" });
+        } else {
+          orders.push({ side: "BUY", badge: "清扫买入", badgeClass: "pill-green", tk: "SCHG", usd: excessUsd / 2, reason: "VIX ≤ 20，超额现金 50% 补入核心 SCHG" });
+          orders.push({ side: "BUY", badge: "清扫买入", badgeClass: "pill-green", tk: "BRK-B", usd: excessUsd / 2, reason: "VIX ≤ 20，超额现金 50% 补入锚定 BRK-B" });
+        }
       } else if (sgovWt < 8.0 && ddPct > -20.0) {
         signal = "PROTECT FLOOR";
         signalTone = "pill-gold";
         signalNote = "Below 8.0% normal floor";
       }
-    } else if (relDrift >= 25.0) {
+    } else if (!isEmptyAccount && relDrift >= 25.0) {
       signal = "TRIM";
       signalTone = "pill-crimson";
       signalNote = `Sell ${fmtUSD0(Math.abs(deltaUsd))} (${Math.abs(deltaSh).toFixed(2)} sh)`;
       alerts.push({
-        type: "trim",
-        badge: "RULE 1 TRIM (减仓)",
-        badgeClass: "pill-crimson",
+        type: "trim", badge: "RULE 1 TRIM (减仓)", badgeClass: "pill-crimson",
         title: `${r.tk} Breached +25% Upper Drift Band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%)`,
-        body: `Relative drift reached +${relDrift.toFixed(1)}%. Harvest excess gains back to ${r.target_wt.toFixed(1)}% target weight and route cash to underweight sleeves or SGOV (up to 12% cap).`,
+        body: `Relative drift reached +${relDrift.toFixed(1)}%. Harvest gains back to ${r.target_wt.toFixed(1)}% target.`,
         ticket: `SELL ${r.tk}: ${Math.abs(deltaSh).toFixed(2)} sh (~${fmtUSD(Math.abs(deltaUsd))})`
       });
-    } else if (relDrift <= -25.0) {
+      orders.push({
+        side: "SELL", badge: "减仓止盈 (TRIM)", badgeClass: "pill-crimson",
+        tk: r.tk, usd: Math.abs(deltaUsd),
+        reason: `相对偏离 +${relDrift.toFixed(1)}% 突破 +25% 上轨，卖回 ${r.target_wt.toFixed(1)}% 目标仓位`
+      });
+    } else if (!isEmptyAccount && relDrift <= -25.0) {
       if (cbActive) {
         signal = "HALT (CB)";
         signalTone = "pill-crimson";
         signalNote = `CB Tripped — $0 into ${r.tk}`;
         const half = deltaUsd / 2;
         alerts.push({
-          type: "halt",
-          badge: "RULE 2 CIRCUIT BREAKER HALT (熔断禁买)",
-          badgeClass: "pill-crimson",
+          type: "halt", badge: "RULE 2 CIRCUIT BREAKER HALT (熔断禁买)", badgeClass: "pill-crimson",
           title: `${r.tk} Blocked from Automatic Dip-Buy (${relDrift.toFixed(1)}% rel. drift)`,
-          body: `${cbReasons.join(" | ")}. Mechanical Anti-Falling-Knife rule blocks all automatic buys ($0 injected into ${r.tk}) until Kill Criteria pass AND price reclaims SMA50.`,
+          body: `${cbReasons.join(" | ")}. $0 injected into ${r.tk}; route cash 50/50 to SGOV & BRK-B.`,
           ticket: `HALT ${r.tk} ($0) → REROUTE ${fmtUSD(half)} SGOV + ${fmtUSD(half)} BRK-B`
         });
+        orders.push({
+          side: "HALT", badge: "熔断禁买 ($0)", badgeClass: "pill-crimson",
+          tk: r.tk, usd: 0,
+          reason: `触发规则2防接飞刀（${cbReasons[0]}），锁死 $0 不补仓，直至站上 SMA50 ($${r.sma50})`
+        });
+        orders.push({ side: "BUY", badge: "改道防御", badgeClass: "pill-oxford", tk: "SGOV", usd: half, reason: `${r.tk} 熔断改道 50% 资金 → 短债避险` });
+        orders.push({ side: "BUY", badge: "改道防御", badgeClass: "pill-oxford", tk: "BRK-B", usd: half, reason: `${r.tk} 熔断改道 50% 资金 → 短久期锚` });
       } else {
         signal = "BUY";
         signalTone = "pill-green";
         signalNote = `Buy ${fmtUSD0(deltaUsd)} (${deltaSh.toFixed(2)} sh)`;
         alerts.push({
-          type: "buy",
-          badge: "RULE 1 BUY (补仓)",
-          badgeClass: "pill-green",
+          type: "buy", badge: "RULE 1 BUY (补仓)", badgeClass: "pill-green",
           title: `${r.tk} Breached -25% Lower Drift Band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%)`,
-          body: `All 3 Anti-Falling-Knife triggers CLEAR. Rebalance back to ${r.target_wt.toFixed(1)}% target weight funded from trimmed winners or SCHG (protecting 8% SGOV floor).`,
+          body: `All 3 Anti-Falling-Knife triggers CLEAR. Rebalance back to ${r.target_wt.toFixed(1)}% target.`,
           ticket: `BUY ${r.tk}: ${deltaSh.toFixed(2)} sh (~${fmtUSD(deltaUsd)})`
+        });
+        orders.push({
+          side: "BUY", badge: "偏离补仓 (BUY)", badgeClass: "pill-green",
+          tk: r.tk, usd: deltaUsd,
+          reason: `相对偏离 ${relDrift.toFixed(1)}% 触及 -25% 下轨且熔断正常，补回 ${r.target_wt.toFixed(1)}% 目标仓位`
         });
       }
     } else if (cbActive) {
       signal = "CB WATCH";
       signalTone = "pill-gold";
       signalNote = "CB armed (within drift band)";
-      alerts.push({
-        type: "sweep",
-        badge: "RULE 2 CB ARMED (WATCH)",
-        badgeClass: "pill-gold",
-        title: `${r.tk} Circuit Breaker Pre-Armed (No Immediate Sale — Buys Locked)`,
-        body: `${cbReasons.join(" | ")}. ${r.tk} remains inside its ±25% drift band (${currWt.toFixed(2)}% vs ${r.target_wt.toFixed(1)}%), so hold current shares—but automatic dip-buying is PRE-LOCKED to $0 if ${r.tk} falls to its -25% band (${buyPx ? fmtUSD(buyPx) : "N/A"}) until Kill Criteria pass and price reclaims SMA50 ($${r.sma50}).`,
-        ticket: `HOLD ${r.tk} | AUTO-BUY LOCKED ($0) BELOW ${buyPx ? fmtUSD(buyPx) : "N/A"} UNTIL PX > $${r.sma50}`
+      warnings.push({
+        tone: "warn",
+        badge: "熔断警戒（仅锁买不卖出）",
+        title: `${r.tk} 处于死叉警戒 — 现有仓位正常持有，自动补仓已预锁 $0`,
+        detail: `${cbReasons.join("；")}。当前未破 -25% 偏离线，无需卖出；但若跌破 ${buyPx ? fmtUSD(buyPx) : "下轨"} 自动禁买，直至季报通过且重返 SMA50 ($${r.sma50})。`
       });
     }
 
     return {
-      ...r, currWt, absDrift, relDrift, targetUsd, deltaUsd, deltaSh,
+      ...r, currWt, absDrift, relDrift, targetUsd, deltaUsd, deltaSh, dd20Pct,
       cbActive, cbReasons, trimPx, buyPx, signal, signalTone, signalNote, injUsd
     };
   });
 
   // Rule 3 Trend-Gated SGOV Dip-Buy Evaluation
-  if (ddPct <= -20.0) {
+  if (!isEmptyAccount && ddPct <= -20.0) {
     const isT2 = ddPct <= -30.0;
     const trancheUsd = totalNav * 0.04;
     if (eff.gate.gate_open) {
@@ -1365,49 +1544,52 @@ function computePortfolioModel() {
         badge: isT2 ? "RULE 3 TRANCHE 2 DEPLOY (抄底触发)" : "RULE 3 TRANCHE 1 DEPLOY (抄底触发)",
         badgeClass: "pill-oxford",
         title: `Drawdown (${ddPct.toFixed(1)}%) + Trend Confirmation Gate OPEN`,
-        body: `Confirmed by ${eff.gate.schg_above_sma50 ? `SCHG above SMA50 (${fmtPct(eff.gate.schg_vs_sma50_pct)})` : ""}${eff.gate.schg_above_sma50 && eff.gate.vix_reversal_ok ? " and " : ""}${eff.gate.vix_reversal_ok ? `VIX reversal (${eff.gate.vix_drop_from_peak_pct}% off ${eff.gate.vix_20d_peak} peak)` : ""}. Deploy 4.0% NAV from SGOV equally into SCHG and BRK-B.`,
+        body: `Deploy 4.0% NAV from SGOV equally into SCHG and BRK-B.`,
         ticket: `SELL ${fmtUSD(trancheUsd)} SGOV → BUY ${fmtUSD(trancheUsd/2)} SCHG + ${fmtUSD(trancheUsd/2)} BRK-B`
       });
+      const tag = isT2 ? "规则3·第2档抄底" : "规则3·第1档抄底";
+      orders.unshift(
+        { side: "BUY", badge: tag, badgeClass: "pill-oxford", tk: "BRK-B", usd: trancheUsd / 2, reason: `回撤 ${ddPct.toFixed(1)}% + 趋势门控开启，50% 抄底弹药买入 BRK-B` },
+        { side: "BUY", badge: tag, badgeClass: "pill-oxford", tk: "SCHG", usd: trancheUsd / 2, reason: `回撤 ${ddPct.toFixed(1)}% + 趋势门控开启，50% 抄底弹药买入 SCHG` },
+        { side: "SELL", badge: "提取弹药", badgeClass: "pill-gold", tk: "SGOV", usd: trancheUsd, reason: `释放 4.0% NAV 抄底弹药（保留剩余 SGOV 防线）` }
+      );
     } else {
-      alerts.unshift({
-        type: "sweep",
-        badge: "RULE 3 GATED — HOLD FIRE (瀑布保护)",
-        badgeClass: "pill-gold",
-        title: `Drawdown (${ddPct.toFixed(1)}%) Hit Trigger, But Trend Gate is CLOSED`,
-        body: `SCHG is ${fmtPct(eff.gate.schg_vs_sma50_pct)} vs SMA50 and VIX (${eff.gate.vix_now}) has NOT reversed ≥20% off a >30 peak. Hold SGOV dry powder to avoid 2000–2002 / 2008 premature deployment.`,
-        ticket: `HOLD ${sgovWt.toFixed(1)}% SGOV (${fmtUSD(sgovRow ? sgovRow.value : 0)}) — AWAIT SCHG > SMA50 OR VIX REVERSAL`
+      warnings.unshift({
+        tone: "danger",
+        badge: "瀑布保护拦截（HOLD FIRE）",
+        title: `组合回撤 ${ddPct.toFixed(1)}% 已达 -20% 线，但趋势门控关闭 — 严禁过早抄底`,
+        detail: `SCHG 仍低于 SMA50 (${fmtPct(eff.gate.schg_vs_sma50_pct)}) 且 VIX (${eff.gate.vix_now}) 未从 >30 高点回落 ≥20%。紧握 ${sgovWt.toFixed(1)}% SGOV (${fmtUSD(sgovRow ? sgovRow.value : 0)})，防止 2000/2008 年过早耗尽子弹。`
       });
     }
   }
 
   // DXY Stress Warning if >= +3% in 20d
   if (SNAP.dxy_stress && SNAP.dxy_stress.alert) {
-    alerts.push({
-      type: "sweep",
-      badge: "MACRO RISK ALERT",
-      badgeClass: "pill-gold",
-      title: `US Dollar Squeeze Alert (DXY ${SNAP.dxy_stress.level}, ${fmtPct(SNAP.dxy_stress.chg_20d_pct)} / 20d)`,
-      body: `Short-USD (DXY β = -0.49) is the portfolio's primary residual macro tilt. Estimated 20-day USD translation headwind: ${fmtPct(SNAP.dxy_stress.est_portfolio_impact_pct)}. Avoid adding unhedged EM/commodity beta.`,
-      ticket: `MONITOR ONLY — Retain 8% USD SGOV Shield`
+    warnings.push({
+      tone: "warn",
+      badge: "美元流动性压力",
+      title: `DXY 美元指数 20日急涨 ${fmtPct(SNAP.dxy_stress.chg_20d_pct)}（现 ${SNAP.dxy_stress.level}）`,
+      detail: `组合剩余主要宏观敞口为做空美元 (β=-0.49)，估算汇率拖累 ${fmtPct(SNAP.dxy_stress.est_portfolio_impact_pct)}。仅观察并保留 8% 美元 SGOV 护盾。`
     });
   }
 
   // Non-US Estate Tax Alert
-  if (usSitusNav >= 50000) {
-    alerts.push({
-      type: usSitusNav >= 60000 ? "trim" : "sweep",
-      badge: usSitusNav >= 60000 ? "ESTATE TAX BREACH" : "UCITS MIGRATION TRIGGER",
-      badgeClass: usSitusNav >= 60000 ? "pill-crimson" : "pill-gold",
-      title: `US-Situs Assets (${fmtUSD0(usSitusNav)}) ${usSitusNav >= 60000 ? "Exceed $60,000 Statutory Ceiling" : "Crossed $50,000 Warning Trigger"}`,
-      body: `Non-US tax residents face up to 40% US estate tax above $60,000 US-situs NAV. Migrate 45% SCHG core to an Ireland-domiciled UCITS US Growth ETF (also cuts dividend WHT 30% → 15%).`,
-      ticket: `ACTION: Schedule SCHG → Ireland UCITS Migration`
+  if (!isEmptyAccount && usSitusNav >= 50000) {
+    warnings.push({
+      tone: usSitusNav >= 60000 ? "danger" : "warn",
+      badge: usSitusNav >= 60000 ? "美股遗产税超限" : "UCITS 迁移预警",
+      title: `美股属地资产 ${fmtUSD0(usSitusNav)} ${usSitusNav >= 60000 ? "已超过 $60,000 法定红线" : "已触及 $50,000 预警线"}`,
+      detail: `非美税务居民超过 $60,000 面临最高 40% 美国遗产税。计划将 45% SCHG 迁移至爱尔兰 UCITS 美股成长 ETF（同时股息税 30%→15%）。`
     });
   }
 
   return {
     rows: enriched,
     alerts,
-    totalNav,
+    orders,
+    warnings,
+    isEmptyAccount,
+    totalNav: isEmptyAccount ? 0 : totalNav,
     effPeak,
     ddPct,
     dayPnlUsd,
@@ -1458,32 +1640,130 @@ function renderPulseTape() {
   document.getElementById("pulseTape").innerHTML = html;
 }
 
+// ============================================================================
+// INTRADAY MICROSTRUCTURE WINDOW & IBKR LIMIT ORDER OPTIMIZER
+// ============================================================================
+function getClockParts(tz) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  const h = Number(map.hour === "24" ? 0 : map.hour);
+  const m = Number(map.minute);
+  return { wd: map.weekday, h, m, mins: h * 60 + m, str: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}` };
+}
+
+function getMarketWindowStatus() {
+  const et = getClockParts("America/New_York");
+  const hk = getClockParts("Asia/Hong_Kong");
+  const isWkndEt = et.wd === "Sat" || et.wd === "Sun";
+  const isWkndHk = hk.wd === "Sat" || hk.wd === "Sun";
+
+  let usBadge = "休市 CLOSED", usCls = "pill-muted", usNote = "美股休市 · 建议美东 10:00–15:30 下单";
+  if (!isWkndEt) {
+    if (et.mins >= 600 && et.mins <= 930) {
+      usBadge = "最佳窗口 OPTIMAL"; usCls = "pill-green"; usNote = "点差最窄，直接按下方建议限价挂单";
+    } else if ((et.mins >= 570 && et.mins < 600) || (et.mins > 930 && et.mins <= 960)) {
+      usBadge = "避开开/收盘 AVOID"; usCls = "pill-gold"; usNote = "开收盘前/后30分钟价差偏宽，稍候下单";
+    } else if ((et.mins >= 240 && et.mins < 570) || (et.mins > 960 && et.mins <= 1200)) {
+      usBadge = "盘前/盘后 EXTENDED"; usCls = "pill-gold"; usNote = "流动性较薄，非必要勿在此期间建仓";
+    }
+  }
+
+  let hkBadge = "休市 CLOSED", hkCls = "pill-muted", hkNote = "港股休市 · 下个交易日 09:45–15:45 HKT";
+  if (!isWkndHk) {
+    if ((hk.mins >= 585 && hk.mins <= 715) || (hk.mins >= 795 && hk.mins <= 945)) {
+      hkBadge = "最佳窗口 OPTIMAL"; hkCls = "pill-green"; hkNote = "港股盘中流动佳，9008.HK 按 10股/手限价下单";
+    } else if ((hk.mins >= 570 && hk.mins < 585) || (hk.mins > 715 && hk.mins <= 720) || (hk.mins >= 780 && hk.mins < 795) || (hk.mins > 945 && hk.mins <= 960)) {
+      hkBadge = "竞价/开盘 AVOID"; hkCls = "pill-gold"; hkNote = "避开开收盘 15 分钟竞价宽价差";
+    } else if (hk.mins > 720 && hk.mins < 780) {
+      hkBadge = "午间休市 LUNCH"; hkCls = "pill-muted"; hkNote = "13:15 HKT 午盘稳定后挂单";
+    }
+  }
+
+  return {
+    etStr: `${et.wd} ${et.str} ET`, usBadge, usCls, usNote,
+    hkStr: `${hk.wd} ${hk.str} HKT`, hkBadge, hkCls, hkNote
+  };
+}
+
+function buildOrderMicrostructure(h, side, usdAmt) {
+  if (side === "HALT" || usdAmt <= 0) {
+    return {
+      dispTk: (h.tk === "IBIT" && uiState.btcVenue === "hkex") ? "9008.HK" : h.tk,
+      venue: (h.tk === "IBIT" && uiState.btcVenue === "hkex") ? "HKEX" : "US",
+      estShares: "0 sh",
+      limitStr: "锁死禁买 ($0)",
+      orderType: "禁止挂单"
+    };
+  }
+  const isBuy = side === "BUY";
+  if (h.tk === "IBIT" && uiState.btcVenue === "hkex") {
+    const px = (h.hkex_quote && h.hkex_quote.price_usd > 0) ? h.hkex_quote.price_usd : 0.461;
+    const lim = Math.round(px * (isBuy ? 1.0025 : 0.9975) * 1000) / 1000;
+    const lots = Math.max(1, Math.round((usdAmt / px) / 10));
+    const sh = lots * 10;
+    return {
+      dispTk: "9008.HK",
+      venue: "HKEX",
+      estShares: `${sh.toLocaleString()} sh (${lots}手)`,
+      limitStr: `${isBuy ? "≤" : "≥"} $${lim.toFixed(3)}`,
+      orderType: "HKEX LMT (10股/手)"
+    };
+  }
+  if (ETF_WHOLE_TKS.has(h.tk) || (h.tk === "IBIT" && uiState.btcVenue === "us")) {
+    const buf = h.tk === "SGOV" ? 0.0002 : (h.tk === "IBIT" ? 0.0010 : 0.0006);
+    const lim = h.price * (isBuy ? (1 + buf) : (1 - buf));
+    const sh = Math.max(1, Math.round(usdAmt / h.price));
+    return {
+      dispTk: h.tk,
+      venue: "US",
+      estShares: `${sh} sh (整股)`,
+      limitStr: `${isBuy ? "≤" : "≥"} $${lim.toFixed(2)}`,
+      orderType: "Whole LMT / MidPrice"
+    };
+  }
+  // High-priced US stocks -> IBKR Fractional via USD Cash Qty + Limit (DAY)
+  const lim = h.price * (isBuy ? 1.0015 : 0.9985);
+  const sh = usdAmt / h.price;
+  return {
+    dispTk: h.tk,
+    venue: "US",
+    estShares: `~${sh.toFixed(3)} sh (碎股)`,
+    limitStr: `${isBuy ? "≤" : "≥"} $${lim.toFixed(2)}`,
+    orderType: "USD Cash Qty + LMT"
+  };
+}
+
+function renderExecClockHtml() {
+  const w = getMarketWindowStatus();
+  return `<div class="exec-clock-bar" id="execClockBar">
+    <div class="clock-item">
+      <span style="font-weight:700;color:var(--ink-muted);text-transform:uppercase;font-size:10px;letter-spacing:.06em;">美股 US</span>
+      <span class="clock-time">${w.etStr}</span>
+      <span class="pill ${w.usCls}">${w.usBadge}</span>
+      <span style="color:var(--ink-secondary);">${w.usNote}</span>
+    </div>
+    <div class="clock-item">
+      <span style="font-weight:700;color:var(--ink-muted);text-transform:uppercase;font-size:10px;letter-spacing:.06em;">港股 HKEX</span>
+      <span class="clock-time">${w.hkStr}</span>
+      <span class="pill ${w.hkCls}">${w.hkBadge}</span>
+      <span style="color:var(--ink-secondary);">${w.hkNote}</span>
+    </div>
+  </div>`;
+}
+
 function renderCommandAndKpis(model) {
   const liveTag = uiState.lastLiveTick
     ? ` &bull; <span style="color:var(--green);font-weight:700;">Live Tick ${uiState.lastLiveTick}</span>`
     : "";
   document.getElementById("feedTimestamp").innerHTML =
     `Market Close: <strong>${SNAP.market_as_of}</strong> &bull; Built ${SNAP.generated_at_utc}${liveTag}`;
-  const entryPrompt = (!entryState.open && !entryState.deployed)
-    ? ` &bull; <a href="#" id="inlineEntryLink" style="color:var(--oxford);font-weight:600;">Building from cash? Open Entry Planner &rarr;</a>`
-    : "";
   document.getElementById("posModeLabel").innerHTML = (userPos.custom
-    ? `Mode: <strong style="color:var(--teal);">Custom Private Positions</strong> (Browser local)`
-    : `Mode: <strong>${fmtUSD0(userPos.peakNav)} Public Model</strong> (<a href="#" id="inlineEditLink">enter your shares</a>)`) + entryPrompt;
+    ? `Account: <strong style="color:var(--teal);">${model.isEmptyAccount ? "100% Cash ($0 Invested)" : "Custom Private Positions"}</strong> (<a href="#" id="inlineEditLink">edit shares</a>)`
+    : `Account: <strong>${fmtUSD0(userPos.peakNav)} Public Model</strong> (<a href="#" id="inlineEditLink">enter your shares</a>)`);
   const inlineEdit = document.getElementById("inlineEditLink");
   if (inlineEdit) inlineEdit.addEventListener("click", (e) => { e.preventDefault(); openPosModal(); });
-  const inlineEntry = document.getElementById("inlineEntryLink");
-  if (inlineEntry) inlineEntry.addEventListener("click", (e) => { e.preventDefault(); toggleEntryDesk(true); });
-
-  // Top Alert Badge
-  const badge = document.getElementById("topAlertBadge");
-  if (model.alerts.length === 0) {
-    badge.className = "pill pill-green";
-    badge.textContent = "All Clear (0)";
-  } else {
-    badge.className = "pill pill-crimson";
-    badge.textContent = `${model.alerts.length} Action Alert${model.alerts.length > 1 ? "s" : ""}`;
-  }
 
   // KPI Grid
   const regTone = model.regime.tone === "crimson" ? "neg" : model.regime.tone === "amber" ? "gold" : model.regime.tone === "oxford" ? "ox" : "pos";
@@ -1492,8 +1772,8 @@ function renderCommandAndKpis(model) {
   document.getElementById("kpiGrid").innerHTML = `
     <div class="kpi-cell">
       <div class="kpi-lbl">Tracked Portfolio NAV</div>
-      <div class="kpi-val">${fmtUSD(model.totalNav)}</div>
-      <div class="kpi-sub">1D P&amp;L: <span class="${chgClass(model.dayPnlUsd)}">${fmtUSD(model.dayPnlUsd)} (${fmtPct(model.dayPnlPct)})</span></div>
+      <div class="kpi-val">${model.isEmptyAccount ? "$0.00" : fmtUSD(model.totalNav)}</div>
+      <div class="kpi-sub">${model.isEmptyAccount ? "100% Cash &bull; Use Entry Mode below" : `1D P&amp;L: <span class="${chgClass(model.dayPnlUsd)}">${fmtUSD(model.dayPnlUsd)} (${fmtPct(model.dayPnlPct)})</span>`}</div>
     </div>
     <div class="kpi-cell">
       <div class="kpi-lbl">Drawdown vs. Peak NAV</div>
@@ -1517,63 +1797,7 @@ function renderCommandAndKpis(model) {
     </div>
   `;
 
-  // Sim notice
-  const sn = document.getElementById("simNotice");
-  if (model.simBanner) {
-    sn.style.display = "block";
-    sn.innerHTML = `<strong>${model.simBanner}</strong> <button class="seg" id="exitSimBtn" style="margin-left:8px;">Return to Live Data</button>`;
-    document.getElementById("exitSimBtn").addEventListener("click", () => {
-      uiState.simMode = "live";
-      document.querySelectorAll(".sim-btn").forEach(b => b.classList.toggle("active", b.dataset.sim === "live"));
-      document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("sim-active"));
-      renderAll();
-    });
-  } else {
-    sn.style.display = "none";
-  }
-
-  // Action Alert Queue
-  const qEl = document.getElementById("alertQueue");
-  const cbTrippedNames = model.rows.filter(r => r.cbActive).map(r => r.tk);
-  if (model.alerts.length === 0) {
-    // Find closest holding to +25% or -25% drift + closest Alpha to CB -25%
-    const nonCash = model.rows.filter(r => r.tk !== "SGOV");
-    const closestDrift = [...nonCash].sort((a, b) => Math.abs(b.relDrift) - Math.abs(a.relDrift) || (b.vol20_ann_pct || 0) - (a.vol20_ann_pct || 0))[0];
-    const alphas = model.rows.filter(r => r.is_alpha);
-    const worstAlpha = [...alphas].sort((a, b) => (a.rel_63d_vs_schg_pct || 0) - (b.rel_63d_vs_schg_pct || 0))[0];
-
-    qEl.innerHTML = `
-      <div class="alert-card clear">
-        <div class="alert-top">
-          <span class="alert-title">System All Clear — Zero Trades Required Today</span>
-          <span class="pill pill-green">HOLD &amp; COMPOUND</span>
-        </div>
-        <p class="alert-body">
-          All 10 sleeves sit inside their <strong>&plusmn;25% relative drift bands</strong>, SGOV (${model.sgovWt.toFixed(1)}%) sits cleanly inside the <strong>8%–12% cash rail</strong>, and ${cbTrippedNames.length ? `Circuit Breaker watch is active on ${cbTrippedNames.join(", ")}` : "zero Alpha-5 stocks have tripped a Circuit Breaker"}. Avoid discretionary overtrading.
-        </p>
-        <div class="alert-ticket">NEXT WATCH: ${closestDrift.tk} (${fmtPct(closestDrift.relDrift, 1)} rel. drift) &bull; Trim @ ${fmtUSD(closestDrift.trimPx)} | Buy @ ${fmtUSD(closestDrift.buyPx)}</div>
-      </div>
-      <div class="alert-card">
-        <div class="alert-top">
-          <span class="alert-title">Macro Regime &amp; Circuit-Breaker Safety Margin</span>
-          <span class="pill ${model.regime.tone === 'crimson' ? 'pill-crimson' : model.regime.tone === 'amber' ? 'pill-gold' : 'pill-green'}">${model.regime.state}</span>
-        </div>
-        <p class="alert-body">${model.regime.summary}</p>
-        <div class="alert-ticket">WEAKEST ALPHA 63D vs SCHG: ${worstAlpha.tk} (${fmtPct(worstAlpha.rel_63d_vs_schg_pct, 1)} vs -25.0% CB Trigger) &bull; Death Cross: ${worstAlpha.death_cross ? "YES" : "NO"}</div>
-      </div>
-    `;
-  } else {
-    qEl.innerHTML = model.alerts.map(a => `
-      <div class="alert-card ${a.type}">
-        <div class="alert-top">
-          <span class="alert-title">${a.title}</span>
-          <span class="pill ${a.badgeClass}">${a.badge}</span>
-        </div>
-        <p class="alert-body">${a.body}</p>
-        <div class="alert-ticket">${a.ticket}</div>
-      </div>
-    `).join("");
-  }
+  renderActionCommandCard(model);
 }
 
 function renderHoldingsTable(model) {
@@ -2080,7 +2304,6 @@ function renderAll() {
   const model = computePortfolioModel();
   renderPulseTape();
   renderCommandAndKpis(model);
-  renderEntryDesk(model);
   renderHoldingsTable(model);
   renderChartDesk(model);
   renderMacroCockpit();
@@ -2090,248 +2313,584 @@ function renderAll() {
 }
 
 // ============================================================================
-// OPTIONAL LIFECYCLE MODULE: PHASED INITIAL DEPLOYMENT DESK (100% CASH -> LIVE)
+// UNIFIED ACTION COMMAND ENGINE (SIMPLIFIED ENTRY MODE <-> REBALANCE MODE)
 // ============================================================================
-function toggleEntryDesk(forceOpen) {
-  entryState.open = typeof forceOpen === "boolean" ? forceOpen : !entryState.open;
-  if (entryState.open) entryState.deployed = false;
+function setOperatingMode(mode, scrollToDesk = false) {
+  entryState.mode = mode === "entry" ? "entry" : "rebalance";
   localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
   renderAll();
-  if (entryState.open) document.getElementById("entryDesk").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scrollToDesk) document.getElementById("command").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function getAlphaEntryAdvice(h) {
-  const ne = (h.fundamentals && h.fundamentals.next_earnings) ? ` (Earn ${h.fundamentals.next_earnings})` : "";
-  if (h.death_cross) {
-    return {
-      cls: "caution", badge: "25% STARTER ONLY", bCls: "pill-crimson",
-      note: `Live Death Cross ($${h.price.toFixed(2)} < SMA50 $${h.sma50} < SMA200 $${h.sma200}). Deploy 25% starter now; hold 75% until earnings verify Kill Criteria${ne} OR Px > $${h.sma50}.`
-    };
-  }
-  if ((h.vs_sma50_pct || 0) < 0 && (h.rsi14 || 50) <= 50) {
-    return {
-      cls: "good", badge: "40% PULLBACK ENTRY", bCls: "pill-green",
-      note: `Constructive dip (${fmtPct(h.vs_sma50_pct, 1)} vs SMA50, RSI ${h.rsi14}). Deploy 40% Tranche 1 now; leg 30% in 2 wks & 30% post-earnings${ne}.`
-    };
-  }
-  if ((h.rsi14 || 50) >= 68) {
-    return {
-      cls: "steady", badge: "30% STAGGERED", bCls: "pill-gold",
-      note: `Extended momentum (RSI ${h.rsi14}, ${fmtPct(h.vs_sma50_pct, 1)} vs SMA50). Start 30% now; wait for pullback toward $${h.sma50} or 2-week spacing for Tranches 2–3${ne}.`
-    };
-  }
-  return {
-    cls: "steady", badge: "40% / 30% / 30%", bCls: "pill-oxford",
-    note: `Healthy uptrend (${fmtPct(h.vs_sma50_pct, 1)} vs SMA50, RSI ${h.rsi14}). Deploy 40% Tranche 1 now; Tranche 2 in 2 weeks; Tranche 3 post-earnings${ne}.`
-  };
+function saveEntryState() {
+  localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
 }
 
-function renderEntryDesk(model) {
-  const el = document.getElementById("entryDesk");
-  const toggleBtn = document.getElementById("toggleEntryBtn");
-  toggleBtn.classList.toggle("btn-claret", entryState.open);
-  toggleBtn.classList.toggle("btn-ghost", !entryState.open);
-  toggleBtn.textContent = entryState.open ? "Entry: ON" : "Entry Planner";
-
-  if (!entryState.open) {
-    el.style.display = "none";
-    return;
-  }
-  el.style.display = "block";
-
+function syncEntryFillsToUserPos(model) {
   const seed = Math.max(1000, Number(entryState.seedNav) || 30000);
   const byTk = Object.fromEntries(model.rows.map(r => [r.tk, r]));
-  const btcLbl = uiState.btcVenue === "hkex" ? "9008.HK" : "IBIT";
-  const isCautious = entryState.pace === "cautious";
+  const shares = {};
+  const injected12m = {};
+  let deployedNonSgov = 0;
+  let permanentSgovUsd = 0;
 
-  // Build 3 actionable deployment waves (sum to 100.0% of seed capital)
-  const waves = isCautious ? [
-    {
-      id: "w1", title: "Wave 1 · Day 1 — Defensive Shield + 40% Equity/BTC Core",
-      timing: "Execute Today (10:00–15:30 ET; HKEX 09:45–15:45 HKT)",
-      note: "10Y yield near 5%: lock 100% of SGOV + BRK-B + GLDM defense immediately, plus initial 40% starter in SCHG, BTC & Alpha-5 (TSM capped at 25% starter due to Death Cross).",
-      allocs: [
-        ["SGOV", 8.0], ["BRK-B", 10.0], ["GLDM", 5.0],
-        ["SCHG", 18.0], ["IBIT", 1.5],
-        ["TSM", 1.75], ["LLY", 2.8], ["HWM", 2.8], ["AMZN", 1.6], ["MSFT", 1.6]
-      ]
-    },
-    {
-      id: "w2", title: "Wave 2 · Weeks 2–3 — Mid-Tranche Pullback / Spacing Add",
-      timing: "Deploy 10–14 trading days after Wave 1 (or on -5% SCHG dip)",
-      note: "Scale SCHG & healthy Alpha-5 names to 70% full weight; add remaining 50% of HKEX BTC; keep TSM second tranche gated on Jan 15 Q4 earnings or SMA50 reclaim.",
-      allocs: [
-        ["SCHG", 13.5], ["IBIT", 1.5],
-        ["TSM", 2.45], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
-      ]
-    },
-    {
-      id: "w3", title: "Wave 3 · Weeks 4–6 — Post-Earnings Final Completion",
-      timing: "After Jan 15–Feb 11 Q4 Earnings & Jan 27 FOMC Confirmation",
-      note: "Complete final 30% of SCHG & Alpha-5 once Q4 earnings verify zero Kill-Criteria breaches (GM/AWS/Azure/IGT) and FOMC rate path is digested.",
-      allocs: [
-        ["SCHG", 13.5],
-        ["TSM", 2.8], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
-      ]
+  SNAP.holdings.forEach(h => {
+    injected12m[h.tk] = 0;
+    const fUsd = Math.max(0, Number((entryState.filledUsd && entryState.filledUsd[h.tk]) || 0));
+    const px = byTk[h.tk] ? byTk[h.tk].price : h.price;
+    if (h.tk === "SGOV") {
+      permanentSgovUsd = fUsd;
+    } else {
+      shares[h.tk] = px > 0 ? Number((fUsd / px).toFixed(4)) : 0;
+      deployedNonSgov += fUsd;
     }
-  ] : [
-    {
-      id: "w1", title: "Wave 1 · Day 1 — 71% Core Beta, Defense & Alternatives",
-      timing: "Execute Today (Volume IV Institutional Charter)",
-      note: "Eliminate cash drag on structural beta & shields immediately: 100% of SCHG, BRK-B, GLDM, SGOV & BTC, plus 40% Wave-1 starter in Alpha-5 (TSM capped at 25%).",
-      allocs: [
-        ["SCHG", 45.0], ["BRK-B", 10.0], ["GLDM", 5.0], ["IBIT", 3.0], ["SGOV", 8.0],
-        ["TSM", 1.75], ["LLY", 2.8], ["HWM", 2.8], ["AMZN", 1.6], ["MSFT", 1.6]
-      ]
-    },
-    {
-      id: "w2", title: "Wave 2 · Weeks 2–3 — Alpha-5 Mid-Tranche Add",
-      timing: "Deploy in 2 weeks (or earlier on -5% single-stock dip w/o CB)",
-      note: "Bring LLY, HWM, AMZN, MSFT to 70% target weight; add TSM tranche after Jan 15 Q4 earnings verify GM > 53% or price reclaims SMA50.",
-      allocs: [
-        ["TSM", 2.45], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
-      ]
-    },
-    {
-      id: "w3", title: "Wave 3 · Weeks 4–6 — Alpha-5 Final 30% Completion",
-      timing: "Post-Earnings Confirmation (Early Feb 2027)",
-      note: "Complete final 30% of Alpha-5 sleeve after Q4 earnings reports confirm all fundamental Kill Criteria remain PASS.",
-      allocs: [
-        ["TSM", 2.8], ["LLY", 2.1], ["HWM", 2.1], ["AMZN", 1.2], ["MSFT", 1.2]
-      ]
-    }
-  ];
+  });
+  // Total SGOV = permanent SGOV shield + all remaining uninvested waiting cash (earns ~4.3% T-bill yield)
+  const sgovPx = byTk["SGOV"] ? byTk["SGOV"].price : 100.3;
+  const totalSgovUsd = Math.max(permanentSgovUsd, seed - deployedNonSgov);
+  shares["SGOV"] = Number((totalSgovUsd / sgovPx).toFixed(4));
 
-  let pctDone = 0;
-  waves.forEach(w => {
-    w.totalPct = w.allocs.reduce((a, b) => a + b[1], 0);
-    if (entryState.checked[w.id]) pctDone += w.totalPct;
+  userPos = { custom: true, peakNav: seed, shares, injected12m };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
+}
+
+function computeEntryPlan(model) {
+  const seed = Math.max(1000, Number(entryState.seedNav) || 30000);
+  const elapsedDays = countBusinessDays(entryState.startDate);
+  const tnxNow = (SNAP.yield_curve && SNAP.yield_curve.points && SNAP.yield_curve.points[2]) ? SNAP.yield_curve.points[2].yield : 4.5;
+  const vixNow = model.gate.vix_now || 16;
+  const macroStressed = (!model.gate.schg_above_sma50) || (vixNow >= 22.0) || (tnxNow >= 4.75);
+  const useStaggerCore = (entryState.pace !== "charter") && macroStressed;
+
+  const buyToday = [];
+  const waitList = [];
+  let totalFilledUsd = 0;
+
+  model.rows.forEach(h => {
+    const tgtUsd = seed * (h.target_wt / 100);
+    const filled = Math.min(tgtUsd, Math.max(0, Number((entryState.filledUsd && entryState.filledUsd[h.tk]) || 0)));
+    const filledFrac = tgtUsd > 0 ? filled / tgtUsd : 1;
+    totalFilledUsd += filled;
+
+    const isDef = DEFENSE_TKS.has(h.tk);
+    const isBtc = h.tk === "IBIT";
+    const pullback = ((h.rsi14 != null && h.rsi14 < 40) || (h.dd20Pct <= -5.0));
+    const ne = (h.fundamentals && h.fundamentals.next_earnings) ? h.fundamentals.next_earnings : null;
+    const dipPx = (h.history && h.history.close && h.history.close.length)
+      ? Math.max(...h.history.close.slice(-20), h.price) * 0.95
+      : h.price * 0.95;
+
+    let authFrac = 1.0;
+    let buyReason = "";
+    let waitCond = "";
+
+    if (isDef) {
+      authFrac = 1.0;
+      buyReason = h.tk === "SGOV" ? "永久 8% 短债底仓 · Day 1 一步到位" : "防御/短久期锚 · Day 1 一次建齐";
+    } else if (!h.is_alpha) {
+      if (!useStaggerCore) {
+        authFrac = 1.0;
+        buyReason = "宏观平稳 / Charter 模式 · Day 1 建齐消除踏空";
+      } else if (isBtc) {
+        // 3% BTC sleeve: clean 2-wave (50% / 50%)
+        if (filledFrac < 0.48) {
+          authFrac = 0.50;
+          buyReason = "10Y≥4.75% 分2波 · 第1波先建 50% 仓位";
+          waitCond = `第2波 (余50%): 满3交易日且回调(RSI<40/-5%)提前补齐，或最晚第 15 交易日`;
+        } else if (elapsedDays >= 15 || (elapsedDays >= 3 && pullback)) {
+          authFrac = 1.0;
+          buyReason = elapsedDays >= 15 ? `已满第 ${elapsedDays} 交易日最晚期限 · 补齐第2波` : `回调触发 (${h.dd20Pct.toFixed(1)}%) · 提前补齐第2波`;
+        } else {
+          authFrac = 0.50;
+          waitCond = `第2波 (余50%): 满3交易日且仍在回调，或还剩 ${Math.max(1, 15 - elapsedDays)} 个交易日到最晚期限`;
+        }
+      } else {
+        // SCHG 45% core: 3-wave adaptive (40% / 30% / 30%)
+        if (filledFrac < 0.38) {
+          authFrac = 0.40;
+          buyReason = `10Y=${tnxNow.toFixed(2)}% 高利率防御 · 第1波先建 40%`;
+          waitCond = `第2–3波 (余60%): 回踩 ≤ $${dipPx.toFixed(2)} (-5%) 或 RSI<40 提前加仓，最晚第 15 / 30 交易日`;
+        } else if (filledFrac < 0.68) {
+          if (elapsedDays >= 15 || (elapsedDays >= 3 && pullback)) {
+            authFrac = 0.70;
+            buyReason = elapsedDays >= 15 ? `满第 ${elapsedDays} 交易日 · 推进第2波至 70%` : `触及 -5%/RSI<40 回调区 · 提前加第2波至 70%`;
+            waitCond = `第3波 (余30%): 满5日再回调或最晚第 30 交易日补齐`;
+          } else {
+            authFrac = 0.40;
+            waitCond = `第2波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 15 - elapsedDays)} 交易日`;
+          }
+        } else if (filledFrac < 0.98) {
+          if (elapsedDays >= 30 || (elapsedDays >= 8 && pullback)) {
+            authFrac = 1.0;
+            buyReason = elapsedDays >= 30 ? `满第 ${elapsedDays} 交易日最晚期限 · 建齐 100%` : `回调触发 · 提前建齐最后 30%`;
+          } else {
+            authFrac = 0.70;
+            waitCond = `第3波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日`;
+          }
+        }
+      }
+    } else {
+      // Alpha-5 stocks: Death Cross Gate (25/40/35) vs Healthy 3-Wave Adaptive (40/30/30)
+      if (h.death_cross) {
+        if (filledFrac < 0.23) {
+          authFrac = 0.25;
+          buyReason = `死叉防接飞刀 · 仅建 25% 观察底仓（实证省 202bp 回撤）`;
+          waitCond = `死叉保护中 (余75%): 等${ne ? ` ${ne} 财报验证 +` : ""} 站上 SMA50 ($${h.sma50}) 再加第2–3波（最晚第 30/45 交易日）`;
+        } else if (filledFrac < 0.63) {
+          if (h.price > h.sma50 || elapsedDays >= 30) {
+            authFrac = 0.65;
+            buyReason = h.price > h.sma50 ? `已重返 SMA50 ($${h.sma50}) · 解除死叉加至 65%` : `满第 ${elapsedDays} 交易日上限 · 推进第2波至 65%`;
+            waitCond = `第3波 (余35%): 稳守 SMA50 或最晚第 45 交易日补齐`;
+          } else {
+            authFrac = 0.25;
+            waitCond = `死叉锁仓 (余75%): 需重返 SMA50 ($${h.sma50})${ne ? ` / ${ne} 财报确认` : ""}，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日`;
+          }
+        } else if (filledFrac < 0.98) {
+          if (h.price > h.sma50 || elapsedDays >= 45) {
+            authFrac = 1.0;
+            buyReason = h.price > h.sma50 ? `站稳 SMA50 · 补齐最后 35%` : `满第 45 交易日上限 · 补齐 100%`;
+          } else {
+            authFrac = 0.65;
+            waitCond = `第3波 (+35%): 重返 SMA50 ($${h.sma50}) 或还剩 ${Math.max(1, 45 - elapsedDays)} 交易日`;
+          }
+        }
+      } else {
+        // Healthy Alpha-5
+        if (filledFrac < 0.38) {
+          authFrac = 0.40;
+          buyReason = pullback ? `处于回调区 (${h.dd20Pct.toFixed(1)}%, RSI ${h.rsi14}) · 第1波建 40%` : `趋势健康 (RSI ${h.rsi14}) · 第1波建 40%`;
+          waitCond = pullback
+            ? `第2–3波 (余60%): 第1波满3日仍在回调即触发第2波，最晚第 15/30 交易日${ne ? ` (财报 ${ne})` : ""}`
+            : `第2–3波 (余60%): 回踩 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40 提前加仓，最晚第 15/30 交易日${ne ? ` (财报 ${ne})` : ""}`;
+        } else if (filledFrac < 0.68) {
+          if (elapsedDays >= 15 || (elapsedDays >= 3 && pullback)) {
+            authFrac = 0.70;
+            buyReason = elapsedDays >= 15 ? `满第 ${elapsedDays} 交易日 · 推进第2波至 70%` : `回调触发 (${h.dd20Pct.toFixed(1)}%) · 提前加第2波至 70%`;
+            waitCond = `第3波 (余30%): 满5日再回调${ne ? `或 ${ne} 财报后` : ""}，最晚第 30 交易日`;
+          } else {
+            authFrac = 0.40;
+            waitCond = `第2波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 15 - elapsedDays)} 交易日`;
+          }
+        } else if (filledFrac < 0.98) {
+          if (elapsedDays >= 30 || (elapsedDays >= 8 && pullback)) {
+            authFrac = 1.0;
+            buyReason = elapsedDays >= 30 ? `满第 ${elapsedDays} 交易日最晚期限 · 建齐 100%` : `回调触发 · 提前补齐最后 30%`;
+          } else {
+            authFrac = 0.70;
+            waitCond = `第3波 (+30%): 跌至 ≤ $${dipPx.toFixed(2)} (-5%) / RSI<40，或还剩 ${Math.max(1, 30 - elapsedDays)} 交易日${ne ? ` (财报 ${ne})` : ""}`;
+          }
+        }
+      }
+    }
+
+    const authUsd = tgtUsd * authFrac;
+    const buyUsd = Math.max(0, authUsd - filled);
+    const remAfterToday = Math.max(0, tgtUsd - Math.max(filled, authUsd));
+
+    if (buyUsd >= 20) {
+      buyToday.push({
+        h, tk: h.tk, usd: buyUsd,
+        pctOfTgt: Math.round(authFrac * 100),
+        micro: buildOrderMicrostructure(h, "BUY", buyUsd),
+        reason: buyReason
+      });
+    }
+    if (remAfterToday >= 20) {
+      waitList.push({
+        h, tk: h.tk,
+        dispTk: (h.tk === "IBIT" && uiState.btcVenue === "hkex") ? "9008.HK" : h.tk,
+        remUsd: remAfterToday,
+        filledPct: Math.round(filledFrac * 100),
+        afterTodayPct: Math.round(Math.max(filledFrac, authFrac) * 100),
+        cond: waitCond || `最晚第 30 交易日补齐剩余仓位`
+      });
+    }
   });
 
-  const alphas = model.rows.filter(r => r.is_alpha);
-  const radarHtml = alphas.map(a => {
-    const adv = getAlphaEntryAdvice(a);
-    return `<div class="radar-card ${adv.cls}">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-        <strong style="font-family:var(--font-mono);font-size:13px;">${a.tk} ($${a.price.toFixed(2)})</strong>
-        <span class="pill ${adv.bCls}">${adv.badge}</span>
-      </div>
-      <div style="color:var(--ink-secondary);line-height:1.42;">${adv.note}</div>
-    </div>`;
-  }).join("");
+  const buyTodaySum = buyToday.reduce((s, x) => s + x.usd, 0);
+  const waitSum = waitList.reduce((s, x) => s + x.remUsd, 0);
+  const pctDone = (totalFilledUsd / seed) * 100;
+  return { seed, elapsedDays, tnxNow, vixNow, macroStressed, useStaggerCore, buyToday, waitList, buyTodaySum, waitSum, totalFilledUsd, pctDone };
+}
 
-  el.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px;">
-      <div>
-        <div class="kicker" style="color:var(--oxford);margin-bottom:3px;">Lifecycle Mode &bull; Empty Cash &rarr; Full Deployment (Hideable Once Complete)</div>
-        <h2 style="font-family:var(--font-serif);font-size:21px;margin:0 0 4px;">Phased Initial Entry Planner (空仓分批建仓向导)</h2>
-        <div style="font-size:12.4px;color:var(--ink-secondary);">
-          Live technical sizing for deploying fresh cash into the 10-asset barbell. Check off waves as fills execute, sync directly into your Live Positions, and hide this module once 100% invested.
+function renderOrderTicketTable(rowsHtml, showMarkCol = false) {
+  return `<div class="table-wrap">
+    <table class="booktabs">
+      <thead>
+        <tr>
+          <th>指令</th>
+          <th>标的</th>
+          <th class="num">操作金额</th>
+          <th class="num">约合股数 / 手数</th>
+          <th class="num">建议限价 (Limit)</th>
+          <th>IBKR 订单类型</th>
+          <th>一句话触发原因</th>
+          ${showMarkCol ? `<th class="num">执行标记</th>` : ""}
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  </div>`;
+}
+
+function renderActionCommandCard(model) {
+  const isEntry = entryState.mode === "entry";
+  const shell = document.getElementById("actionCommandCard");
+  const tabEntry = document.getElementById("tabEntryBtn");
+  const tabRebal = document.getElementById("tabRebalBtn");
+  const topToggle = document.getElementById("toggleEntryBtn");
+  const badge = document.getElementById("topAlertBadge");
+
+  tabEntry.className = `mode-tab ${isEntry ? "active-entry" : ""}`;
+  tabRebal.className = `mode-tab ${!isEntry ? "active-rebal" : ""}`;
+  topToggle.textContent = isEntry ? "建仓模式" : "调仓模式";
+  topToggle.classList.toggle("btn-claret", isEntry);
+  topToggle.classList.toggle("btn-ghost", !isEntry);
+
+  if (isEntry) {
+    shell.className = "cmd-shell mode-entry";
+    const plan = computeEntryPlan(model);
+    if (plan.buyToday.length > 0) {
+      badge.className = "pill pill-oxford";
+      badge.textContent = `${plan.buyToday.length} Buys Today`;
+    } else if (plan.pctDone >= 99) {
+      badge.className = "pill pill-green";
+      badge.textContent = "100% Deployed";
+    } else {
+      badge.className = "pill pill-green";
+      badge.textContent = "Wait Waves 2–3";
+    }
+
+    const buyRowsHtml = plan.buyToday.map(item => `<tr>
+      <td><span class="pill pill-green">BUY</span></td>
+      <td><span class="tk-cell">${item.micro.dispTk}</span><span class="tk-sub">${item.h.sleeve} · 建至 ${item.pctOfTgt}%</span></td>
+      <td class="num"><strong>${fmtUSD(item.usd)}</strong></td>
+      <td class="num" style="font-family:var(--font-mono);">${item.micro.estShares}</td>
+      <td class="num"><span class="lmt-tag">${item.micro.limitStr}</span><span class="tk-sub">现价 $${item.micro.venue === "HKEX" ? ((item.h.hkex_quote && item.h.hkex_quote.price_usd) || 0.461).toFixed(3) : item.h.price.toFixed(2)}</span></td>
+      <td><span class="ord-tag">${item.micro.orderType}</span></td>
+      <td style="font-size:11.8px;color:var(--ink-secondary);">${item.reason}</td>
+      <td class="num"><button class="seg mark-one-btn" data-tk="${item.tk}" data-usd="${item.usd.toFixed(2)}" type="button">✓ 已买</button></td>
+    </tr>`).join("");
+
+    const waitRowsHtml = plan.waitList.map(w => `<tr>
+      <td><span class="tk-cell">${w.dispTk}</span></td>
+      <td class="num"><strong>${fmtUSD(w.remUsd)}</strong></td>
+      <td class="num" style="font-family:var(--font-mono);">${w.afterTodayPct}% / 100%<span class="tk-sub">已成交 ${w.filledPct}%</span></td>
+      <td style="font-size:11.8px;color:var(--ink-secondary);">${w.cond}</td>
+    </tr>`).join("");
+
+    const hasUsBuys = plan.buyToday.some(x => x.micro.venue === "US");
+    const hasHkBuys = plan.buyToday.some(x => x.micro.venue === "HKEX");
+
+    let verdictHtml = "";
+    if (plan.pctDone >= 99.0) {
+      verdictHtml = `<div class="verdict-box">
+        <div>
+          <div class="verdict-title"><span class="st-dot green"></span>建仓已 100% 完成 — 切换至日常调仓模式</div>
+          <p class="verdict-sub">全部 ${fmtUSD0(plan.seed)} 目标仓位已部署完毕，接下来只需进入「调仓模式」按 ±25% 偏离和熔断规则盯盘即可。</p>
+        </div>
+        <button class="btn btn-primary" id="switchToRebalDoneBtn" type="button">切换到调仓模式 &rarr;</button>
+      </div>`;
+    } else if (plan.buyToday.length > 0) {
+      verdictHtml = `<div class="verdict-box oxford">
+        <div>
+          <div class="verdict-title"><span class="st-dot oxford"></span>今日建仓指令：买入 ${plan.buyToday.length} 笔，合计 ${fmtUSD(plan.buyTodaySum)}（占总资金 ${(plan.buyTodaySum / plan.seed * 100).toFixed(1)}%）</div>
+          <p class="verdict-sub">当前宏观状态：10Y <strong>${plan.tnxNow.toFixed(2)}%</strong> · VIX <strong>${plan.vixNow}</strong> → <strong>${plan.useStaggerCore ? "高利率防御分批模式（实证最优）" : "Charter 71/29 核心一步到位"}</strong>。未建仓的 <strong>${fmtUSD(plan.waitSum)}</strong> 暂泊 SGOV (~4.3% 计息)，杜绝闲置损耗。</p>
+        </div>
+        <span class="pill pill-oxford">Day ${plan.elapsedDays + 1}</span>
+      </div>`;
+    } else {
+      verdictHtml = `<div class="verdict-box">
+        <div>
+          <div class="verdict-title"><span class="st-dot green"></span>今日无需建仓操作 — 等待下一批触发条件</div>
+          <p class="verdict-sub">今日授权仓位已全部买齐（已建 ${plan.pctDone.toFixed(1)}%）。剩余 ${fmtUSD(plan.waitSum)} 暂泊 SGOV 计息，一旦下方任一标的触发回调、站上 SMA50 或到达 15/30 日期限，将自动跳入今日买入清单。</p>
+        </div>
+        <span class="pill pill-green">WAIT · Day ${plan.elapsedDays + 1}</span>
+      </div>`;
+    }
+
+    shell.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <div class="ctrl-group">
+          <label style="font-size:11.5px;font-weight:700;">建仓总资金 ($):
+            <input class="pos-input" id="entrySeedInput" type="number" step="500" min="1000" value="${plan.seed}" />
+          </label>
+          <label style="font-size:11.5px;font-weight:700;">起始日:
+            <input class="pos-input" id="entryDateInput" type="date" style="width:128px;text-align:left;" value="${entryState.startDate}" />
+          </label>
+          <button class="seg ${entryState.pace !== 'charter' ? 'active' : ''}" id="paceHybridBtn" type="button" title="高利率/高波动时3波分批，平稳牛市核心一步到位（2000-2026实证最优）">Regime-Hybrid (推荐)</button>
+          <button class="seg ${entryState.pace === 'charter' ? 'active' : ''}" id="paceCharterBtn" type="button" title="核心71%第一天一次买齐，仅Alpha-5分3波">Charter 71/29</button>
+        </div>
+        <div class="ctrl-group">
+          <button class="btn btn-ghost" id="resetEmptyEntryBtn" type="button">设为 100% 空仓 ($0)</button>
+          <button class="btn btn-ghost" id="importFromPosBtn" type="button">从实时持仓导入进度</button>
         </div>
       </div>
-      <div class="ctrl-group">
-        <label style="font-size:11.5px;font-weight:700;">Seed Capital ($):
-          <input class="pos-input" id="entrySeedInput" type="number" step="500" min="1000" value="${seed}" />
-        </label>
-        <button class="seg ${isCautious ? 'active' : ''}" id="paceCautiousBtn" type="button">10Y≥5% Cautious (3-Wave)</button>
-        <button class="seg ${!isCautious ? 'active' : ''}" id="paceCharterBtn" type="button">Charter (71% Day 1)</button>
+
+      ${renderExecClockHtml()}
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:11.8px;">
+        <span><strong>建仓总进度：</strong>${plan.pctDone.toFixed(1)}% (${fmtUSD0(plan.totalFilledUsd)} / ${fmtUSD0(plan.seed)}) &bull; 已进行 <strong>${plan.elapsedDays}</strong> 个交易日</span>
+        <span style="color:var(--ink-muted);">所有订单建议设 <strong>DAY 当日有效</strong>；碎股用 <code>USD 金额 + Limit</code>，ETF 用 <code>整股 Limit/MidPrice</code></span>
       </div>
-    </div>
+      <div class="entry-progress-track"><div class="entry-progress-fill" style="width:${Math.min(100, plan.pctDone)}%;"></div></div>
 
-    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
-      <span><strong>Deployment Progress:</strong> ${pctDone.toFixed(1)}% deployed (${fmtUSD0(seed * pctDone / 100)} of ${fmtUSD0(seed)})</span>
-      <div class="ctrl-group">
-        <button class="btn btn-primary" id="syncWavesToPosBtn" type="button">Sync Checked Waves &rarr; My Live Positions</button>
-        <button class="btn" id="finishDeployBtn" type="button">Mark Fully Deployed &amp; Hide</button>
-      </div>
-    </div>
-    <div class="entry-progress-track"><div class="entry-progress-fill" style="width:${Math.min(100, pctDone)}%;"></div></div>
+      ${verdictHtml}
 
-    <div style="margin-top:12px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);">Live Alpha-5 Entry Timing Radar (Driven by Today's SMA50 / SMA200 / RSI / Earnings)</div>
-    <div class="entry-radar-grid">${radarHtml}</div>
-
-    <div class="entry-wave-grid">
-      ${waves.map(w => {
-        const done = !!entryState.checked[w.id];
-        const waveUsd = seed * w.totalPct / 100;
-        const lines = w.allocs.map(([tk, pct]) => {
-          const r = byTk[tk];
-          const usd = seed * pct / 100;
-          const sh = r && r.price > 0 ? (usd / r.price) : 0;
-          const lbl = tk === "IBIT" ? btcLbl : tk;
-          return `<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;padding:2px 0;border-bottom:1px dashed var(--border);">
-            <span><strong>${lbl}</strong> (${pct.toFixed(2).replace(/\.00$/, "")}%)</span>
-            <span>${fmtUSD0(usd)} · ${tk === "IBIT" && uiState.btcVenue === "hkex" ? "HKEX lots" : sh.toFixed(2) + " sh"}</span>
-          </div>`;
-        }).join("");
-        return `<div class="entry-wave ${done ? 'done' : ''}">
+      ${plan.buyToday.length > 0 ? `
+        <div class="ticket-section-lbl">
+          <span><span class="st-dot green"></span>今日可执行下单清单 (BUY TODAY · ${plan.buyToday.length} 笔)</span>
+          <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-muted);">限价已按流动性加 0.02%–0.25% 防滑点缓冲，成交后点击右侧同步</span>
+        </div>
+        ${renderOrderTicketTable(buyRowsHtml, true)}
+        <div class="ticket-foot">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-              <strong style="font-size:12.5px;color:var(--ink);">${w.title}</strong>
-              <span class="pill ${done ? 'pill-green' : 'pill-oxford'}">${w.totalPct.toFixed(1)}% · ${fmtUSD0(waveUsd)}</span>
-            </div>
-            <div style="font-size:11px;font-weight:600;color:var(--teal-dark);margin-bottom:4px;">${w.timing}</div>
-            <div style="font-size:11.3px;color:var(--ink-secondary);margin-bottom:8px;line-height:1.42;">${w.note}</div>
-            <div style="margin-bottom:10px;">${lines}</div>
+            <strong>今日下单小计：${fmtUSD(plan.buyTodaySum)}</strong>
+            ${plan.waitSum >= 20 ? ` &nbsp;|&nbsp; <span style="color:var(--oxford);font-weight:600;">待建仓闲置资金 ${fmtUSD(plan.waitSum)} 建议暂买 SGOV 计息（总 SGOV ≈ ${fmtUSD(plan.seed * 0.08 + plan.waitSum)}）</span>` : ""}
           </div>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.8px;font-weight:700;cursor:pointer;padding-top:6px;border-top:1px solid var(--border);">
-            <input type="checkbox" class="wave-chk" data-wid="${w.id}" ${done ? "checked" : ""} /> ${done ? "Executed ✓" : "Mark Wave Executed"}
-          </label>
-        </div>`;
-      }).join("")}
-    </div>
-  `;
+          <div class="ctrl-group">
+            ${(hasUsBuys && hasHkBuys) ? `<button class="btn" id="markUsFilledBtn" type="button">✓ 仅标记美股已成交 (留 9008.HK 港股时段)</button>` : ""}
+            <button class="btn btn-primary" id="markAllFilledBtn" type="button">✓ 今日全部已成交 &rarr; 同步到我的持仓</button>
+          </div>
+        </div>
+      ` : ""}
 
-  document.getElementById("entrySeedInput").addEventListener("change", (e) => {
-    entryState.seedNav = Math.max(1000, Number(e.target.value) || 30000);
-    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
-    renderEntryDesk(model);
-  });
-  document.getElementById("paceCautiousBtn").addEventListener("click", () => {
-    entryState.pace = "cautious";
-    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
-    renderEntryDesk(model);
-  });
-  document.getElementById("paceCharterBtn").addEventListener("click", () => {
-    entryState.pace = "charter";
-    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
-    renderEntryDesk(model);
-  });
-  el.querySelectorAll(".wave-chk").forEach(chk => {
-    chk.addEventListener("change", () => {
-      entryState.checked[chk.dataset.wid] = chk.checked;
-      localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
-      renderEntryDesk(model);
+      ${plan.waitList.length > 0 ? `
+        <div class="ticket-section-lbl" style="margin-top:16px;">
+          <span><span class="st-dot gold"></span>暂缓分批清单 (WAIT LIST · 剩余 ${fmtUSD(plan.waitSum)})</span>
+          <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-muted);">无需盯盘猜顶底 — 满足任一条件即自动升至上方买入清单</span>
+        </div>
+        <div class="table-wrap">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>标的</th>
+                <th class="num">剩余待建 ($)</th>
+                <th class="num">进度</th>
+                <th>下一批明确触发条件（提前回调 OR 最晚期限）</th>
+              </tr>
+            </thead>
+            <tbody>${waitRowsHtml}</tbody>
+          </table>
+        </div>
+      ` : ""}
+
+      <details class="audit-proof">
+        <summary>▸ 为什么这套建仓规则是实证最优？（点击查看 2000–2026 滚动回测审计证据）</summary>
+        <div style="line-height:1.58;">
+          基于 <strong>2018–2025（360 个滚动1年起点）</strong>、<strong>高利率/压力期（10Y≥4% 或 VIX≥20，237 个起点）</strong>、<strong>3 次大跌前夜（2020 COVID / 2022 熊市 / 2025 关税冲击）</strong> 及 <strong>2000–2010 失落十年（242 个起点）</strong> 严控零前视偏差回测：
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>Regime-Hybrid Adaptive（本页默认）</strong>在高利率期拿下全场最高夏普（<code>1.395</code> vs 梭哈 <code>1.392</code> / 纯定投 <code>1.391</code>），将 5% 尾部最差收益改善 <code>+67 bp</code>，而在三次崩盘前夜建仓全部跑赢梭哈（2020-02 省 <code>280 bp</code> 回撤且多赚 <code>+4.3%</code>；2025-02 省 <code>240 bp</code> 回撤且多赚 <code>+3.0%</code>）。</li>
+            <li><strong>为何必须带 15/30 日最晚期限？</strong>纯等技术面回调不设期限（S6）平均需 <code>63.3</code> 个交易日才能建完，大牛市拖累高达 <code>-171 bp</code>；设 15/30 日上限既捕获回调又杜绝长期踏空。</li>
+            <li><strong>为何 TSM 死叉只建 25% 底仓？</strong>检验历史上 <code>N=346</code> 次 Alpha-5 死叉建仓，25% 观察仓 + SMA50 门控使 60 日平均最大回撤从 <code>-15.35%</code> 降至 <code>-13.33%</code>（立省 <code>202 bp</code> 防接飞刀保护）。</li>
+          </ul>
+        </div>
+      </details>
+    `;
+
+    // Wire Entry Mode interactions
+    document.getElementById("entrySeedInput").addEventListener("change", (e) => {
+      entryState.seedNav = Math.max(1000, Number(e.target.value) || 30000);
+      saveEntryState();
+      renderAll();
     });
-  });
-  document.getElementById("syncWavesToPosBtn").addEventListener("click", () => {
-    const shares = {};
-    const injected12m = {};
-    let deployedUsd = 0;
-    SNAP.holdings.forEach(h => { shares[h.tk] = 0; injected12m[h.tk] = 0; });
-    waves.forEach(w => {
-      if (!entryState.checked[w.id]) return;
-      w.allocs.forEach(([tk, pct]) => {
-        const r = byTk[tk];
-        const usd = seed * pct / 100;
-        if (r && r.price > 0) shares[tk] = Number((shares[tk] + usd / r.price).toFixed(4));
-        deployedUsd += usd;
+    document.getElementById("entryDateInput").addEventListener("change", (e) => {
+      entryState.startDate = e.target.value || todayLocalISO();
+      saveEntryState();
+      renderAll();
+    });
+    document.getElementById("paceHybridBtn").addEventListener("click", () => {
+      entryState.pace = "hybrid";
+      saveEntryState();
+      renderAll();
+    });
+    document.getElementById("paceCharterBtn").addEventListener("click", () => {
+      entryState.pace = "charter";
+      saveEntryState();
+      renderAll();
+    });
+    document.getElementById("resetEmptyEntryBtn").addEventListener("click", () => {
+      entryState.filledUsd = {};
+      entryState.startDate = todayLocalISO();
+      saveEntryState();
+      const emptySh = {};
+      const emptyInj = {};
+      SNAP.holdings.forEach(h => { emptySh[h.tk] = 0; emptyInj[h.tk] = 0; });
+      userPos = { custom: true, peakNav: entryState.seedNav, shares: emptySh, injected12m: emptyInj };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
+      renderAll();
+    });
+    document.getElementById("importFromPosBtn").addEventListener("click", () => {
+      const seed = Math.max(1000, Number(entryState.seedNav) || 30000);
+      const imported = {};
+      model.rows.forEach(r => {
+        const cap = seed * (r.target_wt / 100);
+        imported[r.tk] = Math.min(cap, Math.max(0, r.value));
+      });
+      entryState.filledUsd = imported;
+      saveEntryState();
+      renderAll();
+    });
+    shell.querySelectorAll(".mark-one-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tk = btn.dataset.tk;
+        const add = Number(btn.dataset.usd) || 0;
+        entryState.filledUsd[tk] = (Number(entryState.filledUsd[tk]) || 0) + add;
+        saveEntryState();
+        syncEntryFillsToUserPos(model);
+        renderAll();
       });
     });
-    // Park undeployed cash temporarily in SGOV so total NAV equals seed capital cleanly
-    const remainingCash = Math.max(0, seed - deployedUsd);
-    const sgovPx = byTk["SGOV"] ? byTk["SGOV"].price : 100.3;
-    shares["SGOV"] = Number((shares["SGOV"] + remainingCash / sgovPx).toFixed(4));
-    userPos = { custom: true, peakNav: seed, shares, injected12m };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
-    renderAll();
+    const markAll = document.getElementById("markAllFilledBtn");
+    if (markAll) {
+      markAll.addEventListener("click", () => {
+        plan.buyToday.forEach(item => {
+          entryState.filledUsd[item.tk] = (Number(entryState.filledUsd[item.tk]) || 0) + item.usd;
+        });
+        saveEntryState();
+        syncEntryFillsToUserPos(model);
+        renderAll();
+      });
+    }
+    const markUs = document.getElementById("markUsFilledBtn");
+    if (markUs) {
+      markUs.addEventListener("click", () => {
+        plan.buyToday.filter(x => x.micro.venue === "US").forEach(item => {
+          entryState.filledUsd[item.tk] = (Number(entryState.filledUsd[item.tk]) || 0) + item.usd;
+        });
+        saveEntryState();
+        syncEntryFillsToUserPos(model);
+        renderAll();
+      });
+    }
+    const swBtn = document.getElementById("switchToRebalDoneBtn");
+    if (swBtn) swBtn.addEventListener("click", () => setOperatingMode("rebalance"));
+    return;
+  }
+
+  // ==================== REBALANCE MODE (STEADY-STATE) ====================
+  const hasOrders = model.orders.length > 0;
+  shell.className = `cmd-shell ${hasOrders ? "mode-rebal-action" : "mode-rebal-clear"}`;
+
+  if (hasOrders) {
+    badge.className = "pill pill-crimson";
+    badge.textContent = `${model.orders.length} Trade Order${model.orders.length > 1 ? "s" : ""}`;
+  } else if (model.warnings.length > 0) {
+    badge.className = "pill pill-gold";
+    badge.textContent = `Hold (${model.warnings.length} Watch)`;
+  } else {
+    badge.className = "pill pill-green";
+    badge.textContent = "All Clear (Hold)";
+  }
+
+  const simBarHtml = `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">演练规则 Preview</span>
+      <button class="seg sim-btn ${uiState.simMode === 'live' ? 'active' : ''}" data-sim="live" type="button">Live 实盘</button>
+      <button class="seg sim-btn ${uiState.simMode === 'tsm_crash' ? 'sim-active' : ''}" data-sim="tsm_crash" type="button">演练: TSM -32% 熔断</button>
+      <button class="seg sim-btn ${uiState.simMode === 'lly_surge' ? 'sim-active' : ''}" data-sim="lly_surge" type="button">演练: LLY +38% 止盈</button>
+      <button class="seg sim-btn ${uiState.simMode === 'bear_reclaim' ? 'sim-active' : ''}" data-sim="bear_reclaim" type="button">演练: -22% 抄底</button>
+      <button class="seg sim-btn ${uiState.simMode === 'waterfall' ? 'sim-active' : ''}" data-sim="waterfall" type="button">演练: -24% 瀑布拦截</button>
+    </div>
+    ${model.isEmptyAccount ? `<button class="btn btn-primary" id="jumpEmptyToEntryBtn" type="button">当前 100% 空仓 &rarr; 去建仓模式</button>` : ""}
+  </div>`;
+
+  const simNoticeHtml = model.simBanner
+    ? `<div style="margin-top:10px;padding:8px 12px;background:var(--crimson-soft);border-left:3px solid var(--crimson);font-size:12px;">
+        <strong>${model.simBanner}</strong>
+        <button class="seg" id="exitSimBtn" style="margin-left:8px;">退出模拟，返回实盘</button>
+      </div>`
+    : "";
+
+  let bodyHtml = "";
+  if (hasOrders) {
+    const byTk = Object.fromEntries(model.rows.map(r => [r.tk, r]));
+    const rowsHtml = model.orders.map(o => {
+      const h = byTk[o.tk];
+      const micro = buildOrderMicrostructure(h, o.side, o.usd);
+      const sidePill = o.side === "BUY" ? "pill-green" : (o.side === "SELL" ? "pill-crimson" : "pill-slate");
+      const liveRefPx = micro.venue === "HKEX"
+        ? ((h.hkex_quote && h.hkex_quote.price_usd) || 0.461).toFixed(3)
+        : h.price.toFixed(2);
+      return `<tr>
+        <td><span class="pill ${sidePill}">${o.side}</span><span class="tk-sub">${o.badge}</span></td>
+        <td><span class="tk-cell">${micro.dispTk}</span><span class="tk-sub">${h.sleeve}</span></td>
+        <td class="num"><strong>${o.side === "HALT" ? "$0" : fmtUSD(o.usd)}</strong></td>
+        <td class="num" style="font-family:var(--font-mono);">${micro.estShares}</td>
+        <td class="num"><span class="lmt-tag">${micro.limitStr}</span><span class="tk-sub">现价 $${liveRefPx}</span></td>
+        <td><span class="ord-tag">${micro.orderType}</span></td>
+        <td style="font-size:11.8px;color:var(--ink-secondary);">${o.reason}</td>
+      </tr>`;
+    }).join("");
+
+    bodyHtml = `
+      <div class="verdict-box danger">
+        <div>
+          <div class="verdict-title"><span class="st-dot crimson"></span>今日触发 ${model.orders.length} 笔调仓指令 — 请按下方限价单执行</div>
+          <p class="verdict-sub">规则引擎已自动完成偏离计算、熔断拦截与防滑点限价优化。建议在最佳流动性窗口内手动确认下单，执行后点击「Positions」更新股数。</p>
+        </div>
+        <button class="btn btn-primary" id="rebalDoneEditBtn" type="button">下单后更新持仓 &rarr;</button>
+      </div>
+      ${renderOrderTicketTable(rowsHtml, false)}
+    `;
+  } else {
+    const nonCash = model.rows.filter(r => r.tk !== "SGOV");
+    const closest = [...nonCash].sort((a, b) => Math.abs(b.relDrift) - Math.abs(a.relDrift) || (b.vol20_ann_pct || 0) - (a.vol20_ann_pct || 0))[0];
+    const cbNames = model.rows.filter(r => r.cbActive);
+    const hasDangerWarn = model.warnings.some(w => w.tone === "danger");
+
+    bodyHtml = `
+      <div class="verdict-box ${hasDangerWarn ? 'warn' : ''}">
+        <div>
+          <div class="verdict-title">${hasDangerWarn ? '<span class="st-dot gold"></span>今日严禁操作 — 瀑布保护拦截中 (HOLD FIRE)' : '<span class="st-dot green"></span>今日无需操作 — 安心持有复利 (HOLD &amp; COMPOUND)'}</div>
+          <p class="verdict-sub">${model.isEmptyAccount
+            ? "当前账户为 $0 空仓状态，请切换至上方「建仓模式」获取今日分批买入指令。"
+            : `全部 10 个标的均在 ±25% 相对偏离安全区，SGOV 现金垫 (${model.sgovWt.toFixed(1)}%) 处于 8%–12% 健康轨道。克制手痒，减少摩擦。`}</p>
+        </div>
+        <span class="pill ${hasDangerWarn ? 'pill-gold' : 'pill-green'}">0 TRADES TODAY</span>
+      </div>
+      ${!model.isEmptyAccount ? `<div class="watch-strip">
+        <div class="watch-box">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:3px;">距离下次 ±25% 偏离调仓最近标的</div>
+          <strong>${closest.tk}</strong>（当前相对偏离 <strong>${fmtPct(closest.relDrift, 1)}</strong>）&bull;
+          止盈减仓价 <strong style="color:var(--crimson);">${closest.trimPx ? fmtUSD(closest.trimPx) : "—"}</strong> &nbsp;|&nbsp;
+          低吸补仓价 <strong style="color:var(--green);">${closest.buyPx ? fmtUSD(closest.buyPx) : "—"}</strong>
+        </div>
+        <div class="watch-box ${cbNames.length ? 'warn' : ''}">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:3px;">Alpha-5 防接飞刀熔断监控（仅锁买，不触发卖出）</div>
+          ${cbNames.length
+            ? cbNames.map(c => `<strong>${c.tk} 死叉警戒</strong>：现持仓不动，若跌破 ${c.buyPx ? fmtUSD(c.buyPx) : "下轨"} 自动锁死 $0 禁买，直至重返 SMA50 ($${c.sma50})`).join("；")
+            : `全部 5 只核心个股熔断指标正常 (CLEAR)，无死叉或跑输 -25% 告警。`}
+        </div>
+      </div>` : ""}
+    `;
+  }
+
+  const warnHtml = model.warnings.length > 0 && (hasOrders || model.warnings.some(w => w.tone === "danger" || !w.badge.includes("熔断警戒")))
+    ? `<div style="margin-top:10px;display:grid;gap:8px;">
+        ${model.warnings.filter(w => hasOrders || w.tone === "danger" || !w.badge.includes("熔断警戒")).map(w => `
+          <div style="padding:9px 12px;border:1px solid var(--border-strong);border-left:3.5px solid ${w.tone === 'danger' ? 'var(--crimson)' : 'var(--gold)'};background:${w.tone === 'danger' ? 'var(--crimson-soft)' : 'var(--gold-soft)'};font-size:12px;">
+            <span class="pill ${w.tone === 'danger' ? 'pill-crimson' : 'pill-gold'}" style="margin-right:6px;">${w.badge}</span>
+            <strong>${w.title}</strong> — <span style="color:var(--ink-secondary);">${w.detail}</span>
+          </div>`).join("")}
+      </div>`
+    : "";
+
+  shell.innerHTML = simBarHtml + simNoticeHtml + renderExecClockHtml() + bodyHtml + warnHtml;
+
+  // Wire Rebalance Mode buttons
+  shell.querySelectorAll(".sim-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      uiState.simMode = b.dataset.sim;
+      renderAll();
+    });
   });
-  document.getElementById("finishDeployBtn").addEventListener("click", () => {
-    entryState.open = false;
-    entryState.deployed = true;
-    localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify(entryState));
-    renderAll();
-  });
+  const ex = document.getElementById("exitSimBtn");
+  if (ex) ex.addEventListener("click", () => { uiState.simMode = "live"; renderAll(); });
+  const ed = document.getElementById("rebalDoneEditBtn");
+  if (ed) ed.addEventListener("click", openPosModal);
+  const jmp = document.getElementById("jumpEmptyToEntryBtn");
+  if (jmp) jmp.addEventListener("click", () => setOperatingMode("entry"));
 }
 
 // ============================================================================
@@ -2545,15 +3104,10 @@ function openFeedModal() {
 // ============================================================================
 // EVENT WIRING & BOOT
 // ============================================================================
-document.querySelectorAll(".sim-btn").forEach(b => {
-  b.addEventListener("click", () => {
-    uiState.simMode = b.dataset.sim;
-    document.querySelectorAll(".sim-btn").forEach(x => {
-      x.classList.remove("active", "sim-active");
-      if (x.dataset.sim === uiState.simMode) x.classList.add(uiState.simMode === "live" ? "active" : "sim-active");
-    });
-    renderAll();
-  });
+document.getElementById("tabEntryBtn").addEventListener("click", () => setOperatingMode("entry"));
+document.getElementById("tabRebalBtn").addEventListener("click", () => setOperatingMode("rebalance"));
+document.getElementById("toggleEntryBtn").addEventListener("click", () => {
+  setOperatingMode(entryState.mode === "entry" ? "rebalance" : "entry", true);
 });
 
 document.querySelectorAll(".grp-btn").forEach(b => {
@@ -2593,8 +3147,7 @@ document.getElementById("newsSearch").addEventListener("input", (e) => {
   renderNewsDesk();
 });
 
-// Entry Planner & Live Feed modal wiring
-document.getElementById("toggleEntryBtn").addEventListener("click", () => toggleEntryDesk());
+// Live Feed modal wiring
 document.getElementById("liveFeedBtn").addEventListener("click", openFeedModal);
 document.getElementById("closeFeedModal").addEventListener("click", () => document.getElementById("feedModal").classList.remove("open"));
 document.getElementById("feedModal").addEventListener("click", (e) => {
@@ -2665,6 +3218,11 @@ document.getElementById("savePosBtn").addEventListener("click", () => {
   const peak = Math.max(sumUsd, Number(document.getElementById("peakNavInput").value) || sumUsd);
   userPos = { custom: true, peakNav: peak, shares, injected12m };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(userPos));
+  if (sumUsd < 10) {
+    entryState.mode = "entry";
+    entryState.filledUsd = {};
+    saveEntryState();
+  }
   document.getElementById("posModal").classList.remove("open");
   renderAll();
 });
@@ -2711,9 +3269,23 @@ async function boot() {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     SNAP = await resp.json();
     loadLocalState();
-    if (new URLSearchParams(window.location.search).get("entry") === "1") entryState.open = true;
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get("entry") === "1") entryState.mode = "entry";
+    const qSim = qs.get("sim");
+    if (qSim && ["live", "tsm_crash", "lly_surge", "bear_reclaim", "waterfall"].includes(qSim)) {
+      uiState.simMode = qSim;
+      entryState.mode = "rebalance";
+    }
     renderAll();
     startLiveFeeds();
+    if (!clockTimer) {
+      clockTimer = setInterval(() => {
+        const bar = document.getElementById("execClockBar");
+        if (bar && document.visibilityState === "visible") {
+          bar.outerHTML = renderExecClockHtml();
+        }
+      }, 15000);
+    }
   } catch (err) {
     const b = document.getElementById("loadErrorBanner");
     b.style.display = "block";
